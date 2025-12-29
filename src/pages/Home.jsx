@@ -1,103 +1,232 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Sparkles } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Compass, Check, AlertTriangle, Users, BookOpen, Target } from 'lucide-react';
 import { createPageUrl } from '@/utils';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 relative overflow-hidden">
-      {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-5">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="cross-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M20 0 L20 40 M0 20 L40 20" stroke="#2A5A8A" strokeWidth="0.5" fill="none"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#cross-pattern)" />
-        </svg>
-      </div>
+  const { data: hasCompletedAssessment } = useQuery({
+    queryKey: ['has-completed-assessment'],
+    queryFn: async () => {
+      const assessments = await base44.entities.Assessment.filter(
+        { status: 'completed' }, 
+        '-completed_at', 
+        1
+      );
+      return assessments && assessments.length > 0;
+    }
+  });
 
-      <div className="relative max-w-4xl mx-auto px-6 py-16">
-        {/* Header Section */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center mb-6">
-            <div className="relative">
-              <Compass className="w-20 h-20 text-amber-500" strokeWidth={1.5} />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-6 h-6 text-navy-800">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <line x1="12" y1="2" x2="12" y2="22" />
-                    <line x1="2" y1="12" x2="22" y2="12" />
-                  </svg>
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50">
+      {/* Hero Section - The Problem */}
+      <section className="py-20 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Struggling to Understand Your God-Given Purpose?
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
+            Many believers wrestle with confusion about their calling, unsure how God uniquely designed them to serve His kingdom.
+          </p>
+          <p className="text-lg text-gray-700 mb-10">
+            Without clarity on your divine design, you risk wasting years pursuing paths that drain rather than energize you—or worse, creating a calling of your own instead of following God's.
+          </p>
+          <Link to={createPageUrl('Assessment')}>
+            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl">
+              Discover Your Calling - Start Free Assessment
+            </Button>
+          </Link>
+          {hasCompletedAssessment && (
+            <div className="mt-4">
+              <Link to={createPageUrl('MyResults')}>
+                <Button variant="outline" size="lg" className="text-base">
+                  View My Results
+                </Button>
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* The Solution */}
+      <section className="py-16 px-4 bg-white/80">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Introducing Calling Navigator
+            </h2>
+            <p className="text-xl text-gray-600">
+              The first enneagram-style assessment rooted in Scripture to help you discover how God uniquely designed you.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                  <Compass className="w-6 h-6 text-blue-600" />
                 </div>
+                <h3 className="text-xl font-semibold mb-3">Discover Your Design</h3>
+                <p className="text-gray-600">
+                  Take a 15-minute biblically-grounded assessment to uncover your primary calling and how God wired you to reflect His character.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                  <Target className="w-6 h-6 text-amber-600" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Walk in Obedience</h3>
+                <p className="text-gray-600">
+                  Get a personalized Path of Obedience with Scripture-based guidance to align your life with God's calling, not your own.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                  <Users className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Grow with Mentorship</h3>
+                <p className="text-gray-600">
+                  Learn how to steward your calling through discipleship with warning signs to keep you on track and resources for mentorship.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-16 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">
+            Your Journey in 3 Simple Steps
+          </h2>
+
+          <div className="space-y-8">
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl">
+                1
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-2">Take the Assessment</h3>
+                <p className="text-gray-600 text-lg">
+                  Answer 72 carefully crafted questions based on Scripture and decades of research on how God uniquely shapes His people.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl">
+                2
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-2">Get Your Personalized Report</h3>
+                <p className="text-gray-600 text-lg">
+                  Receive a comprehensive report revealing your primary calling, strengths to steward, growth opportunities, warning signs, and your Path of Obedience.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl">
+                3
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-2">Walk It Out with a Mentor</h3>
+                <p className="text-gray-600 text-lg">
+                  Share your results with a trusted mentor or discipleship partner who can help you live into your calling with accountability and wisdom.
+                </p>
               </div>
             </div>
           </div>
-          
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-            Discover Your Divine Design
-          </h1>
-          
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Take the Calling Compass to see how God uniquely shaped you for His purpose.
-          </p>
-        </div>
 
-        {/* Assessment Card */}
-        <Card className="max-w-2xl mx-auto shadow-xl border-2 hover:shadow-2xl transition-all duration-300 bg-white/95 backdrop-blur">
-          <CardHeader className="text-center pb-4">
-            <div className="flex justify-center mb-4">
-              <div className="p-4 bg-gradient-to-br from-amber-100 to-amber-50 rounded-2xl">
-                <Compass className="w-16 h-16 text-amber-600" strokeWidth={1.5} />
-              </div>
-            </div>
-            <CardTitle className="text-3xl font-bold text-gray-800 mb-2">
-              Calling Compass
-            </CardTitle>
-            <CardDescription className="text-lg text-gray-600">
-              A 10-15 minute assessment to reveal your top 3 God-given callings (Numbers 1-9).
-            </CardDescription>
-          </CardHeader>
-          
-          <CardContent className="space-y-6">
-            <div className="bg-sky-50 border border-sky-200 rounded-lg p-4">
-              <div className="flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-sky-600 mt-0.5 flex-shrink-0" />
-                <div className="text-sm text-gray-700 leading-relaxed">
-                  Discover how God designed you to reflect His character and serve His kingdom through your unique calling.
-                </div>
-              </div>
-            </div>
-
+          <div className="text-center mt-12">
             <Link to={createPageUrl('Assessment')}>
-              <Button 
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                Begin Assessment
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl">
+                Start Your Assessment Now
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
 
-            <div className="text-center pt-4 border-t border-gray-200">
-              <p className="text-sm text-gray-500 italic leading-relaxed">
-                This tool is for discipleship and reflection. Your identity is in Christ, not a number.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+      {/* What You'll Learn */}
+      <section className="py-16 px-4 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-12">
+            What Your Report Includes
+          </h2>
 
-        {/* Footer */}
-        <div className="text-center mt-12 space-y-2">
-          <p className="text-sm text-gray-500">
-            Created for discipleship, not self-discovery.
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              'Your unique calling and how you reflect God's character',
+              'Biblical foundation with verses specific to your design',
+              'Strengths to steward for kingdom impact',
+              'Growth opportunities rooted in Scripture',
+              'Warning signs to help you stay on track',
+              'Path of Obedience with practical next steps',
+              'Discipleship guidance and mentorship resources',
+              'Personalized devotional and prayer prompts'
+            ].map((item, idx) => (
+              <div key={idx} className="flex gap-3 items-start">
+                <Check className="w-6 h-6 flex-shrink-0 mt-1" />
+                <span className="text-lg">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The Stakes */}
+      <section className="py-16 px-4">
+        <div className="max-w-4xl mx-auto">
+          <Card className="bg-amber-50 border-amber-200 border-2 shadow-xl">
+            <CardContent className="pt-6">
+              <div className="flex gap-4 items-start mb-4">
+                <AlertTriangle className="w-8 h-8 text-amber-600 flex-shrink-0" />
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Don't Create Your Own Calling</h3>
+                  <p className="text-gray-700 text-lg leading-relaxed mb-4">
+                    The biggest danger isn't failing to find your calling—it's creating one yourself. Without understanding how God designed you, you risk building a ministry or career that looks successful but isn't aligned with His purposes for your life.
+                  </p>
+                  <p className="text-gray-700 text-lg leading-relaxed">
+                    Calling Navigator helps you discover God's design for you, not invent your own. With built-in accountability through discipleship and mentorship guidance, you'll stay anchored to His will.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <BookOpen className="w-16 h-16 mx-auto mb-6 text-amber-400" />
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            Your Calling Awaits Discovery
+          </h2>
+          <p className="text-xl mb-8 text-gray-300">
+            Stop wandering in confusion. Start walking in clarity. Take the free assessment now and discover how God uniquely designed you to serve His kingdom.
           </p>
-          <p className="text-xs text-gray-400">
-            © 2024 Divine Design Assessment
+          <Link to={createPageUrl('Assessment')}>
+            <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold">
+              Discover Your Calling - It's Free
+            </Button>
+          </Link>
+          <p className="mt-6 text-sm text-gray-400">
+            Takes 15 minutes • Biblically grounded • Completely free
           </p>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
