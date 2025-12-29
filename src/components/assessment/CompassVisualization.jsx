@@ -115,14 +115,18 @@ export default function CompassVisualization({ results, size = 320 }) {
           transition={{ duration: 2, ease: "easeInOut", delay: 0.3 }}
           style={{ transformOrigin: `${center}px ${center}px` }}
         >
+          {/* Blue side (pointing to calling) */}
           <polygon
             points={`${center},${center - innerRadius + 10} ${center - 8},${center} ${center + 8},${center}`}
             fill="url(#needleGradient)"
             filter="url(#glow)"
           />
+          {/* White side (opposite direction) */}
           <polygon
-            points={`${center},${center + 20} ${center - 6},${center} ${center + 6},${center}`}
-            fill="#8A9AAA"
+            points={`${center},${center + innerRadius - 10} ${center - 8},${center} ${center + 8},${center}`}
+            fill="#FFFFFF"
+            stroke="#D0D4D8"
+            strokeWidth="1"
           />
           <circle cx={center} cy={center} r="8" fill="url(#goldGradient)" />
         </motion.g>
