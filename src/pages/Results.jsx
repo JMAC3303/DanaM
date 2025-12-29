@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, Share2, Home, BookOpen } from 'lucide-react';
+import { Loader2, Download, Mail, Home, BookOpen } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
 import { CALLING_DATA } from '@/components/assessment/callingData';
@@ -13,6 +14,50 @@ export default function Results() {
   const navigate = useNavigate();
   const urlParams = new URLSearchParams(window.location.search);
   const assessmentId = urlParams.get('id');
+  
+  const { data: currentUser } = useQuery({
+    queryKey: ['current-user'],
+    queryFn: () => base44.auth.me()
+  });
+
+  const emailReportMutation = useMutation({
+    mutationFn: async ({ email, primaryData, results }) => {
+      const [primary, secondary, tertiary] = results.top_three;
+      const emailBody = `
+        <h2>Your Divine Design Assessment Results</h2>
+        <p>You are <strong>Called to ${primaryData.label}</strong></p>
+        <p>Your top 3 callings: ${primary}, ${secondary}, ${tertiary}</p>
+        
+        <h3>Primary Verse</h3>
+        <p><em>"${primaryData.primaryVerse.text}"</em></p>
+        <p>— ${primaryData.primaryVerse.reference}</p>
+        
+        <h3>Strengths to Steward</h3>
+        <ul>
+          ${primaryData.strengths.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+        
+        <h3>Growth Opportunities</h3>
+        <ul>
+          ${primaryData.tensions.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+        
+        <p>View your full report at: ${window.location.href}</p>
+      `;
+      
+      return await base44.integrations.Core.SendEmail({
+        to: email,
+        subject: 'Your Divine Design Assessment Results',
+        body: emailBody
+      });
+    },
+    onSuccess: () => {
+      toast.success('Report sent to your email!');
+    },
+    onError: () => {
+      toast.error('Failed to send email. Please try again.');
+    }
+  });
   
   const { data: assessment, isLoading } = useQuery({
     queryKey: ['assessment-result', assessmentId],
@@ -117,18 +162,19 @@ export default function Results() {
                 <Button 
                   variant="outline" 
                   className="flex-1"
-                  onClick={() => {
-                    const shareText = `I discovered my Divine Design! I'm called to ${primaryData.label}. Take the Calling Compass assessment: ${window.location.origin}`;
-                    if (navigator.share) {
-                      navigator.share({ title: 'My Divine Design', text: shareText });
-                    } else {
-                      navigator.clipboard.writeText(shareText);
-                      alert('Link copied to clipboard!');
-                    }
-                  }}
+                  onClick={() => emailReportMutation.mutate({ 
+                    email: currentUser?.email, 
+                    primaryData, 
+                    results 
+                  })}
+                  disabled={emailReportMutation.isPending || !currentUser?.email}
                 >
-                  <Share2 className="w-4 h-4 mr-2" />
-                  Share
+                  {emailReportMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  ) : (
+                    <Mail className="w-4 h-4 mr-2" />
+                  )}
+                  Email Report
                 </Button>
               </div>
             </CardContent>
