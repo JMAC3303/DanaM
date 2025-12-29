@@ -109,24 +109,23 @@ export default function CompassVisualization({ results, size = 320 }) {
         </g>
 
         {/* Compass needle */}
-        <g transform={`rotate(${needleAngle}, ${center}, ${center})`}>
-          <motion.g
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
-          >
-            <polygon
-              points={`${center},${center - innerRadius + 10} ${center - 8},${center} ${center + 8},${center}`}
-              fill="url(#needleGradient)"
-              filter="url(#glow)"
-            />
-            <polygon
-              points={`${center},${center + 20} ${center - 6},${center} ${center + 6},${center}`}
-              fill="#8A9AAA"
-            />
-          </motion.g>
+        <motion.g
+          initial={{ rotate: 0 }}
+          animate={{ rotate: needleAngle }}
+          transition={{ duration: 2, ease: "easeInOut", delay: 0.3 }}
+          style={{ transformOrigin: `${center}px ${center}px` }}
+        >
+          <polygon
+            points={`${center},${center - innerRadius + 10} ${center - 8},${center} ${center + 8},${center}`}
+            fill="url(#needleGradient)"
+            filter="url(#glow)"
+          />
+          <polygon
+            points={`${center},${center + 20} ${center - 6},${center} ${center + 6},${center}`}
+            fill="#8A9AAA"
+          />
           <circle cx={center} cy={center} r="8" fill="url(#goldGradient)" />
-        </g>
+        </motion.g>
 
         {/* Number points */}
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
@@ -189,16 +188,17 @@ export default function CompassVisualization({ results, size = 320 }) {
       {/* Labels around compass */}
       {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
         const angle = ((num - 1) * 40 - 90) * (Math.PI / 180);
-        const distance = labelRadius + 30;
+        const distance = labelRadius + 28;
         const x = center + distance * Math.cos(angle);
         const y = center + distance * Math.sin(angle);
         
         const isPrimary = num === primary;
         const isTop = topThree.includes(num);
         
-        // Adjust position for labels that would overlap
+        // Adjust vertical position for specific numbers to avoid overlap
         let adjustedY = y;
-        if (num === 5) adjustedY = y + 10;
+        if (num === 5) adjustedY = y + 8;
+        if (num === 6) adjustedY = y - 2;
         
         return (
           <motion.div
@@ -206,11 +206,13 @@ export default function CompassVisualization({ results, size = 320 }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 + 0.05 * num }}
-            className="absolute text-center pointer-events-none whitespace-nowrap"
+            className="absolute pointer-events-none"
             style={{
-              left: x,
-              top: adjustedY,
+              left: `${x}px`,
+              top: `${adjustedY}px`,
               transform: 'translate(-50%, -50%)',
+              textAlign: 'center',
+              whiteSpace: 'nowrap'
             }}
           >
             <span 
