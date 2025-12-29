@@ -29,7 +29,7 @@ export default function Layout({ children, currentPageName }) {
               <Compass className="w-6 h-6 text-amber-500" />
               <div className="flex flex-col">
                 <span className="font-bold text-lg leading-tight">Calling Navigator</span>
-                <span className="text-xs text-gray-500">Divine Design Assessment</span>
+                <span className="text-xs text-gray-500">Calling Discovery</span>
               </div>
             </Link>
             
@@ -44,11 +44,11 @@ export default function Layout({ children, currentPageName }) {
               
               {hasCompletedAssessment && (
                 <Link 
-                  to={createPageUrl('MyResults')} 
+                  to={createPageUrl('Dashboard')} 
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
                 >
                   <FileText className="w-4 h-4" />
-                  <span className="hidden sm:inline">My Results</span>
+                  <span className="hidden sm:inline">Dashboard</span>
                 </Link>
               )}
             </div>

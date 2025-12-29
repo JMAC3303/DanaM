@@ -36,14 +36,14 @@ export default function Home() {
           </p>
           <Link to={createPageUrl('Assessment')}>
             <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl">
-              Discover Your Calling - Start Free Assessment
+              Discover Your Calling
             </Button>
           </Link>
           {hasCompletedAssessment && (
             <div className="mt-4">
-              <Link to={createPageUrl('MyResults')}>
+              <Link to={createPageUrl('Dashboard')}>
                 <Button variant="outline" size="lg" className="text-base">
-                  View My Results
+                  Go to Dashboard
                 </Button>
               </Link>
             </div>
@@ -59,7 +59,7 @@ export default function Home() {
               Introducing Calling Navigator
             </h2>
             <p className="text-xl text-gray-600">
-              The first enneagram-style assessment rooted in Scripture to help you discover how God uniquely designed you.
+              Calling Discovery: The first enneagram-style assessment rooted in Scripture to help you discover how God uniquely designed you.
             </p>
           </div>
 
@@ -151,7 +151,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link to={createPageUrl('Assessment')}>
               <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl">
-                Start Your Assessment Now
+                Discover Your Calling
               </Button>
             </Link>
           </div>
@@ -219,7 +219,7 @@ export default function Home() {
           </p>
           <Link to={createPageUrl('Assessment')}>
             <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold">
-              Discover Your Calling - It's Free
+              Discover Your Calling
             </Button>
           </Link>
           <p className="mt-6 text-sm text-gray-400">

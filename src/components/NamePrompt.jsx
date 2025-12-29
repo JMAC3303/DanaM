@@ -34,7 +34,7 @@ export default function NamePrompt({ open, onComplete }) {
     <Dialog open={open} onOpenChange={() => {}}>
       <DialogContent className="sm:max-w-md" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Welcome to Your Divine Design Assessment</DialogTitle>
+          <DialogTitle>Welcome to Calling Discovery</DialogTitle>
           <DialogDescription>
             Please tell us your name to personalize your experience.
           </DialogDescription>
