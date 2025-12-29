@@ -9,16 +9,24 @@ import { Loader2, Download, Mail, Home, BookOpen } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
 import { CALLING_DATA } from '@/components/assessment/callingData';
+import NamePrompt from '@/components/NamePrompt';
 
 export default function Results() {
   const navigate = useNavigate();
   const urlParams = new URLSearchParams(window.location.search);
   const assessmentId = urlParams.get('id');
+  const [showNamePrompt, setShowNamePrompt] = useState(false);
   
   const { data: currentUser } = useQuery({
     queryKey: ['current-user'],
     queryFn: () => base44.auth.me()
   });
+
+  useEffect(() => {
+    if (currentUser && (!currentUser.full_name || currentUser.full_name.trim() === '')) {
+      setShowNamePrompt(true);
+    }
+  }, [currentUser]);
 
   const emailReportMutation = useMutation({
     mutationFn: async ({ email, primaryData, results }) => {
@@ -93,17 +101,21 @@ export default function Results() {
   const primaryData = CALLING_DATA[primary];
   const secondaryData = CALLING_DATA[secondary];
   const tertiaryData = CALLING_DATA[tertiary];
+  
+  const firstName = currentUser?.full_name?.split(' ')[0] || '';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
+      <NamePrompt open={showNamePrompt} onComplete={() => setShowNamePrompt(false)} />
+      
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            Your Divine Design
+            {firstName ? `${firstName}, Your Divine Design` : 'Your Divine Design'}
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            God designed you with a unique way of reflecting His character and serving His kingdom.
+            {firstName ? `${firstName}, God` : 'God'} designed you with a unique way of reflecting His character and serving His kingdom.
           </p>
         </div>
 
@@ -114,10 +126,10 @@ export default function Results() {
               <CompassVisualization results={results} size={360} />
               <div className="mt-8">
                 <h2 className="text-2xl font-bold text-gray-800 mb-2">
-                  Called to {primaryData.label}
+                  {firstName}, You Are Called to {primaryData.label}
                 </h2>
                 <p className="text-gray-600">
-                  Your top 3 callings: <span className="font-semibold">{primary}</span>, <span className="font-semibold">{secondary}</span>, <span className="font-semibold">{tertiary}</span>
+                  {firstName ? `${firstName}, your` : 'Your'} top 3 callings: <span className="font-semibold">{primary}</span>, <span className="font-semibold">{secondary}</span>, <span className="font-semibold">{tertiary}</span>
                 </p>
               </div>
             </div>
@@ -126,12 +138,12 @@ export default function Results() {
           {/* Right Column - Overview */}
           <Card className="shadow-xl bg-white/95 backdrop-blur">
             <CardHeader>
-              <CardTitle className="text-2xl">Your Calling Overview</CardTitle>
+              <CardTitle className="text-2xl">{firstName ? `${firstName}, Your` : 'Your'} Calling Overview</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
                 <h3 className="font-semibold text-lg text-amber-600 mb-2">
-                  Primary Calling: {primaryData.label}
+                  {firstName}, Your Primary Calling: {primaryData.label}
                 </h3>
                 <p className="text-gray-700 leading-relaxed">{primaryData.description}</p>
               </div>
@@ -218,10 +230,10 @@ export default function Results() {
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           <Card className="shadow-xl bg-white/95 backdrop-blur">
             <CardHeader>
-              <CardTitle className="text-2xl text-green-700">Strengths to Steward</CardTitle>
+              <CardTitle className="text-2xl text-green-700">{firstName ? `${firstName}, Your` : 'Your'} Strengths to Steward</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600 mb-4">God has shaped you with:</p>
+              <p className="text-gray-600 mb-4">{firstName}, God has shaped you with:</p>
               <ul className="space-y-3">
                 {primaryData.strengths.map((strength, idx) => (
                   <li key={idx} className="flex items-start gap-3">

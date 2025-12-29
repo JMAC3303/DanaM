@@ -1,15 +1,15 @@
-import Home from './pages/Home';
 import Assessment from './pages/Assessment';
-import Results from './pages/Results';
+import Home from './pages/Home';
 import MyResults from './pages/MyResults';
+import Results from './pages/Results';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Home": Home,
     "Assessment": Assessment,
-    "Results": Results,
+    "Home": Home,
     "MyResults": MyResults,
+    "Results": Results,
 }
 
 export const pagesConfig = {
