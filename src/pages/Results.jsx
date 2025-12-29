@@ -5,7 +5,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, Mail, Home, BookOpen } from 'lucide-react';
+import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
 import { CALLING_DATA } from '@/components/assessment/callingData';
@@ -270,6 +270,101 @@ export default function Results() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Warning Signs */}
+        <Card className="shadow-xl bg-red-50 border-red-200 border-2 mb-8">
+          <CardHeader>
+            <CardTitle className="text-2xl text-red-700 flex items-center gap-2">
+              <AlertTriangle className="w-6 h-6" />
+              Warning Signs: When You're Off Track
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-gray-700 mb-4">
+              Watch for these signs that you may be creating your own calling instead of following God's:
+            </p>
+            <ul className="space-y-3">
+              {primaryData.warningSigns.map((sign, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-gray-700">{sign}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 pt-4 border-t border-red-200 bg-white -mx-6 -mb-6 px-6 py-4 rounded-b">
+              <p className="text-sm text-gray-700">
+                <span className="font-semibold">Remember:</span> These warning signs aren't condemnation—they're invitations to return to God's design for you. Confess them to your mentor and realign with His calling.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Path of Obedience */}
+        <Card className="shadow-xl bg-gradient-to-br from-blue-50 to-sky-50 border-blue-200 border-2 mb-8">
+          <CardHeader>
+            <CardTitle className="text-2xl text-blue-800 flex items-center gap-2">
+              <Compass className="w-6 h-6" />
+              {firstName ? `${firstName}, Your` : 'Your'} Path of Obedience
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-gray-700 mb-6">
+              Living into your calling isn't about self-improvement—it's about surrendering to God's design. Here's how to walk in obedience:
+            </p>
+            <div className="space-y-4">
+              {primaryData.pathOfObedience.map((item, idx) => (
+                <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-blue-600">
+                  <h4 className="font-semibold text-gray-900 mb-2">{idx + 1}. {item.step}</h4>
+                  <p className="text-gray-700">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Discipleship & Mentorship */}
+        <Card className="shadow-xl bg-gradient-to-br from-purple-600 to-purple-700 text-white mb-8">
+          <CardHeader>
+            <CardTitle className="text-2xl flex items-center gap-2">
+              <Users className="w-6 h-6" />
+              The Non-Negotiable: Discipleship
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-lg">
+              <span className="font-bold">You cannot walk this path alone.</span> God designed you to grow in community, and every believer needs a trusted mentor.
+            </p>
+            <div className="bg-white/10 backdrop-blur rounded-lg p-6 space-y-3">
+              <p className="text-purple-100">
+                <span className="font-semibold">Without a mentor:</span> You risk self-deception, creating your own calling, and missing warning signs that you're off track.
+              </p>
+              <p className="text-purple-100">
+                <span className="font-semibold">With a mentor:</span> You gain perspective, accountability, encouragement, and wisdom from someone further along the path.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-purple-400">
+              <h4 className="font-semibold text-lg mb-3">Next Steps for Finding a Mentor:</h4>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2">
+                  <Check className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <span>Pray and ask God to show you someone who exemplifies mature faith</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <span>Look for someone 5-10 years ahead of you spiritually</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <span>Share your assessment results with them and ask for regular meetings</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <span>Be vulnerable about your struggles, warning signs, and growth areas</span>
+                </li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Next Steps */}
         <Card className="shadow-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white mb-8">
