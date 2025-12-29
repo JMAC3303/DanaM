@@ -168,8 +168,20 @@ export default function Assessment() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-8 px-4">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-8 px-4 relative overflow-hidden">
+      {/* Subtle pattern overlay */}
+      <div className="absolute inset-0 opacity-5 pointer-events-none">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="cross-pattern-assessment" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M20 0 L20 40 M0 20 L40 20" stroke="#2A5A8A" strokeWidth="0.5" fill="none"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#cross-pattern-assessment)" />
+        </svg>
+      </div>
+
+      <div className="max-w-3xl mx-auto relative">
         {/* Progress Bar */}
         <div className="mb-8">
           <div className="flex justify-between items-center mb-2">
@@ -191,6 +203,7 @@ export default function Assessment() {
             </h2>
 
             <RadioGroup 
+              key={currentIndex}
               value={currentResponse?.toString()} 
               onValueChange={handleResponseChange}
               className="space-y-4"

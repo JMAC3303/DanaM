@@ -11,10 +11,17 @@ import { CALLING_DATA } from '@/components/assessment/callingData';
 
 export default function Results() {
   const navigate = useNavigate();
+  const urlParams = new URLSearchParams(window.location.search);
+  const assessmentId = urlParams.get('id');
   
   const { data: assessment, isLoading } = useQuery({
-    queryKey: ['completed-assessment'],
+    queryKey: ['assessment-result', assessmentId],
     queryFn: async () => {
+      if (assessmentId) {
+        const assessments = await base44.entities.Assessment.filter({ id: assessmentId });
+        if (assessments && assessments.length > 0) return assessments[0];
+      }
+      
       const assessments = await base44.entities.Assessment.filter(
         { status: 'completed' }, 
         '-completed_at', 
@@ -99,11 +106,27 @@ export default function Results() {
               </div>
 
               <div className="flex gap-3 pt-4">
-                <Button variant="outline" className="flex-1">
+                <Button 
+                  variant="outline" 
+                  className="flex-1"
+                  onClick={() => window.print()}
+                >
                   <Download className="w-4 h-4 mr-2" />
                   Download PDF
                 </Button>
-                <Button variant="outline" className="flex-1">
+                <Button 
+                  variant="outline" 
+                  className="flex-1"
+                  onClick={() => {
+                    const shareText = `I discovered my Divine Design! I'm called to ${primaryData.label}. Take the Calling Compass assessment: ${window.location.origin}`;
+                    if (navigator.share) {
+                      navigator.share({ title: 'My Divine Design', text: shareText });
+                    } else {
+                      navigator.clipboard.writeText(shareText);
+                      alert('Link copied to clipboard!');
+                    }
+                  }}
+                >
                   <Share2 className="w-4 h-4 mr-2" />
                   Share
                 </Button>

@@ -1,0 +1,150 @@
+import React from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { base44 } from '@/api/base44Client';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Loader2, Eye, RefreshCw, Calendar, Compass } from 'lucide-react';
+import { createPageUrl } from '@/utils';
+import { format } from 'date-fns';
+import { CALLING_DATA } from '@/components/assessment/callingData';
+
+export default function MyResults() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  
+  const { data: assessments, isLoading } = useQuery({
+    queryKey: ['all-assessments'],
+    queryFn: async () => {
+      return await base44.entities.Assessment.filter(
+        { status: 'completed' }, 
+        '-completed_at'
+      );
+    }
+  });
+
+  const deleteInProgressMutation = useMutation({
+    mutationFn: async () => {
+      const inProgress = await base44.entities.Assessment.filter({ status: 'in_progress' });
+      for (const assessment of inProgress) {
+        await base44.entities.Assessment.delete(assessment.id);
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(['current-assessment']);
+      navigate(createPageUrl('Assessment'));
+    }
+  });
+
+  const handleRetakeAssessment = () => {
+    deleteInProgressMutation.mutate();
+  };
+
+  const handleViewResult = (assessmentId) => {
+    navigate(createPageUrl('Results') + `?id=${assessmentId}`);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-12">
+          <div className="flex justify-center mb-4">
+            <Compass className="w-16 h-16 text-amber-500" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+            My Assessment Results
+          </h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            View your past assessments and track your spiritual journey.
+          </p>
+        </div>
+
+        <div className="mb-8 flex justify-center">
+          <Button 
+            onClick={handleRetakeAssessment}
+            disabled={deleteInProgressMutation.isPending}
+            className="bg-blue-600 hover:bg-blue-700"
+            size="lg"
+          >
+            {deleteInProgressMutation.isPending ? (
+              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+            ) : (
+              <RefreshCw className="w-5 h-5 mr-2" />
+            )}
+            Retake Assessment
+          </Button>
+        </div>
+
+        <div className="space-y-4">
+          {assessments && assessments.length > 0 ? (
+            assessments.map((assessment, index) => {
+              const [primary, secondary, tertiary] = assessment.results.top_three;
+              const primaryData = CALLING_DATA[primary];
+              
+              return (
+                <Card key={assessment.id} className="shadow-lg hover:shadow-xl transition-shadow bg-white/95 backdrop-blur">
+                  <CardContent className="p-6">
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg">
+                            {primary}
+                          </div>
+                          <div>
+                            <h3 className="text-xl font-bold text-gray-800">
+                              Called to {primaryData.label}
+                            </h3>
+                            <p className="text-sm text-gray-600">
+                              Top 3: {primary}, {secondary}, {tertiary}
+                            </p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-2 text-sm text-gray-500 mt-3">
+                          <Calendar className="w-4 h-4" />
+                          <span>
+                            Completed {format(new Date(assessment.completed_at), 'MMMM d, yyyy')}
+                          </span>
+                        </div>
+                      </div>
+                      
+                      <Button 
+                        onClick={() => handleViewResult(assessment.id)}
+                        className="bg-blue-600 hover:bg-blue-700"
+                      >
+                        <Eye className="w-4 h-4 mr-2" />
+                        View Report
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })
+          ) : (
+            <Card className="shadow-lg bg-white/95 backdrop-blur">
+              <CardContent className="p-12 text-center">
+                <Compass className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <p className="text-gray-600 text-lg mb-6">
+                  You haven't completed any assessments yet.
+                </p>
+                <Link to={createPageUrl('Assessment')}>
+                  <Button className="bg-blue-600 hover:bg-blue-700" size="lg">
+                    Take Your First Assessment
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
