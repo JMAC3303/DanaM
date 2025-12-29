@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Compass, Check, AlertTriangle, Users, BookOpen, Target } from 'lucide-react';
@@ -8,6 +8,8 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 
 export default function Home() {
+  const navigate = useNavigate();
+  
   const { data: hasCompletedAssessment } = useQuery({
     queryKey: ['has-completed-assessment'],
     queryFn: async () => {
@@ -19,6 +21,21 @@ export default function Home() {
       return assessments && assessments.length > 0;
     }
   });
+
+  const handleDiscoverYourCalling = async () => {
+    const isAuthenticated = await base44.auth.isAuthenticated();
+    
+    if (!isAuthenticated) {
+      base44.auth.redirectToLogin(window.location.pathname);
+      return;
+    }
+    
+    if (hasCompletedAssessment) {
+      navigate(createPageUrl('Dashboard'));
+    } else {
+      navigate(createPageUrl('Assessment'));
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50">
@@ -34,11 +51,13 @@ export default function Home() {
           <p className="text-lg text-gray-700 mb-10">
             Without clarity on your divine design, you risk wasting years pursuing paths that drain rather than energize you—or worse, creating a calling of your own instead of following God's.
           </p>
-          <Link to={createPageUrl('Assessment')}>
-            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl">
-              Discover Your Calling
-            </Button>
-          </Link>
+          <Button 
+            size="lg" 
+            className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl"
+            onClick={handleDiscoverYourCalling}
+          >
+            Discover Your Calling
+          </Button>
           {hasCompletedAssessment && (
             <div className="mt-4">
               <Link to={createPageUrl('Dashboard')}>
@@ -149,11 +168,13 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Link to={createPageUrl('Assessment')}>
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl">
-                Discover Your Calling
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl"
+              onClick={handleDiscoverYourCalling}
+            >
+              Discover Your Calling
+            </Button>
           </div>
         </div>
       </section>
@@ -217,11 +238,13 @@ export default function Home() {
           <p className="text-xl mb-8 text-gray-300">
             Stop wandering in confusion. Start walking in clarity. Take the free assessment now and discover how God uniquely designed you to serve His kingdom.
           </p>
-          <Link to={createPageUrl('Assessment')}>
-            <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold">
-              Discover Your Calling
-            </Button>
-          </Link>
+          <Button 
+            size="lg" 
+            className="bg-amber-500 hover:bg-amber-600 text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold"
+            onClick={handleDiscoverYourCalling}
+          >
+            Discover Your Calling
+          </Button>
           <p className="mt-6 text-sm text-gray-400">
             Takes 15 minutes • Biblically grounded • Completely free
           </p>
