@@ -37,8 +37,9 @@ export default function CompassVisualization({ results, size = 320 }) {
   const needleAngle = (primary - 1) * 40;
 
   return (
-    <div className="relative" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <div className="flex flex-col items-center gap-6">
+      <div className="relative" style={{ width: size, height: size }}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         {/* Outer glow effect */}
         <defs>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -189,41 +190,47 @@ export default function CompassVisualization({ results, size = 320 }) {
         })}
       </svg>
 
-      {/* Labels around compass */}
-      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
-        const angle = ((num - 1) * 40 - 90) * (Math.PI / 180);
-        const distance = labelRadius + 28;
-        const x = center + distance * Math.cos(angle) - 35;
-        const y = center + distance * Math.sin(angle) - 10;
+      </div>
 
-        const isPrimary = num === primary;
-        const isTop = topThree.includes(num);
-        
-        return (
-          <motion.div
-            key={`label-${num}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 + 0.05 * num }}
-            className="absolute pointer-events-none"
-            style={{
-              left: `${x}px`,
-              top: `${y}px`,
-              transform: 'translate(-50%, -50%)',
-              textAlign: 'center',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            <span 
-              className={`text-xs font-medium ${
-                isPrimary ? 'text-amber-600' : isTop ? 'text-sky-600' : 'text-gray-400'
-              }`}
+      {/* Key/Legend */}
+      <div className="grid grid-cols-3 gap-3 max-w-md">
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
+          const isPrimary = num === primary;
+          const isSecondary = num === secondary;
+          const isTertiary = num === tertiary;
+          
+          let textColor = 'text-gray-500';
+          let numberBg = 'bg-gray-200';
+          let fontWeight = 'font-normal';
+          
+          if (isPrimary) {
+            textColor = 'text-amber-600';
+            numberBg = 'bg-amber-500';
+            fontWeight = 'font-bold';
+          } else if (isSecondary || isTertiary) {
+            textColor = 'text-sky-600';
+            numberBg = 'bg-sky-500';
+            fontWeight = 'font-semibold';
+          }
+          
+          return (
+            <motion.div
+              key={`key-${num}`}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.8 + 0.05 * num }}
+              className="flex items-center gap-2"
             >
-              {CALLING_LABELS[num].label}
-            </span>
-          </motion.div>
-        );
-      })}
+              <div className={`${numberBg} text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-semibold flex-shrink-0`}>
+                {num}
+              </div>
+              <span className={`text-sm ${textColor} ${fontWeight}`}>
+                {CALLING_LABELS[num].label}
+              </span>
+            </motion.div>
+          );
+        })}
+      </div>
     </div>
   );
 }
