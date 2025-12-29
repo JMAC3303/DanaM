@@ -167,14 +167,14 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {[
-              'Your unique calling and how you reflect God's character',
-              'Biblical foundation with verses specific to your design',
-              'Strengths to steward for kingdom impact',
-              'Growth opportunities rooted in Scripture',
-              'Warning signs to help you stay on track',
-              'Path of Obedience with practical next steps',
-              'Discipleship guidance and mentorship resources',
-              'Personalized devotional and prayer prompts'
+              "Your unique calling and how you reflect God's character",
+              "Biblical foundation with verses specific to your design",
+              "Strengths to steward for kingdom impact",
+              "Growth opportunities rooted in Scripture",
+              "Warning signs to help you stay on track",
+              "Path of Obedience with practical next steps",
+              "Discipleship guidance and mentorship resources",
+              "Personalized devotional and prayer prompts"
             ].map((item, idx) => (
               <div key={idx} className="flex gap-3 items-start">
                 <Check className="w-6 h-6 flex-shrink-0 mt-1" />
