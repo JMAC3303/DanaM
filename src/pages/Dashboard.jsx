@@ -1,17 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Eye, RefreshCw, Calendar, Compass } from 'lucide-react';
+import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { format } from 'date-fns';
 import { CALLING_DATA } from '@/components/assessment/callingData';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
-export default function MyResults() {
+export default function Dashboard() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [showWarning, setShowWarning] = useState(false);
   
   const { data: assessments, isLoading } = useQuery({
     queryKey: ['all-assessments'],
@@ -32,11 +43,20 @@ export default function MyResults() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['current-assessment']);
+      setShowWarning(false);
       navigate(createPageUrl('Assessment'));
     }
   });
 
   const handleRetakeAssessment = () => {
+    if (assessments && assessments.length > 0) {
+      setShowWarning(true);
+    } else {
+      deleteInProgressMutation.mutate();
+    }
+  };
+
+  const confirmRetake = () => {
     deleteInProgressMutation.mutate();
   };
 
@@ -54,16 +74,47 @@ export default function MyResults() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
+      <AlertDialog open={showWarning} onOpenChange={setShowWarning}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2 text-amber-600">
+              <AlertTriangle className="w-6 h-6" />
+              Reassessment Warning
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3 pt-2">
+              <p className="text-base text-gray-700">
+                Taking a new assessment will create a new set of results. Your previous results will remain saved and accessible, but you'll have a new primary result.
+              </p>
+              <p className="text-base text-gray-700">
+                <strong>Consider this:</strong> Calling Discovery is designed to reveal how God uniquely wired you. Your core design doesn't change, though you may grow in understanding it over time.
+              </p>
+              <p className="text-sm text-gray-600 italic">
+                We recommend waiting at least 6-12 months between assessments for meaningful insight.
+              </p>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={confirmRetake}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
+              Continue to Assessment
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <div className="flex justify-center mb-4">
             <Compass className="w-16 h-16 text-amber-500" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            My Assessment Results
+            Your Dashboard
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            View your past assessments and track your spiritual journey.
+            View your assessment results and track your spiritual growth journey.
           </p>
         </div>
 
@@ -79,9 +130,15 @@ export default function MyResults() {
             ) : (
               <RefreshCw className="w-5 h-5 mr-2" />
             )}
-            Retake Assessment
+            {assessments && assessments.length > 0 ? 'Take New Assessment' : 'Start Assessment'}
           </Button>
         </div>
+
+        {assessments && assessments.length > 0 && (
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Your Assessment History</h2>
+          </div>
+        )}
 
         <div className="space-y-4">
           {assessments && assessments.length > 0 ? (
@@ -95,6 +152,11 @@ export default function MyResults() {
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
+                          {index === 0 && (
+                            <span className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
+                              CURRENT
+                            </span>
+                          )}
                           <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg">
                             {primary}
                           </div>
@@ -133,11 +195,11 @@ export default function MyResults() {
               <CardContent className="p-12 text-center">
                 <Compass className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                 <p className="text-gray-600 text-lg mb-6">
-                  You haven't completed any assessments yet.
+                  You haven't completed any assessments yet. Take your first Calling Discovery assessment to discover how God uniquely designed you.
                 </p>
                 <Link to={createPageUrl('Assessment')}>
                   <Button className="bg-blue-600 hover:bg-blue-700" size="lg">
-                    Take Your First Assessment
+                    Discover Your Calling
                   </Button>
                 </Link>
               </CardContent>
