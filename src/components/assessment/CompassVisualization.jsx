@@ -193,7 +193,7 @@ export default function CompassVisualization({ results, size = 320 }) {
       {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
         const angle = ((num - 1) * 40 - 90) * (Math.PI / 180);
         const distance = labelRadius + 28;
-        const x = center + distance * Math.cos(angle) - 30;
+        const x = center + distance * Math.cos(angle) - 40;
         const y = center + distance * Math.sin(angle);
 
         const isPrimary = num === primary;
