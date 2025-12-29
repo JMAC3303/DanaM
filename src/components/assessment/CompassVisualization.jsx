@@ -195,14 +195,9 @@ export default function CompassVisualization({ results, size = 320 }) {
         const distance = labelRadius + 28;
         const x = center + distance * Math.cos(angle);
         const y = center + distance * Math.sin(angle);
-        
+
         const isPrimary = num === primary;
         const isTop = topThree.includes(num);
-        
-        // Adjust vertical position for specific numbers to avoid overlap
-        let adjustedY = y;
-        if (num === 5) adjustedY = y + 8;
-        if (num === 6) adjustedY = y - 2;
         
         return (
           <motion.div
@@ -213,7 +208,7 @@ export default function CompassVisualization({ results, size = 320 }) {
             className="absolute pointer-events-none"
             style={{
               left: `${x}px`,
-              top: `${adjustedY}px`,
+              top: `${y}px`,
               transform: 'translate(-50%, -50%)',
               textAlign: 'center',
               whiteSpace: 'nowrap'
