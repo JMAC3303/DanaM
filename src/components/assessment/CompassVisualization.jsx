@@ -200,16 +200,16 @@ export default function CompassVisualization({ results, size = 320 }) {
           const isTertiary = num === tertiary;
           
           let textColor = 'text-gray-500';
-          let numberBg = 'bg-gray-200';
+          let numberBgStyle = { backgroundColor: '#E0E4E8' };
           let fontWeight = 'font-normal';
           
           if (isPrimary) {
             textColor = 'text-amber-600';
-            numberBg = 'bg-amber-500';
+            numberBgStyle = { backgroundColor: '#F5A623' };
             fontWeight = 'font-bold';
           } else if (isSecondary || isTertiary) {
             textColor = 'text-sky-600';
-            numberBg = 'bg-sky-500';
+            numberBgStyle = { backgroundColor: '#4A90E2' };
             fontWeight = 'font-semibold';
           }
           
@@ -221,7 +221,7 @@ export default function CompassVisualization({ results, size = 320 }) {
               transition={{ delay: 0.8 + 0.05 * num }}
               className="flex items-center gap-2"
             >
-              <div className={`${numberBg} text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-semibold flex-shrink-0`}>
+              <div className="text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-semibold flex-shrink-0" style={numberBgStyle}>
                 {num}
               </div>
               <span className={`text-sm ${textColor} ${fontWeight}`}>
