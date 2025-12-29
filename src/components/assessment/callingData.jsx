@@ -23,6 +23,18 @@ export const CALLING_DATA = {
       "Impatience with imperfection in yourself and others",
       "Risk of becoming rigid or judgmental"
     ],
+    warningSigns: [
+      "Constant criticism of yourself and others with no grace",
+      "Feeling superior or more righteous than those around you",
+      "Resentment toward those who don't meet your standards",
+      "Exhaustion from trying to fix everything yourself"
+    ],
+    pathOfObedience: [
+      { step: "Submit to God's Timeline", description: "Recognize that transformation happens on God's schedule, not yours. Trust His process." },
+      { step: "Extend Grace Daily", description: "Practice offering the same grace to yourself and others that God offers you through Christ." },
+      { step: "Rest in Christ's Perfection", description: "Your striving for excellence should flow from Christ's finished work, not your need to earn approval." },
+      { step: "Seek Accountability", description: "Meet regularly with a mentor who can lovingly challenge your self-righteousness and remind you of the gospel." }
+    ],
     growthInvitation: "Trust in the Lord with all your heart and lean not on your own understanding (Proverbs 3:5). Grace covers both your imperfections and others'.",
     nextSteps: [
       { title: "Reflect", description: "Spend 10 minutes journaling: How have I seen God use my desire for excellence?" },
@@ -54,6 +66,18 @@ export const CALLING_DATA = {
       "Neglecting your own needs while caring for others",
       "Struggle with receiving help or admitting limitations",
       "Tendency to base worth on being needed"
+    ],
+    warningSigns: [
+      "Feeling resentful when your service isn't recognized",
+      "Manipulating others through guilt or martyrdom",
+      "Complete depletion with nothing left to give",
+      "Inability to say no, even when God isn't calling you to serve"
+    ],
+    pathOfObedience: [
+      { step: "Receive Before You Give", description: "Spend time receiving from God daily before you serve others. You can't pour from an empty cup." },
+      { step: "Practice Healthy Boundaries", description: "Understand that saying 'no' to some things is saying 'yes' to God's best for you." },
+      { step: "Let Others Serve You", description: "Accept help graciously, recognizing that others need to use their gifts to serve too." },
+      { step: "Meet with a Mentor", description: "Find a mature believer who can help you discern between God's calling and people-pleasing." }
     ],
     growthInvitation: "Come to me, all you who are weary and burdened, and I will give you rest (Matthew 11:28). Your worth is in Christ, not in what you do for others.",
     nextSteps: [
@@ -87,6 +111,18 @@ export const CALLING_DATA = {
       "Difficulty being still or resting",
       "Temptation to cut corners to achieve results"
     ],
+    warningSigns: [
+      "Chronic anxiety about failure or falling behind",
+      "Compromising integrity or relationships for success",
+      "Feeling worthless when you're not producing",
+      "Building a ministry or career that glorifies you instead of God"
+    ],
+    pathOfObedience: [
+      { step: "Abide Before You Act", description: "Commit to daily time with God before your to-do list. Fruitfulness flows from intimacy with Him." },
+      { step: "Measure Success God's Way", description: "Ask regularly: Am I pursuing this for God's glory or my own validation?" },
+      { step: "Embrace Sabbath Rest", description: "Practice weekly rest as an act of trust that God is in control, not you." },
+      { step: "Walk with a Mentor", description: "Meet regularly with someone who will ask hard questions about your motivations and hold you accountable." }
+    ],
     growthInvitation: "Be still, and know that I am God (Psalm 46:10). Your fruitfulness flows from abiding in Christ, not from striving.",
     nextSteps: [
       { title: "Reflect", description: "Consider: What goals am I pursuing for God's glory vs. my own validation?" },
@@ -118,6 +154,18 @@ export const CALLING_DATA = {
       "Feeling misunderstood or different from others",
       "Tendency toward melancholy or emotional intensity",
       "Comparing yourself unfavorably to others"
+    ],
+    warningSigns: [
+      "Constant envy of others' gifts or circumstances",
+      "Self-absorption that pulls you away from community",
+      "Using creativity to express pain without seeking healing",
+      "Believing your suffering makes you more spiritual than others"
+    ],
+    pathOfObedience: [
+      { step: "Ground in God's Truth", description: "When emotions run high, anchor yourself in Scripture's truth about your identity in Christ." },
+      { step: "Practice Gratitude", description: "Daily name three ordinary blessings, training your eyes to see God's goodness." },
+      { step: "Stay in Community", description: "Resist the urge to isolate. Commit to regular fellowship even when you don't feel understood." },
+      { step: "Find a Spiritual Mentor", description: "Connect with a mature believer who can help you process emotions through a biblical lens." }
     ],
     growthInvitation: "I praise you because I am fearfully and wonderfully made (Psalm 139:14). Your uniqueness is by design, not deficiency.",
     nextSteps: [
@@ -151,6 +199,18 @@ export const CALLING_DATA = {
       "Over-preparing instead of acting",
       "Hoarding knowledge rather than sharing it"
     ],
+    warningSigns: [
+      "Using knowledge to feel superior to others",
+      "Chronic isolation with minimal meaningful relationships",
+      "Paralysis by analysis—never moving from study to action",
+      "Cynicism or skepticism that dismisses faith and emotion"
+    ],
+    pathOfObedience: [
+      { step: "Engage Relationally", description: "Commit to weekly face-to-face time with others, even when it feels uncomfortable." },
+      { step: "Share Your Wisdom", description: "Identify one person you can teach or mentor. God gave you knowledge to give away, not hoard." },
+      { step: "Balance Head and Heart", description: "Practice expressing emotions and vulnerability, not just thoughts and ideas." },
+      { step: "Submit to a Mentor", description: "Find a wise, relational believer who can challenge your tendency toward isolation and intellectualism." }
+    ],
     growthInvitation: "Knowledge puffs up while love builds up (1 Corinthians 8:1). True wisdom is applied in love and relationship.",
     nextSteps: [
       { title: "Reflect", description: "Journal about a time when your understanding helped someone else." },
@@ -182,6 +242,18 @@ export const CALLING_DATA = {
       "Anxiety about uncertainty or worst-case scenarios",
       "Difficulty trusting others or letting go of control",
       "Chronic doubt or second-guessing"
+    ],
+    warningSigns: [
+      "Constant fear and worst-case scenario thinking",
+      "Controlling others in the name of 'protection'",
+      "Inability to move forward without complete certainty",
+      "Questioning God's goodness or faithfulness in hard times"
+    ],
+    pathOfObedience: [
+      { step: "Practice Trust Daily", description: "Each morning, give one specific worry to God and choose to trust Him with it throughout the day." },
+      { step: "Take Faith Steps", description: "Regularly do something that requires trust in God without having all the answers or guarantees." },
+      { step: "Build True Community", description: "Invest in relationships where you can be vulnerable about your fears and receive support." },
+      { step: "Walk with a Mentor", description: "Find a faith-filled mentor who can help you distinguish between wisdom and anxiety-driven control." }
     ],
     growthInvitation: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God (Philippians 4:6).",
     nextSteps: [
@@ -215,6 +287,18 @@ export const CALLING_DATA = {
       "Overcommitting or spreading yourself too thin",
       "Struggling with follow-through or depth"
     ],
+    warningSigns: [
+      "Using humor or distraction to avoid dealing with real problems",
+      "Chronic restlessness and inability to be present",
+      "Escaping into busyness, entertainment, or new experiences",
+      "Shallow relationships with no real intimacy or commitment"
+    ],
+    pathOfObedience: [
+      { step: "Sit with Difficulty", description: "Practice staying present with hard emotions rather than escaping. Trust God in the valley, not just the mountaintop." },
+      { step: "Choose Depth Over Breadth", description: "Commit fully to fewer things rather than dabbling in many. Finish what you start." },
+      { step: "Be Still Regularly", description: "Schedule daily time for silence and solitude with God, without distractions or entertainment." },
+      { step: "Connect with a Mentor", description: "Find a grounded mentor who can help you develop follow-through and face difficult realities with faith." }
+    ],
     growthInvitation: "Weeping may stay for the night, but rejoicing comes in the morning (Psalm 30:5). True hope doesn't avoid suffering but trusts God through it.",
     nextSteps: [
       { title: "Reflect", description: "Write about a time when your optimism helped someone during a hard season." },
@@ -247,6 +331,18 @@ export const CALLING_DATA = {
       "Difficulty with vulnerability or gentleness",
       "Impatience with weakness in yourself or others"
     ],
+    warningSigns: [
+      "Using strength to control or intimidate rather than protect",
+      "Refusing to admit weakness or ask for help",
+      "Running over people to achieve your agenda",
+      "Building a kingdom for yourself rather than advancing God's kingdom"
+    ],
+    pathOfObedience: [
+      { step: "Practice Meekness", description: "Strength under God's control. Daily ask: Am I using my power to serve or to dominate?" },
+      { step: "Embrace Vulnerability", description: "Share your struggles with trusted friends. True strength includes admitting weakness." },
+      { step: "Listen Before Acting", description: "Make space to hear others' perspectives fully before moving to solutions or action." },
+      { step: "Submit to a Mentor", description: "Find a bold, godly leader who isn't intimidated by you and can speak truth into your blind spots." }
+    ],
     growthInvitation: "Blessed are the meek, for they will inherit the earth (Matthew 5:5). True strength is shown in gentleness and surrender to God.",
     nextSteps: [
       { title: "Reflect", description: "Consider: How has God used my strength to protect or champion others?" },
@@ -278,6 +374,18 @@ export const CALLING_DATA = {
       "Avoiding conflict or necessary confrontation",
       "Losing your own voice while accommodating others",
       "Passivity or indecision"
+    ],
+    warningSigns: [
+      "Chronic indecision and inability to take a stand",
+      "Losing yourself completely in others' agendas",
+      "Numbing out through passivity, media, or routine",
+      "Avoiding all conflict, even when God calls you to speak truth"
+    ],
+    pathOfObedience: [
+      { step: "Find Your Voice", description: "Practice stating your opinion clearly, especially when it differs from others. Your voice matters." },
+      { step: "Embrace Holy Conflict", description: "Recognize that sometimes love requires confrontation. Peace isn't the absence of conflict but the presence of truth." },
+      { step: "Engage Actively", description: "Make decisions promptly. Don't wait for perfect clarity—trust God and move forward." },
+      { step: "Work with a Mentor", description: "Find a direct, truth-telling mentor who can draw out your voice and challenge your passivity." }
     ],
     growthInvitation: "There is a time for everything... a time to be silent and a time to speak (Ecclesiastes 3:1,7). Peace sometimes requires speaking up.",
     nextSteps: [
