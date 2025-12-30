@@ -9,13 +9,13 @@ import { base44 } from '@/api/base44Client';
 
 export default function Home() {
   const navigate = useNavigate();
-  
+
   const { data: hasCompletedAssessment } = useQuery({
     queryKey: ['has-completed-assessment'],
     queryFn: async () => {
       const assessments = await base44.entities.Assessment.filter(
-        { status: 'completed' }, 
-        '-completed_at', 
+        { status: 'completed' },
+        '-completed_at',
         1
       );
       return assessments && assessments.length > 0;
@@ -43,13 +43,13 @@ export default function Home() {
       <section className="py-20 px-4 relative">
         <div className="max-w-4xl mx-auto text-center">
 
-          <img 
-            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
-            alt="Calling Navigator" 
-            className="w-32 h-32 mx-auto mb-8 drop-shadow-2xl"
-          />
+          <img
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png"
+            alt="Calling Navigator"
+            className="w-32 h-32 mx-auto mb-8 drop-shadow-2xl" />
+
           <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-[#d4a04c]/20 to-[#1e3a5f]/20 rounded-full border border-[#d4a04c]/30">
-            <p className="text-sm font-semibold text-[#1e3a5f] tracking-wide">CREATED BY THE KING</p>
+            <p className="text-sm font-semibold text-[#1e3a5f] tracking-wide">YOU ARE CREATED BY THE KING</p>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
             Struggling to Understand Your God-Given Purpose?
@@ -60,22 +60,22 @@ export default function Home() {
           <p className="text-lg text-gray-700 mb-10">
             Without clarity on your divine design, you risk wasting years pursuing paths that drain rather than energize you—or worse, creating a calling of your own instead of following God's.
           </p>
-          <Button 
-            size="lg" 
+          <Button
+            size="lg"
             className="bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white text-lg px-8 py-6 shadow-xl border-2 border-[#d4a04c]"
-            onClick={handleDiscoverYourCalling}
-          >
+            onClick={handleDiscoverYourCalling}>
+
             Discover Your Calling
           </Button>
-          {hasCompletedAssessment && (
-            <div className="mt-4">
+          {hasCompletedAssessment &&
+          <div className="mt-4">
               <Link to={createPageUrl('Dashboard')}>
                 <Button variant="outline" size="lg" className="text-base">
                   Go to Dashboard
                 </Button>
               </Link>
             </div>
-          )}
+          }
         </div>
       </section>
 
@@ -231,11 +231,11 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white text-lg px-8 py-6 shadow-xl border-2 border-[#d4a04c]"
-              onClick={handleDiscoverYourCalling}
-            >
+              onClick={handleDiscoverYourCalling}>
+
               Discover Your Calling
             </Button>
           </div>
@@ -251,20 +251,20 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {[
-              "Your unique calling and how you reflect God's character",
-              "Biblical foundation with verses specific to your design",
-              "Strengths to steward for kingdom impact",
-              "Growth opportunities rooted in Scripture",
-              "Warning signs to help you stay on track",
-              "Path of Obedience with practical next steps",
-              "Discipleship guidance and mentorship resources",
-              "Personalized devotional and prayer prompts"
-            ].map((item, idx) => (
-              <div key={idx} className="flex gap-3 items-start">
+            "Your unique calling and how you reflect God's character",
+            "Biblical foundation with verses specific to your design",
+            "Strengths to steward for kingdom impact",
+            "Growth opportunities rooted in Scripture",
+            "Warning signs to help you stay on track",
+            "Path of Obedience with practical next steps",
+            "Discipleship guidance and mentorship resources",
+            "Personalized devotional and prayer prompts"].
+            map((item, idx) =>
+            <div key={idx} className="flex gap-3 items-start">
                 <Check className="w-6 h-6 flex-shrink-0 mt-1" />
                 <span className="text-lg">{item}</span>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -297,11 +297,11 @@ export default function Home() {
         <div className="max-w-4xl mx-auto text-center relative">
           {/* Elegant frame around logo */}
           <div className="inline-block mb-6 p-6 rounded-full bg-gradient-to-br from-[#d4a04c]/20 to-transparent">
-            <img 
-              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
-              alt="Calling Navigator" 
-              className="w-24 h-24 mx-auto drop-shadow-2xl"
-            />
+            <img
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png"
+              alt="Calling Navigator"
+              className="w-24 h-24 mx-auto drop-shadow-2xl" />
+
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Your Calling Awaits Discovery
@@ -309,11 +309,11 @@ export default function Home() {
           <p className="text-xl mb-8 text-gray-300">
             Stop wandering in confusion. Start walking in clarity. Take the free assessment now and discover how God uniquely designed you to serve His kingdom.
           </p>
-          <Button 
-            size="lg" 
+          <Button
+            size="lg"
             className="bg-[#d4a04c] hover:bg-[#c49043] text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold"
-            onClick={handleDiscoverYourCalling}
-          >
+            onClick={handleDiscoverYourCalling}>
+
             Discover Your Calling
           </Button>
           <p className="mt-6 text-sm text-gray-400">
@@ -321,6 +321,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 }
