@@ -152,13 +152,38 @@ export default function Home() {
 
       {/* How It Works */}
       <section className="py-16 px-4 relative">
-        {/* Subtle pattern background */}
-        <div className="absolute inset-0 opacity-5">
-          <svg width="100%" height="100%">
-            <pattern id="royal-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-              <circle cx="30" cy="30" r="2" fill="#1e3a5f" />
-            </pattern>
-            <rect width="100%" height="100%" fill="url(#royal-pattern)" />
+        {/* Elegant Compass Rose Background */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-5">
+          <svg width="600" height="600" viewBox="0 0 200 200" className="text-[#1e3a5f]">
+            {/* Outer circle */}
+            <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" strokeWidth="0.5" />
+
+            {/* Main compass points */}
+            <path d="M100 10 L105 95 L100 100 L95 95 Z" fill="currentColor" />
+            <path d="M100 190 L105 105 L100 100 L95 105 Z" fill="currentColor" opacity="0.6" />
+            <path d="M190 100 L105 105 L100 100 L105 95 Z" fill="currentColor" opacity="0.6" />
+            <path d="M10 100 L95 105 L100 100 L95 95 Z" fill="currentColor" opacity="0.6" />
+
+            {/* Diagonal points */}
+            <path d="M160 40 L105 98 L100 100 L98 95 Z" fill="currentColor" opacity="0.4" />
+            <path d="M40 160 L95 102 L100 100 L102 105 Z" fill="currentColor" opacity="0.4" />
+            <path d="M160 160 L102 105 L100 100 L105 102 Z" fill="currentColor" opacity="0.4" />
+            <path d="M40 40 L98 95 L100 100 L95 98 Z" fill="currentColor" opacity="0.4" />
+
+            {/* Center circle */}
+            <circle cx="100" cy="100" r="5" fill="currentColor" />
+
+            {/* Decorative tick marks */}
+            {[...Array(12)].map((_, i) => {
+              const angle = (i * 30 - 90) * Math.PI / 180;
+              const x1 = 100 + 85 * Math.cos(angle);
+              const y1 = 100 + 85 * Math.sin(angle);
+              const x2 = 100 + 90 * Math.cos(angle);
+              const y2 = 100 + 90 * Math.sin(angle);
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="0.5" />;
+            })}
           </svg>
         </div>
 
