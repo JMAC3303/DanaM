@@ -51,13 +51,8 @@ export default function Home() {
           <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-[#d4a04c]/20 to-[#1e3a5f]/20 rounded-full border border-[#d4a04c]/30">
             <p className="text-sm font-semibold text-[#1e3a5f] tracking-wide">CREATED BY THE KING</p>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 relative">
-            <span className="relative">
-              Struggling to Understand Your God-Given Purpose?
-              <svg className="absolute -top-8 -right-8 w-16 h-16 text-[#d4a04c]/20" fill="currentColor" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" />
-              </svg>
-            </span>
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Struggling to Understand Your God-Given Purpose?
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
             Many believers wrestle with confusion about their calling, unsure how God uniquely designed them to serve His kingdom.
