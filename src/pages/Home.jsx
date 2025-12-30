@@ -46,12 +46,7 @@ export default function Home() {
       {/* Hero Section - The Problem */}
       <section className="py-20 px-4 relative">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Crown accent above logo */}
-          <div className="mb-4">
-            <svg className="w-16 h-16 mx-auto text-[#d4a04c]" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
-            </svg>
-          </div>
+
           <img 
             src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
             alt="Calling Navigator" 
@@ -103,11 +98,9 @@ export default function Home() {
           <div className="text-center mb-12">
             {/* Royal divider */}
             <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#d4a04c]"></div>
-              <svg className="w-8 h-8 text-[#d4a04c]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
-              </svg>
-              <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#d4a04c]"></div>
+              <div className="w-24 h-px bg-gradient-to-r from-transparent to-[#d4a04c]"></div>
+              <div className="w-2 h-2 rounded-full bg-[#d4a04c]"></div>
+              <div className="w-24 h-px bg-gradient-to-l from-transparent to-[#d4a04c]"></div>
             </div>
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Introducing Calling Navigator
@@ -280,15 +273,6 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="py-20 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white relative overflow-hidden">
-        {/* Royal pattern overlay */}
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%">
-            <pattern id="crown-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-              <path d="M40 20l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12z" fill="#d4a04c" />
-            </pattern>
-            <rect width="100%" height="100%" fill="url(#crown-pattern)" />
-          </svg>
-        </div>
 
         <div className="max-w-4xl mx-auto text-center relative">
           {/* Elegant frame around logo */}
