@@ -116,7 +116,7 @@ export default function Dashboard() {
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction 
               onClick={confirmRetake}
-              className="bg-blue-600 hover:bg-blue-700"
+              className="bg-[#1e3a5f] hover:bg-[#2a4c6f]"
             >
               Continue to Assessment
             </AlertDialogAction>
@@ -165,7 +165,11 @@ export default function Dashboard() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <div className="flex justify-center mb-4">
-            <Compass className="w-16 h-16 text-amber-500" />
+            <img 
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8948cf888_image.png" 
+              alt="Calling Navigator" 
+              className="w-20 h-20"
+            />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
             Your Dashboard
@@ -179,7 +183,7 @@ export default function Dashboard() {
           <Button 
             onClick={handleRetakeAssessment}
             disabled={deleteInProgressMutation.isPending}
-            className="bg-blue-600 hover:bg-blue-700"
+            className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border-2 border-[#d4a04c]"
             size="lg"
           >
             {deleteInProgressMutation.isPending ? (
@@ -210,7 +214,7 @@ export default function Dashboard() {
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
                           {index === 0 && (
-                            <span className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
+                            <span className="bg-[#1e3a5f] text-white text-xs font-bold px-2 py-1 rounded border border-[#d4a04c]">
                               CURRENT
                             </span>
                           )}
@@ -238,7 +242,7 @@ export default function Dashboard() {
                         <div className="flex gap-2">
                         <Button 
                           onClick={() => handleViewResult(assessment.id)}
-                          className="bg-blue-600 hover:bg-blue-700"
+                          className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border border-[#5fb3d6]"
                         >
                           <Eye className="w-4 h-4 mr-2" />
                           View Report
@@ -264,7 +268,7 @@ export default function Dashboard() {
                   You haven't completed any assessments yet. Take your first Calling Discovery assessment to discover how God uniquely designed you.
                 </p>
                 <Link to={createPageUrl('Assessment')}>
-                  <Button className="bg-blue-600 hover:bg-blue-700" size="lg">
+                  <Button className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border-2 border-[#d4a04c]" size="lg">
                     Discover Your Calling
                   </Button>
                 </Link>

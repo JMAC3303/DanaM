@@ -42,6 +42,11 @@ export default function Home() {
       {/* Hero Section - The Problem */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
+          <img 
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8948cf888_image.png" 
+            alt="Calling Navigator" 
+            className="w-32 h-32 mx-auto mb-8"
+          />
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
             Struggling to Understand Your God-Given Purpose?
           </h1>
@@ -53,7 +58,7 @@ export default function Home() {
           </p>
           <Button 
             size="lg" 
-            className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl"
+            className="bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white text-lg px-8 py-6 shadow-xl border-2 border-[#d4a04c]"
             onClick={handleDiscoverYourCalling}
           >
             Discover Your Calling
@@ -85,8 +90,8 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                  <Compass className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-[#5fb3d6]/20 rounded-full flex items-center justify-center mb-4">
+                  <Compass className="w-6 h-6 text-[#1e3a5f]" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Discover Your Design</h3>
                 <p className="text-gray-600">
@@ -97,8 +102,8 @@ export default function Home() {
 
             <Card className="shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6 text-amber-600" />
+                <div className="w-12 h-12 bg-[#d4a04c]/20 rounded-full flex items-center justify-center mb-4">
+                  <Target className="w-6 h-6 text-[#d4a04c]" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Walk in Obedience</h3>
                 <p className="text-gray-600">
@@ -109,8 +114,8 @@ export default function Home() {
 
             <Card className="shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
-                  <Users className="w-6 h-6 text-green-600" />
+                <div className="w-12 h-12 bg-[#5fb3d6]/20 rounded-full flex items-center justify-center mb-4">
+                  <Users className="w-6 h-6 text-[#5fb3d6]" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Grow with Mentorship</h3>
                 <p className="text-gray-600">
@@ -170,7 +175,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Button 
               size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6 shadow-xl"
+              className="bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white text-lg px-8 py-6 shadow-xl border-2 border-[#d4a04c]"
               onClick={handleDiscoverYourCalling}
             >
               Discover Your Calling
@@ -180,7 +185,7 @@ export default function Home() {
       </section>
 
       {/* What You'll Learn */}
-      <section className="py-16 px-4 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+      <section className="py-16 px-4 bg-gradient-to-br from-[#1e3a5f] to-[#2a4c6f] text-white">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl font-bold text-center mb-12">
             What Your Report Includes
@@ -209,10 +214,10 @@ export default function Home() {
       {/* The Stakes */}
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-amber-50 border-amber-200 border-2 shadow-xl">
+          <Card className="bg-[#d4a04c]/10 border-[#d4a04c] border-2 shadow-xl">
             <CardContent className="pt-6">
               <div className="flex gap-4 items-start mb-4">
-                <AlertTriangle className="w-8 h-8 text-amber-600 flex-shrink-0" />
+                <AlertTriangle className="w-8 h-8 text-[#d4a04c] flex-shrink-0" />
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">Don't Create Your Own Calling</h3>
                   <p className="text-gray-700 text-lg leading-relaxed mb-4">
@@ -231,7 +236,11 @@ export default function Home() {
       {/* Final CTA */}
       <section className="py-20 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
         <div className="max-w-4xl mx-auto text-center">
-          <BookOpen className="w-16 h-16 mx-auto mb-6 text-amber-400" />
+          <img 
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8948cf888_image.png" 
+            alt="Calling Navigator" 
+            className="w-24 h-24 mx-auto mb-6"
+          />
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Your Calling Awaits Discovery
           </h2>
@@ -240,7 +249,7 @@ export default function Home() {
           </p>
           <Button 
             size="lg" 
-            className="bg-amber-500 hover:bg-amber-600 text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold"
+            className="bg-[#d4a04c] hover:bg-[#c49043] text-gray-900 text-lg px-10 py-6 shadow-xl font-semibold"
             onClick={handleDiscoverYourCalling}
           >
             Discover Your Calling

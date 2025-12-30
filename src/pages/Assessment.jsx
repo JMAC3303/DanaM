@@ -162,7 +162,7 @@ export default function Assessment() {
   if (loadingAssessment || !assessmentId) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#1e3a5f]" />
       </div>
     );
   }
@@ -247,7 +247,7 @@ export default function Assessment() {
               <Button
                 onClick={handleNext}
                 disabled={currentResponse === undefined || updateAssessmentMutation.isPending}
-                className="bg-blue-600 hover:bg-blue-700 px-8"
+                className="bg-[#1e3a5f] hover:bg-[#2a4c6f] px-8 border border-[#5fb3d6]"
               >
                 {updateAssessmentMutation.isPending ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

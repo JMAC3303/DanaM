@@ -22,30 +22,34 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen">
-      <nav className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+      <nav className="bg-[#1e3a5f] border-b border-[#2a4c6f] shadow-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <Link to={createPageUrl('Home')} className="flex items-center gap-2 text-gray-800 hover:text-blue-600 transition-colors">
-              <Compass className="w-6 h-6 text-amber-500" />
+            <Link to={createPageUrl('Home')} className="flex items-center gap-3 hover:opacity-90 transition-opacity">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8948cf888_image.png" 
+                alt="Calling Navigator" 
+                className="w-12 h-12"
+              />
               <div className="flex flex-col">
-                <span className="font-bold text-lg leading-tight">Calling Navigator</span>
-                <span className="text-xs text-gray-500">Calling Discovery</span>
+                <span className="font-bold text-lg leading-tight text-white">Calling Navigator</span>
+                <span className="text-xs text-[#5fb3d6]">Calling Discovery</span>
               </div>
             </Link>
             
             <div className="flex items-center gap-4">
               <Link 
                 to={createPageUrl('Home')} 
-                className="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
               >
                 <Home className="w-4 h-4" />
                 <span className="hidden sm:inline">Home</span>
               </Link>
-              
+
               {hasCompletedAssessment && (
                 <Link 
                   to={createPageUrl('Dashboard')} 
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
                 >
                   <FileText className="w-4 h-4" />
                   <span className="hidden sm:inline">Dashboard</span>
