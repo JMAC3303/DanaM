@@ -166,7 +166,7 @@ export default function Dashboard() {
         <div className="text-center mb-12">
           <div className="flex justify-center mb-4">
             <img 
-              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8948cf888_image.png" 
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
               alt="Calling Navigator" 
               className="w-20 h-20"
             />
