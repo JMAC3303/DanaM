@@ -179,21 +179,23 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <div className="mb-8 flex justify-center">
-          <Button 
-            onClick={handleRetakeAssessment}
-            disabled={deleteInProgressMutation.isPending}
-            className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border-2 border-[#d4a04c]"
-            size="lg"
-          >
-            {deleteInProgressMutation.isPending ? (
-              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-            ) : (
-              <RefreshCw className="w-5 h-5 mr-2" />
-            )}
-            {assessments && assessments.length > 0 ? 'Take New Assessment' : 'Start Assessment'}
-          </Button>
-        </div>
+        {assessments && assessments.length > 0 && (
+          <div className="mb-8 flex justify-center">
+            <Button 
+              onClick={handleRetakeAssessment}
+              disabled={deleteInProgressMutation.isPending}
+              className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border-2 border-[#d4a04c]"
+              size="lg"
+            >
+              {deleteInProgressMutation.isPending ? (
+                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+              ) : (
+                <RefreshCw className="w-5 h-5 mr-2" />
+              )}
+              Take New Assessment
+            </Button>
+          </div>
+        )}
 
         {assessments && assessments.length > 0 && (
           <div className="mb-8">
@@ -267,11 +269,19 @@ export default function Dashboard() {
                 <p className="text-gray-600 text-lg mb-6">
                   You haven't completed any assessments yet. Take your first Calling Discovery assessment to discover how God uniquely designed you.
                 </p>
-                <Link to={createPageUrl('Assessment')}>
-                  <Button className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border-2 border-[#d4a04c]" size="lg">
-                    Discover Your Calling
-                  </Button>
-                </Link>
+                <Button 
+                  onClick={handleRetakeAssessment}
+                  disabled={deleteInProgressMutation.isPending}
+                  className="bg-[#1e3a5f] hover:bg-[#2a4c6f] border-2 border-[#d4a04c]" 
+                  size="lg"
+                >
+                  {deleteInProgressMutation.isPending ? (
+                    <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  ) : (
+                    <Compass className="w-5 h-5 mr-2" />
+                  )}
+                  Take Your First Assessment
+                </Button>
               </CardContent>
             </Card>
           )}

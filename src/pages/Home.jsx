@@ -24,17 +24,13 @@ export default function Home() {
 
   const handleDiscoverYourCalling = async () => {
     const isAuthenticated = await base44.auth.isAuthenticated();
-    
+
     if (!isAuthenticated) {
-      base44.auth.redirectToLogin(window.location.pathname);
+      base44.auth.redirectToLogin(createPageUrl('Dashboard'));
       return;
     }
-    
-    if (hasCompletedAssessment) {
-      navigate(createPageUrl('Dashboard'));
-    } else {
-      navigate(createPageUrl('Assessment'));
-    }
+
+    navigate(createPageUrl('Dashboard'));
   };
 
   return (
