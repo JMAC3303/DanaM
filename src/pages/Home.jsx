@@ -38,17 +38,35 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 relative overflow-hidden">
+      {/* Elegant decorative elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#d4a04c]/10 to-transparent rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-[#1e3a5f]/10 to-transparent rounded-full blur-3xl"></div>
+
       {/* Hero Section - The Problem */}
-      <section className="py-20 px-4">
+      <section className="py-20 px-4 relative">
         <div className="max-w-4xl mx-auto text-center">
+          {/* Crown accent above logo */}
+          <div className="mb-4">
+            <svg className="w-16 h-16 mx-auto text-[#d4a04c]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
+            </svg>
+          </div>
           <img 
             src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
             alt="Calling Navigator" 
-            className="w-32 h-32 mx-auto mb-8"
+            className="w-32 h-32 mx-auto mb-8 drop-shadow-2xl"
           />
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-            Struggling to Understand Your God-Given Purpose?
+          <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-[#d4a04c]/20 to-[#1e3a5f]/20 rounded-full border border-[#d4a04c]/30">
+            <p className="text-sm font-semibold text-[#1e3a5f] tracking-wide">CREATED BY THE KING</p>
+          </div>
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 relative">
+            <span className="relative">
+              Struggling to Understand Your God-Given Purpose?
+              <svg className="absolute -top-8 -right-8 w-16 h-16 text-[#d4a04c]/20" fill="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
             Many believers wrestle with confusion about their calling, unsure how God uniquely designed them to serve His kingdom.
@@ -76,9 +94,21 @@ export default function Home() {
       </section>
 
       {/* The Solution */}
-      <section className="py-16 px-4 bg-white/80">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-16 px-4 bg-white/80 relative">
+        {/* Decorative corner elements */}
+        <div className="absolute top-0 left-0 w-32 h-32 border-t-4 border-l-4 border-[#d4a04c]/30 rounded-tl-3xl"></div>
+        <div className="absolute top-0 right-0 w-32 h-32 border-t-4 border-r-4 border-[#d4a04c]/30 rounded-tr-3xl"></div>
+
+        <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
+            {/* Royal divider */}
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#d4a04c]"></div>
+              <svg className="w-8 h-8 text-[#d4a04c]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
+              </svg>
+              <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#d4a04c]"></div>
+            </div>
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Introducing Calling Navigator
             </h2>
@@ -88,9 +118,9 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c]">
               <CardContent className="pt-6">
-                <div className="w-12 h-12 bg-[#5fb3d6]/20 rounded-full flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#5fb3d6]/20 to-[#d4a04c]/20 rounded-full flex items-center justify-center mb-4 ring-4 ring-[#5fb3d6]/10">
                   <Compass className="w-6 h-6 text-[#1e3a5f]" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Discover Your Design</h3>
@@ -100,9 +130,9 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c]">
               <CardContent className="pt-6">
-                <div className="w-12 h-12 bg-[#d4a04c]/20 rounded-full flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#d4a04c]/20 to-[#1e3a5f]/20 rounded-full flex items-center justify-center mb-4 ring-4 ring-[#d4a04c]/10">
                   <Target className="w-6 h-6 text-[#d4a04c]" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Walk in Obedience</h3>
@@ -112,9 +142,9 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c]">
               <CardContent className="pt-6">
-                <div className="w-12 h-12 bg-[#5fb3d6]/20 rounded-full flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#5fb3d6]/20 to-[#d4a04c]/20 rounded-full flex items-center justify-center mb-4 ring-4 ring-[#5fb3d6]/10">
                   <Users className="w-6 h-6 text-[#5fb3d6]" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Grow with Mentorship</h3>
@@ -128,15 +158,30 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-16 px-4 relative">
+        {/* Subtle pattern background */}
+        <div className="absolute inset-0 opacity-5">
+          <svg width="100%" height="100%">
+            <pattern id="royal-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+              <circle cx="30" cy="30" r="2" fill="#1e3a5f" />
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#royal-pattern)" />
+          </svg>
+        </div>
+
+        <div className="max-w-4xl mx-auto relative">
+          <div className="text-center mb-12">
+            <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-[#d4a04c]/10 to-transparent rounded-full">
+              <p className="text-sm font-semibold text-[#1e3a5f] tracking-wide">YOUR ROYAL INVITATION</p>
+            </div>
+          </div>
           <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">
             Your Journey in 3 Simple Steps
           </h2>
 
           <div className="space-y-8">
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#1e3a5f] text-white rounded-full flex items-center justify-center font-bold text-xl border-2 border-[#d4a04c]">
+            <div className="flex gap-6 items-start group">
+              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#1e3a5f] to-[#2a4c6f] text-white rounded-full flex items-center justify-center font-bold text-xl border-2 border-[#d4a04c] shadow-lg group-hover:scale-110 transition-transform duration-300">
                 1
               </div>
               <div>
@@ -147,8 +192,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#1e3a5f] text-white rounded-full flex items-center justify-center font-bold text-xl border-2 border-[#d4a04c]">
+            <div className="flex gap-6 items-start group">
+              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#1e3a5f] to-[#2a4c6f] text-white rounded-full flex items-center justify-center font-bold text-xl border-2 border-[#d4a04c] shadow-lg group-hover:scale-110 transition-transform duration-300">
                 2
               </div>
               <div>
@@ -159,8 +204,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#1e3a5f] text-white rounded-full flex items-center justify-center font-bold text-xl border-2 border-[#d4a04c]">
+            <div className="flex gap-6 items-start group">
+              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#1e3a5f] to-[#2a4c6f] text-white rounded-full flex items-center justify-center font-bold text-xl border-2 border-[#d4a04c] shadow-lg group-hover:scale-110 transition-transform duration-300">
                 3
               </div>
               <div>
@@ -234,13 +279,26 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <img 
-            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
-            alt="Calling Navigator" 
-            className="w-24 h-24 mx-auto mb-6"
-          />
+      <section className="py-20 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white relative overflow-hidden">
+        {/* Royal pattern overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <svg width="100%" height="100%">
+            <pattern id="crown-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M40 20l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12z" fill="#d4a04c" />
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#crown-pattern)" />
+          </svg>
+        </div>
+
+        <div className="max-w-4xl mx-auto text-center relative">
+          {/* Elegant frame around logo */}
+          <div className="inline-block mb-6 p-6 rounded-full bg-gradient-to-br from-[#d4a04c]/20 to-transparent">
+            <img 
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
+              alt="Calling Navigator" 
+              className="w-24 h-24 mx-auto drop-shadow-2xl"
+            />
+          </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Your Calling Awaits Discovery
           </h2>
