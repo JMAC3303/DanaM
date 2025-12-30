@@ -24,7 +24,7 @@ export default function Layout({ children, currentPageName }) {
     <div className="min-h-screen">
       <nav className="bg-[#1e3a5f] border-b border-[#2a4c6f] shadow-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-20">
             <Link to={createPageUrl('Home')} className="flex items-center gap-3 hover:opacity-90 transition-opacity">
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
