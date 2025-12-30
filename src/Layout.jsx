@@ -29,7 +29,7 @@ export default function Layout({ children, currentPageName }) {
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6952bd59ea3e693c2dd871b9/8722a0fff_CallingNavigator1.png" 
                 alt="Calling Navigator" 
-                className="w-12 h-12"
+                className="w-16 h-16"
               />
               <div className="flex flex-col">
                 <span className="font-bold text-lg leading-tight text-white">Calling Navigator</span>
