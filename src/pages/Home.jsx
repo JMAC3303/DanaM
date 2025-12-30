@@ -149,7 +149,7 @@ export default function Home() {
       {/* How It Works */}
       <section className="py-16 px-4 relative">
         {/* Elegant Compass Rose Background */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-5">
+        <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
           <svg width="600" height="600" viewBox="0 0 200 200" className="text-[#1e3a5f]">
             {/* Outer circle */}
             <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" strokeWidth="0.5" />
@@ -172,14 +172,18 @@ export default function Home() {
             <circle cx="100" cy="100" r="5" fill="currentColor" />
 
             {/* Decorative tick marks */}
-            {[...Array(12)].map((_, i) => {
-              const angle = (i * 30 - 90) * Math.PI / 180;
-              const x1 = 100 + 85 * Math.cos(angle);
-              const y1 = 100 + 85 * Math.sin(angle);
-              const x2 = 100 + 90 * Math.cos(angle);
-              const y2 = 100 + 90 * Math.sin(angle);
-              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="0.5" />;
-            })}
+            <line x1="100" y1="5" x2="100" y2="10" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="143.3" y1="25" x2="147.9" y2="27.5" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="175" y1="65" x2="180" y2="65" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="195" y1="100" x2="190" y2="100" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="175" y1="135" x2="180" y2="135" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="143.3" y1="175" x2="147.9" y2="172.5" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="100" y1="195" x2="100" y2="190" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="56.7" y1="175" x2="52.1" y2="172.5" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="25" y1="135" x2="20" y2="135" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="5" y1="100" x2="10" y2="100" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="25" y1="65" x2="20" y2="65" stroke="currentColor" strokeWidth="0.5" />
+            <line x1="56.7" y1="25" x2="52.1" y2="27.5" stroke="currentColor" strokeWidth="0.5" />
           </svg>
         </div>
 
