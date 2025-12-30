@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle } from 'lucide-react';
+import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle, Trash2 } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { format } from 'date-fns';
 import { CALLING_DATA } from '@/components/assessment/callingData';
@@ -23,6 +23,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [showWarning, setShowWarning] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState(null);
   
   const { data: assessments, isLoading } = useQuery({
     queryKey: ['all-assessments'],
@@ -64,6 +65,24 @@ export default function Dashboard() {
     navigate(createPageUrl('Results') + `?id=${assessmentId}`);
   };
 
+  const deleteAssessmentMutation = useMutation({
+    mutationFn: (assessmentId) => base44.entities.Assessment.delete(assessmentId),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['all-assessments']);
+      setDeleteConfirm(null);
+    }
+  });
+
+  const handleDeleteAssessment = (assessment) => {
+    setDeleteConfirm(assessment);
+  };
+
+  const confirmDelete = () => {
+    if (deleteConfirm) {
+      deleteAssessmentMutation.mutate(deleteConfirm.id);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
@@ -100,6 +119,44 @@ export default function Dashboard() {
               className="bg-blue-600 hover:bg-blue-700"
             >
               Continue to Assessment
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={deleteConfirm !== null} onOpenChange={() => setDeleteConfirm(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2 text-red-600">
+              <Trash2 className="w-6 h-6" />
+              Delete Assessment
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3 pt-2">
+              <p className="text-base text-gray-700">
+                Are you sure you want to delete this assessment? This action cannot be undone.
+              </p>
+              {deleteConfirm && (
+                <p className="text-sm text-gray-600">
+                  Completed on {format(new Date(deleteConfirm.completed_at), 'MMMM d, yyyy')}
+                </p>
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={confirmDelete}
+              className="bg-red-600 hover:bg-red-700"
+              disabled={deleteAssessmentMutation.isPending}
+            >
+              {deleteAssessmentMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                'Delete'
+              )}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -176,16 +233,25 @@ export default function Dashboard() {
                             Completed {format(new Date(assessment.completed_at), 'MMMM d, yyyy')}
                           </span>
                         </div>
-                      </div>
-                      
-                      <Button 
-                        onClick={() => handleViewResult(assessment.id)}
-                        className="bg-blue-600 hover:bg-blue-700"
-                      >
-                        <Eye className="w-4 h-4 mr-2" />
-                        View Report
-                      </Button>
-                    </div>
+                        </div>
+
+                        <div className="flex gap-2">
+                        <Button 
+                          onClick={() => handleViewResult(assessment.id)}
+                          className="bg-blue-600 hover:bg-blue-700"
+                        >
+                          <Eye className="w-4 h-4 mr-2" />
+                          View Report
+                        </Button>
+                        <Button 
+                          onClick={() => handleDeleteAssessment(assessment)}
+                          variant="outline"
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                        </div>
+                        </div>
                   </CardContent>
                 </Card>
               );
