@@ -111,7 +111,26 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c]">
+            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c] relative overflow-hidden">
+              {/* Vintage Map Corner Decorations */}
+              <div className="absolute top-0 left-0 w-16 h-16 opacity-20 pointer-events-none">
+                <svg viewBox="0 0 100 100" className="text-[#8B7355]">
+                  <path d="M0,0 L100,0 L100,20 Q50,25 0,20 Z" fill="currentColor" />
+                  <path d="M0,0 L20,0 L20,100 Q15,50 20,0 Z" fill="currentColor" />
+                  <circle cx="15" cy="15" r="3" fill="currentColor" />
+                  <line x1="25" y1="5" x2="35" y2="5" stroke="currentColor" strokeWidth="1" />
+                  <line x1="5" y1="25" x2="5" y2="35" stroke="currentColor" strokeWidth="1" />
+                </svg>
+              </div>
+              <div className="absolute top-0 right-0 w-16 h-16 opacity-20 pointer-events-none transform scale-x-[-1]">
+                <svg viewBox="0 0 100 100" className="text-[#8B7355]">
+                  <path d="M0,0 L100,0 L100,20 Q50,25 0,20 Z" fill="currentColor" />
+                  <path d="M0,0 L20,0 L20,100 Q15,50 20,0 Z" fill="currentColor" />
+                  <circle cx="15" cy="15" r="3" fill="currentColor" />
+                  <line x1="25" y1="5" x2="35" y2="5" stroke="currentColor" strokeWidth="1" />
+                  <line x1="5" y1="25" x2="5" y2="35" stroke="currentColor" strokeWidth="1" />
+                </svg>
+              </div>
               <CardContent className="pt-6">
                 <div className="w-12 h-12 bg-gradient-to-br from-[#5fb3d6]/20 to-[#d4a04c]/20 rounded-full flex items-center justify-center mb-4 ring-4 ring-[#5fb3d6]/10">
                   <Compass className="w-6 h-6 text-[#1e3a5f]" />
@@ -123,7 +142,26 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c]">
+            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c] relative overflow-hidden">
+              {/* Vintage Map Corner Decorations */}
+              <div className="absolute top-0 left-0 w-16 h-16 opacity-20 pointer-events-none">
+                <svg viewBox="0 0 100 100" className="text-[#8B7355]">
+                  <path d="M0,0 L100,0 L100,20 Q50,25 0,20 Z" fill="currentColor" />
+                  <path d="M0,0 L20,0 L20,100 Q15,50 20,0 Z" fill="currentColor" />
+                  <circle cx="15" cy="15" r="3" fill="currentColor" />
+                  <line x1="25" y1="5" x2="35" y2="5" stroke="currentColor" strokeWidth="1" />
+                  <line x1="5" y1="25" x2="5" y2="35" stroke="currentColor" strokeWidth="1" />
+                </svg>
+              </div>
+              <div className="absolute top-0 right-0 w-16 h-16 opacity-20 pointer-events-none transform scale-x-[-1]">
+                <svg viewBox="0 0 100 100" className="text-[#8B7355]">
+                  <path d="M0,0 L100,0 L100,20 Q50,25 0,20 Z" fill="currentColor" />
+                  <path d="M0,0 L20,0 L20,100 Q15,50 20,0 Z" fill="currentColor" />
+                  <circle cx="15" cy="15" r="3" fill="currentColor" />
+                  <line x1="25" y1="5" x2="35" y2="5" stroke="currentColor" strokeWidth="1" />
+                  <line x1="5" y1="25" x2="5" y2="35" stroke="currentColor" strokeWidth="1" />
+                </svg>
+              </div>
               <CardContent className="pt-6">
                 <div className="w-12 h-12 bg-gradient-to-br from-[#d4a04c]/20 to-[#1e3a5f]/20 rounded-full flex items-center justify-center mb-4 ring-4 ring-[#d4a04c]/10">
                   <Target className="w-6 h-6 text-[#d4a04c]" />
@@ -135,7 +173,26 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c]">
+            <Card className="shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 duration-300 border-t-4 border-t-[#d4a04c] relative overflow-hidden">
+              {/* Vintage Map Corner Decorations */}
+              <div className="absolute top-0 left-0 w-16 h-16 opacity-20 pointer-events-none">
+                <svg viewBox="0 0 100 100" className="text-[#8B7355]">
+                  <path d="M0,0 L100,0 L100,20 Q50,25 0,20 Z" fill="currentColor" />
+                  <path d="M0,0 L20,0 L20,100 Q15,50 20,0 Z" fill="currentColor" />
+                  <circle cx="15" cy="15" r="3" fill="currentColor" />
+                  <line x1="25" y1="5" x2="35" y2="5" stroke="currentColor" strokeWidth="1" />
+                  <line x1="5" y1="25" x2="5" y2="35" stroke="currentColor" strokeWidth="1" />
+                </svg>
+              </div>
+              <div className="absolute top-0 right-0 w-16 h-16 opacity-20 pointer-events-none transform scale-x-[-1]">
+                <svg viewBox="0 0 100 100" className="text-[#8B7355]">
+                  <path d="M0,0 L100,0 L100,20 Q50,25 0,20 Z" fill="currentColor" />
+                  <path d="M0,0 L20,0 L20,100 Q15,50 20,0 Z" fill="currentColor" />
+                  <circle cx="15" cy="15" r="3" fill="currentColor" />
+                  <line x1="25" y1="5" x2="35" y2="5" stroke="currentColor" strokeWidth="1" />
+                  <line x1="5" y1="25" x2="5" y2="35" stroke="currentColor" strokeWidth="1" />
+                </svg>
+              </div>
               <CardContent className="pt-6">
                 <div className="w-12 h-12 bg-gradient-to-br from-[#5fb3d6]/20 to-[#d4a04c]/20 rounded-full flex items-center justify-center mb-4 ring-4 ring-[#5fb3d6]/10">
                   <Users className="w-6 h-6 text-[#5fb3d6]" />
