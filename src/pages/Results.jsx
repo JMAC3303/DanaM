@@ -18,6 +18,7 @@ export default function Results() {
   const assessmentId = urlParams.get('id');
   const [showNamePrompt, setShowNamePrompt] = useState(false);
   const [showBibleHeroes, setShowBibleHeroes] = useState(false);
+  const [showCommunicationTips, setShowCommunicationTips] = useState(false);
   
   const { data: currentUser } = useQuery({
     queryKey: ['current-user'],
@@ -405,32 +406,63 @@ export default function Results() {
         </Card>
 
         {/* Communication Tips Section */}
-        <Card className="shadow-xl bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200 border-2 mb-8">
-          <CardHeader>
-            <CardTitle className="text-2xl text-blue-800">Communication Compass</CardTitle>
-            <p className="text-blue-700 text-sm mt-2">
-              When communicating with others, be mindful of these areas where your calling may create blind spots:
-            </p>
+        <Card className="shadow-2xl bg-gradient-to-br from-sky-100 via-blue-50 to-sky-50 border-sky-400 border-4 mb-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-sky-200/20 rounded-full blur-3xl -mr-32 -mt-32" />
+          <CardHeader className="relative">
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-3xl text-sky-900 mb-2">
+                  Communication Compass
+                </CardTitle>
+                <p className="text-sky-700 font-medium">
+                  Discover how your calling shapes the way you communicate
+                </p>
+              </div>
+              <Button
+                onClick={() => setShowCommunicationTips(!showCommunicationTips)}
+                className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+              >
+                {showCommunicationTips ? (
+                  <>
+                    <ChevronUp className="w-5 h-5 mr-2" />
+                    Hide Tips
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-5 h-5 mr-2" />
+                    Discover How You Communicate
+                  </>
+                )}
+              </Button>
+            </div>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {primaryData.communicationTips.map((item, idx) => (
-                <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-blue-600">
-                  <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
-                  <p className="text-sm italic text-blue-700">
-                    "{item.verse}"
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 p-4 bg-blue-100 rounded-lg border border-blue-300">
-              <p className="text-sm text-blue-900">
-                <span className="font-semibold">Remember:</span> These aren't weaknesses—they're growth edges. 
-                God uses even our communication challenges to shape us into Christ's likeness. Share these tips with those close to you 
-                and invite their feedback as you grow.
+          {showCommunicationTips && (
+            <CardContent className="space-y-6">
+              <p className="text-gray-700 leading-relaxed">
+                When communicating with others, be mindful of these areas where your calling may create blind spots:
               </p>
-            </div>
-          </CardContent>
+
+              <div className="space-y-4">
+                {primaryData.communicationTips.map((item, idx) => (
+                  <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-sky-600">
+                    <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                    <p className="text-sm italic text-sky-700">
+                      "{item.verse}"
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-white rounded-lg p-6 border-l-4 border-sky-600 mt-6">
+                <h4 className="font-semibold text-sky-900 mb-2">Remember:</h4>
+                <p className="text-gray-700">
+                  These aren't weaknesses—they're growth edges. 
+                  God uses even our communication challenges to shape us into Christ's likeness. Share these tips with those close to you 
+                  and invite their feedback as you grow.
+                </p>
+              </div>
+            </CardContent>
+          )}
         </Card>
 
         {/* Bible Heroes Section */}
