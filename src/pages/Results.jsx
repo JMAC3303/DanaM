@@ -419,19 +419,18 @@ export default function Results() {
                   </p>
                 </div>
                 <Button
-                  variant="ghost"
                   onClick={() => setShowBibleHeroes(!showBibleHeroes)}
-                  className="text-amber-700 hover:text-amber-900 hover:bg-amber-200 shrink-0"
+                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
                 >
                   {showBibleHeroes ? (
                     <>
-                      <ChevronUp className="w-5 h-5 mr-1" />
-                      Hide
+                      <ChevronUp className="w-5 h-5 mr-2" />
+                      Hide Heroes
                     </>
                   ) : (
                     <>
-                      <ChevronDown className="w-5 h-5 mr-1" />
-                      Discover
+                      <ChevronDown className="w-5 h-5 mr-2" />
+                      Discover Your Heroes
                     </>
                   )}
                 </Button>
