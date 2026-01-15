@@ -41,6 +41,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to show you one way to extend grace to yourself or others this week." },
       { title: "Serve", description: "Look for one area in your church or community where you can help improve or restore something." },
       { title: "Grow", description: "Practice gratitude for progress, not just perfection." }
+    ],
+    communicationTips: [
+      { tip: "Your passion for what's right can come across as critical or judgmental", verse: "Let your conversation be always full of grace, seasoned with salt (Colossians 4:6)" },
+      { tip: "Remember that not everyone shares your high standards—extend the same grace God extends to you", verse: "Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you (Ephesians 4:32)" },
+      { tip: "Focus on constructive solutions rather than just pointing out problems", verse: "Therefore encourage one another and build each other up (1 Thessalonians 5:11)" },
+      { tip: "Listen to understand before correcting, as others may have valid perspectives you haven't considered", verse: "Everyone should be quick to listen, slow to speak (James 1:19)" }
     ]
   },
   2: {
@@ -85,6 +91,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to help you receive care from others this week." },
       { title: "Serve", description: "Choose one person or group to serve practically this week." },
       { title: "Grow", description: "Practice saying 'no' to one request to protect your own well-being." }
+    ],
+    communicationTips: [
+      { tip: "Be direct about your own needs instead of hinting or expecting others to notice", verse: "Let your 'Yes' be 'Yes,' and your 'No,' 'No' (Matthew 5:37)" },
+      { tip: "Avoid indirect communication or guilt—speak honestly about what you need", verse: "Instead, speaking the truth in love (Ephesians 4:15)" },
+      { tip: "Don't let resentment build when your service isn't acknowledged—address it early and graciously", verse: "Get rid of all bitterness, rage and anger (Ephesians 4:31)" },
+      { tip: "Remember that others want to serve you too—let them know how they can help", verse: "Carry each other's burdens (Galatians 6:2)" }
     ]
   },
   3: {
@@ -129,6 +141,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to show you one area where He wants you to slow down and abide." },
       { title: "Serve", description: "Use your gifts to help someone else succeed this week." },
       { title: "Grow", description: "Practice Sabbath rest—one full day without productivity goals." }
+    ],
+    communicationTips: [
+      { tip: "Slow down to truly listen rather than already planning your response", verse: "Everyone should be quick to listen, slow to speak (James 1:19)" },
+      { tip: "Value the process and people, not just the outcome—relationships matter more than results", verse: "Love one another deeply, from the heart (1 Peter 1:22)" },
+      { tip: "Be authentic about struggles and failures, not just successes—vulnerability builds trust", verse: "Therefore confess your sins to each other (James 5:16)" },
+      { tip: "Don't overcommit or overpromise just to impress—realistic expectations honor others", verse: "All you need to say is simply 'Yes' or 'No' (Matthew 5:37)" }
     ]
   },
   4: {
@@ -173,6 +191,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Thank God for making you uniquely, and ask Him to show you His delight in you." },
       { title: "Serve", description: "Use your creative gifts to bring beauty or meaning to someone else's life." },
       { title: "Grow", description: "Practice gratitude for ordinary blessings, not just extraordinary ones." }
+    ],
+    communicationTips: [
+      { tip: "Not everyone processes emotions as deeply—be patient with those who seem more surface-level", verse: "Be completely humble and gentle; be patient, bearing with one another in love (Ephesians 4:2)" },
+      { tip: "Balance sharing your feelings with asking about others'—conversation is a two-way street", verse: "Do nothing out of selfish ambition or vain conceit (Philippians 2:3)" },
+      { tip: "Avoid the comparison trap in conversation—your story is unique and valuable as it is", verse: "We do not dare to classify or compare ourselves with some (2 Corinthians 10:12)" },
+      { tip: "Stay engaged even in 'ordinary' conversations—depth can be found in simple moments too", verse: "Rejoice with those who rejoice; mourn with those who mourn (Romans 12:15)" }
     ]
   },
   5: {
@@ -217,6 +241,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to show you one person who needs the wisdom you've been given." },
       { title: "Serve", description: "Share your knowledge or skills to help someone solve a problem." },
       { title: "Grow", description: "Practice engaging emotionally, not just intellectually, in one conversation." }
+    ],
+    communicationTips: [
+      { tip: "Don't withdraw or withhold information—share your insights generously with others", verse: "Freely you have received; freely give (Matthew 10:8)" },
+      { tip: "Avoid appearing condescending when explaining—remember that wisdom and intelligence differ", verse: "Let the wise listen and add to their learning (Proverbs 1:5)" },
+      { tip: "Balance logic with emotion—people need to feel heard, not just corrected", verse: "Rejoice with those who rejoice; mourn with those who mourn (Romans 12:15)" },
+      { tip: "Engage in small talk and relational conversation, not just deep intellectual topics", verse: "Let your conversation be always full of grace (Colossians 4:6)" }
     ]
   },
   6: {
@@ -261,6 +291,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Give one specific worry to God each day this week." },
       { title: "Serve", description: "Use your planning skills to help organize or prepare for a church event." },
       { title: "Grow", description: "Practice taking one small risk without over-preparing." }
+    ],
+    communicationTips: [
+      { tip: "Share your concerns without catastrophizing—present problems with potential solutions", verse: "Do not be anxious about anything, but in every situation... present your requests to God (Philippians 4:6)" },
+      { tip: "Avoid testing others' loyalty through doubt or suspicion—extend trust first", verse: "Love... always trusts, always hopes (1 Corinthians 13:7)" },
+      { tip: "Balance caution with faith when advising others—point toward God's faithfulness, not just risks", verse: "Trust in the LORD with all your heart (Proverbs 3:5)" },
+      { tip: "Don't project your anxiety onto others—they may not need the same level of preparation you do", verse: "Cast all your anxiety on him because he cares for you (1 Peter 5:7)" }
     ]
   },
   7: {
@@ -305,6 +341,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to show you one area where you need to sit with difficulty instead of escaping." },
       { title: "Serve", description: "Bring joy to someone who is discouraged—visit, call, or encourage them." },
       { title: "Grow", description: "Complete one project or commitment fully before starting something new." }
+    ],
+    communicationTips: [
+      { tip: "Don't minimize others' pain with forced positivity—sit with them in their suffering", verse: "Rejoice with those who rejoice; mourn with those who mourn (Romans 12:15)" },
+      { tip: "Follow through on commitments rather than overcommitting and disappointing people", verse: "All you need to say is simply 'Yes' or 'No' (Matthew 5:37)" },
+      { tip: "Stay present in serious conversations instead of deflecting with humor or changing topics", verse: "There is a time for everything... a time to weep and a time to laugh (Ecclesiastes 3:1,4)" },
+      { tip: "Listen fully before jumping to solutions or reframing—sometimes people just need to be heard", verse: "Everyone should be quick to listen, slow to speak (James 1:19)" }
     ]
   },
   8: {
@@ -349,6 +391,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to show you one area where He's calling you to be gentle, not forceful." },
       { title: "Serve", description: "Advocate for someone who doesn't have a voice or platform." },
       { title: "Grow", description: "Practice listening without immediately trying to fix or control a situation." }
+    ],
+    communicationTips: [
+      { tip: "Soften your tone and words—intensity can feel like aggression to others", verse: "A gentle answer turns away wrath, but a harsh word stirs up anger (Proverbs 15:1)" },
+      { tip: "Listen to understand before asserting your viewpoint—others need to feel heard first", verse: "Everyone should be quick to listen, slow to speak and slow to become angry (James 1:19)" },
+      { tip: "Admit when you're wrong and apologize quickly—vulnerability is strength, not weakness", verse: "Therefore confess your sins to each other (James 5:16)" },
+      { tip: "Be patient with those who process more slowly or cautiously than you do", verse: "Be completely humble and gentle; be patient, bearing with one another in love (Ephesians 4:2)" }
     ]
   },
   9: {
@@ -393,6 +441,12 @@ export const CALLING_DATA = {
       { title: "Pray", description: "Ask God to show you one area where you need to speak up or take a stand." },
       { title: "Serve", description: "Help mediate or reconcile a conflict in your community or church." },
       { title: "Grow", description: "Practice stating your own opinion clearly, even if it creates tension." }
+    ],
+    communicationTips: [
+      { tip: "Speak up clearly with your own opinions and needs—your voice matters", verse: "Let your 'Yes' be 'Yes,' and your 'No,' 'No' (Matthew 5:37)" },
+      { tip: "Don't stay silent to avoid conflict when truth needs to be spoken", verse: "Instead, speaking the truth in love, we will grow (Ephesians 4:15)" },
+      { tip: "Make decisions and communicate them rather than deferring to keep the peace", verse: "Choose this day whom you will serve (Joshua 24:15)" },
+      { tip: "Address issues directly instead of hoping they'll resolve on their own", verse: "If your brother or sister sins, go and point out their fault (Matthew 18:15)" }
     ]
   }
 };

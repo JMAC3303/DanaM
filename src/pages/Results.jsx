@@ -404,6 +404,35 @@ export default function Results() {
           </CardContent>
         </Card>
 
+        {/* Communication Tips Section */}
+        <Card className="shadow-xl bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200 border-2 mb-8">
+          <CardHeader>
+            <CardTitle className="text-2xl text-blue-800">Communication Compass</CardTitle>
+            <p className="text-blue-700 text-sm mt-2">
+              When communicating with others, be mindful of these areas where your calling may create blind spots:
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {primaryData.communicationTips.map((item, idx) => (
+                <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-blue-600">
+                  <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                  <p className="text-sm italic text-blue-700">
+                    "{item.verse}"
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 p-4 bg-blue-100 rounded-lg border border-blue-300">
+              <p className="text-sm text-blue-900">
+                <span className="font-semibold">Remember:</span> These aren't weaknesses—they're growth edges. 
+                God uses even our communication challenges to shape us into Christ's likeness. Share these tips with those close to you 
+                and invite their feedback as you grow.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Bible Heroes Section */}
         {matchedHeroes.length > 0 && (
           <Card className="shadow-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-amber-50 border-amber-400 border-4 mb-8 relative overflow-hidden">
