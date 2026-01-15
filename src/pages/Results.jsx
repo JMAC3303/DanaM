@@ -447,54 +447,56 @@ export default function Results() {
                 <CompassVisualization results={results} size={280} />
               </div>
 
-              {/* Primary Calling Communication Tips */}
-              <div className="bg-gradient-to-br from-sky-50 to-blue-50 rounded-xl p-6 border-2 border-sky-300">
-                <h3 className="text-xl font-bold text-sky-900 mb-4">
-                  As "{primaryData.label}" ({primary}), you must be careful of:
-                </h3>
-                <div className="space-y-3">
-                  {primaryData.communicationTips.map((item, idx) => (
-                    <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-sky-600">
-                      <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
-                      <p className="text-sm italic text-sky-700">
-                        "{item.verse}"
-                      </p>
-                    </div>
-                  ))}
+              <div className="grid md:grid-cols-2 gap-6">
+                {/* Primary Calling Communication Tips */}
+                <div className="bg-gradient-to-br from-sky-50 to-blue-50 rounded-xl p-6 border-2 border-sky-300 md:col-span-2">
+                  <h3 className="text-xl font-bold text-sky-900 mb-4">
+                    As "{primaryData.label}" ({primary}), you must be careful of:
+                  </h3>
+                  <div className="space-y-3">
+                    {primaryData.communicationTips.map((item, idx) => (
+                      <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-sky-600">
+                        <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                        <p className="text-sm italic text-sky-700">
+                          "{item.verse}"
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Secondary Calling Communication Tips */}
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-300">
-                <h3 className="text-xl font-bold text-blue-900 mb-4">
-                  With "{secondaryData.label}" ({secondary}) as a supporting calling:
-                </h3>
-                <div className="space-y-3">
-                  {secondaryData.communicationTips.map((item, idx) => (
-                    <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-blue-600">
-                      <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
-                      <p className="text-sm italic text-blue-700">
-                        "{item.verse}"
-                      </p>
-                    </div>
-                  ))}
+                {/* Secondary Calling Communication Tips */}
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-300">
+                  <h3 className="text-xl font-bold text-blue-900 mb-4">
+                    With "{secondaryData.label}" ({secondary}) as a supporting calling:
+                  </h3>
+                  <div className="space-y-3">
+                    {secondaryData.communicationTips.map((item, idx) => (
+                      <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-blue-600">
+                        <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                        <p className="text-sm italic text-blue-700">
+                          "{item.verse}"
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Tertiary Calling Communication Tips */}
-              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border-2 border-indigo-300">
-                <h3 className="text-xl font-bold text-indigo-900 mb-4">
-                  With "{tertiaryData.label}" ({tertiary}) also influencing you:
-                </h3>
-                <div className="space-y-3">
-                  {tertiaryData.communicationTips.map((item, idx) => (
-                    <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-indigo-600">
-                      <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
-                      <p className="text-sm italic text-indigo-700">
-                        "{item.verse}"
-                      </p>
-                    </div>
-                  ))}
+                {/* Tertiary Calling Communication Tips */}
+                <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border-2 border-indigo-300">
+                  <h3 className="text-xl font-bold text-indigo-900 mb-4">
+                    With "{tertiaryData.label}" ({tertiary}) also influencing you:
+                  </h3>
+                  <div className="space-y-3">
+                    {tertiaryData.communicationTips.map((item, idx) => (
+                      <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-indigo-600">
+                        <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                        <p className="text-sm italic text-indigo-700">
+                          "{item.verse}"
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
