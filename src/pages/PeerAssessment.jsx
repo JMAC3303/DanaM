@@ -19,9 +19,9 @@ export default function PeerAssessment() {
   const groupId = urlParams.get('groupId');
   
   const [selectedMemberId, setSelectedMemberId] = useState(null);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [responses, setResponses] = useState({});
   const [currentAssessmentId, setCurrentAssessmentId] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const { data: currentUser } = useQuery({
     queryKey: ['current-user'],
@@ -109,19 +109,22 @@ export default function PeerAssessment() {
 
   const handleMemberSelect = (memberId) => {
     setSelectedMemberId(memberId);
-    setCurrentQuestionIndex(0);
   };
 
-  const handleResponseChange = (value) => {
+  const handleResponseChange = (questionIndex, value) => {
     setResponses(prev => ({
       ...prev,
-      [currentQuestionIndex]: parseInt(value)
+      [questionIndex]: parseInt(value)
     }));
+    
+    // Auto-save after response change
+    saveProgressDebounced();
   };
 
   const saveProgress = async (isComplete = false) => {
     if (!currentAssessmentId) return;
-
+    
+    setIsSaving(true);
     const responsesArray = Object.entries(responses).map(([qId, score]) => ({
       question_id: parseInt(qId),
       score
@@ -135,28 +138,38 @@ export default function PeerAssessment() {
         ...(isComplete && { completed_at: new Date().toISOString() })
       }
     });
+    setIsSaving(false);
   };
 
-  const handleNext = async () => {
-    await saveProgress();
+  const saveProgressDebounced = React.useCallback(
+    (() => {
+      let timeoutId;
+      return () => {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => saveProgress(), 1000);
+      };
+    })(),
+    [currentAssessmentId, responses]
+  );
+
+  const handleComplete = async () => {
+    const allAnswered = QUESTIONS.every((_, idx) => responses[idx] !== undefined);
     
-    if (currentQuestionIndex < QUESTIONS.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    } else {
-      await saveProgress(true);
-      toast.success('Assessment completed!');
-      setSelectedMemberId(null);
-      setCurrentQuestionIndex(0);
-      setResponses({});
-      setCurrentAssessmentId(null);
+    if (!allAnswered) {
+      toast.error('Please answer all questions before completing');
+      return;
     }
+    
+    await saveProgress(true);
+    toast.success('Assessment completed!');
+    setSelectedMemberId(null);
+    setResponses({});
+    setCurrentAssessmentId(null);
   };
 
-  const handleBack = () => {
-    if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(currentQuestionIndex - 1);
-    }
-  };
+  const answeredCount = Object.keys(responses).length;
+  const totalQuestions = QUESTIONS.length;
+  const progress = (answeredCount / totalQuestions) * 100;
 
   const getCompletionStatus = (memberId) => {
     const assessment = myAssessments?.find(a => a.assessed_user_id === memberId);
@@ -229,108 +242,104 @@ export default function PeerAssessment() {
   }
 
   const selectedMember = members?.find(m => m.id === selectedMemberId);
-  const currentQuestion = QUESTIONS[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / QUESTIONS.length) * 100;
-  const currentResponse = responses[currentQuestionIndex];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-8 px-4">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <Button
           variant="outline"
           onClick={() => {
             saveProgress();
             setSelectedMemberId(null);
-            setCurrentQuestionIndex(0);
           }}
           className="mb-4"
         >
           ← Back to Member List
         </Button>
 
-        <div className="mb-6 text-center">
-          <p className="text-gray-600 mb-2">Assessing:</p>
-          <h2 className="text-2xl font-bold text-gray-800">
-            {selectedMember?.full_name || selectedMember?.email}
-          </h2>
-        </div>
-
-        <div className="mb-8">
+        <div className="mb-6">
+          <div className="text-center mb-4">
+            <p className="text-gray-600 mb-2">Assessing:</p>
+            <h2 className="text-2xl font-bold text-gray-800">
+              {selectedMember?.full_name || selectedMember?.email}
+            </h2>
+          </div>
+          
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm font-medium text-gray-600">
-              Question {currentQuestionIndex + 1} of {QUESTIONS.length}
+              {answeredCount} of {totalQuestions} answered
             </span>
-            <span className="text-sm font-medium text-gray-600">
-              {Math.round(progress)}% Complete
-            </span>
+            <div className="flex items-center gap-2">
+              {isSaving && (
+                <span className="text-xs text-gray-500 flex items-center gap-1">
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  Saving...
+                </span>
+              )}
+              <span className="text-sm font-medium text-gray-600">
+                {Math.round(progress)}% Complete
+              </span>
+            </div>
           </div>
           <Progress value={progress} className="h-2" />
         </div>
 
-        <Card className="shadow-xl">
-          <CardContent className="p-8 md:p-12">
-            <h3 className="text-2xl md:text-3xl font-semibold text-gray-800 text-center mb-12 leading-relaxed">
-              {currentQuestion.text}
-            </h3>
-
-            <RadioGroup
-              key={currentQuestionIndex}
-              value={currentResponse?.toString()}
-              onValueChange={handleResponseChange}
-              className="space-y-4"
-            >
-              {[
-                { value: '-2', label: 'Strongly Disagree' },
-                { value: '-1', label: 'Disagree' },
-                { value: '0', label: 'N/A (Not Assessed)' },
-                { value: '1', label: 'Agree' },
-                { value: '2', label: 'Strongly Agree' }
-              ].map((option) => (
-                <Label
-                  key={option.value}
-                  htmlFor={option.value}
-                  className="flex items-center space-x-4 p-4 rounded-lg border-2 cursor-pointer transition-all hover:bg-sky-50 hover:border-sky-300"
-                  style={{
-                    borderColor: currentResponse?.toString() === option.value ? '#4A90E2' : '#E5E7EB',
-                    backgroundColor: currentResponse?.toString() === option.value ? '#F0F9FF' : 'transparent'
-                  }}
-                >
-                  <RadioGroupItem value={option.value} id={option.value} />
-                  <span className="text-lg font-medium text-gray-700 flex-1">
-                    {option.label}
-                  </span>
-                </Label>
+        <Card className="shadow-xl mb-6">
+          <CardContent className="p-6 md:p-8">
+            <div className="space-y-6">
+              {QUESTIONS.map((question, idx) => (
+                <div key={idx} className="pb-6 border-b last:border-0 last:pb-0">
+                  <p className="text-gray-800 font-medium mb-3">
+                    {question.text}
+                  </p>
+                  <RadioGroup
+                    value={responses[idx]?.toString()}
+                    onValueChange={(value) => handleResponseChange(idx, value)}
+                    className="flex flex-wrap gap-2"
+                  >
+                    {[
+                      { value: '2', label: 'Strongly Agree' },
+                      { value: '1', label: 'Agree' },
+                      { value: '0', label: 'N/A' },
+                      { value: '-1', label: 'Disagree' },
+                      { value: '-2', label: 'Strongly Disagree' }
+                    ].map((option) => (
+                      <Label
+                        key={option.value}
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg border-2 cursor-pointer transition-all hover:bg-sky-50 hover:border-sky-300"
+                        style={{
+                          borderColor: responses[idx]?.toString() === option.value ? '#4A90E2' : '#E5E7EB',
+                          backgroundColor: responses[idx]?.toString() === option.value ? '#F0F9FF' : 'transparent'
+                        }}
+                      >
+                        <RadioGroupItem value={option.value} id={`q${idx}-${option.value}`} />
+                        <span className="text-sm font-medium text-gray-700">
+                          {option.label}
+                        </span>
+                      </Label>
+                    ))}
+                  </RadioGroup>
+                </div>
               ))}
-            </RadioGroup>
-
-            <div className="flex justify-between mt-12 gap-4">
-              <Button
-                variant="outline"
-                onClick={handleBack}
-                disabled={currentQuestionIndex === 0}
-                className="px-6"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
-              </Button>
-
-              <Button
-                onClick={handleNext}
-                disabled={currentResponse === undefined || updateAssessmentMutation.isPending}
-                className="bg-[#1e3a5f] hover:bg-[#2a4c6f] px-8"
-              >
-                {updateAssessmentMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <>
-                    {currentQuestionIndex === QUESTIONS.length - 1 ? 'Complete' : 'Next'}
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </>
-                )}
-              </Button>
             </div>
           </CardContent>
         </Card>
+
+        <div className="flex justify-center">
+          <Button
+            onClick={handleComplete}
+            disabled={answeredCount < totalQuestions || updateAssessmentMutation.isPending}
+            className="bg-[#1e3a5f] hover:bg-[#2a4c6f] px-8"
+            size="lg"
+          >
+            {updateAssessmentMutation.isPending ? (
+              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+            ) : (
+              <CheckCircle className="w-5 h-5 mr-2" />
+            )}
+            Complete Assessment
+          </Button>
+        </div>
       </div>
     </div>
   );
