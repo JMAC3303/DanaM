@@ -407,8 +407,7 @@ export default function Results() {
           <Card className="shadow-xl bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 border-2 mb-8">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-2xl text-amber-800 flex items-center gap-2">
-                  <Sparkles className="w-6 h-6" />
+                <CardTitle className="text-2xl text-amber-800">
                   What Bible Hero Are You Most Like?
                 </CardTitle>
                 <Button
