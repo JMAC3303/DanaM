@@ -96,26 +96,12 @@ export default function Results() {
     enabled: !!assessment
   });
 
-  if (isLoading || !assessment) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-      </div>
-    );
-  }
-
-  const results = assessment.results;
-  const [primary, secondary, tertiary] = results.top_three;
-  const primaryData = CALLING_DATA[primary];
-  const secondaryData = CALLING_DATA[secondary];
-  const tertiaryData = CALLING_DATA[tertiary];
-  
-  const firstName = currentUser?.full_name?.split(' ')[0] || '';
-
-  // Find matching Bible Heroes
+  // Find matching Bible Heroes - must be before early return to follow hooks rules
   const matchedHeroes = React.useMemo(() => {
-    if (!allBibleHeroes || allBibleHeroes.length === 0) return [];
+    if (!assessment || !allBibleHeroes || allBibleHeroes.length === 0) return [];
     
+    const results = assessment.results;
+    const [primary, secondary, tertiary] = results.top_three;
     const heroes = [];
     
     // Find hero matching primary calling
@@ -138,7 +124,23 @@ export default function Results() {
     if (tertiaryHero) heroes.push({ hero: tertiaryHero, callingNumber: tertiary });
     
     return heroes;
-  }, [allBibleHeroes, primary, secondary, tertiary]);
+  }, [allBibleHeroes, assessment]);
+
+  if (isLoading || !assessment) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+      </div>
+    );
+  }
+
+  const results = assessment.results;
+  const [primary, secondary, tertiary] = results.top_three;
+  const primaryData = CALLING_DATA[primary];
+  const secondaryData = CALLING_DATA[secondary];
+  const tertiaryData = CALLING_DATA[tertiary];
+  
+  const firstName = currentUser?.full_name?.split(' ')[0] || '';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
