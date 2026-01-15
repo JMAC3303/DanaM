@@ -439,87 +439,63 @@ export default function Results() {
           {showCommunicationTips && (
             <CardContent className="space-y-6">
               <p className="text-gray-700 leading-relaxed">
-                When communicating with others, be mindful of these areas where your calling may create blind spots:
+                Your unique calling shapes how you communicate. Understanding these tendencies helps you connect more effectively with others.
               </p>
 
-              {/* Compass Visualization for Communication */}
+              {/* Compass Visualization */}
               <div className="flex justify-center my-8">
-                <div className="relative" style={{ width: 280, height: 280 }}>
-                  {/* Compass background circle */}
-                  <svg width="280" height="280" viewBox="0 0 280 280" className="absolute inset-0">
-                    {/* Outer circle */}
-                    <circle cx="140" cy="140" r="130" fill="white" stroke="#0ea5e9" strokeWidth="3" opacity="0.1"/>
+                <CompassVisualization results={results} size={280} />
+              </div>
 
-                    {/* Compass points for all 9 callings */}
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
-                      const angle = ((num - 1) * 40 - 90) * (Math.PI / 180);
-                      const radius = 115;
-                      const x = 140 + radius * Math.cos(angle);
-                      const y = 140 + radius * Math.sin(angle);
-                      const isPrimary = num === primary;
-
-                      return (
-                        <g key={num}>
-                          <circle
-                            cx={x}
-                            cy={y}
-                            r={isPrimary ? 24 : 16}
-                            fill={isPrimary ? "#0ea5e9" : "#e0f2fe"}
-                            stroke={isPrimary ? "#0369a1" : "#7dd3fc"}
-                            strokeWidth={isPrimary ? 3 : 2}
-                          />
-                          <text
-                            x={x}
-                            y={y}
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            fontSize={isPrimary ? "18" : "14"}
-                            fontWeight={isPrimary ? "bold" : "normal"}
-                            fill={isPrimary ? "white" : "#0369a1"}
-                          >
-                            {num}
-                          </text>
-                          {isPrimary && (
-                            <text
-                              x={x}
-                              y={y + 40}
-                              textAnchor="middle"
-                              fontSize="12"
-                              fontWeight="600"
-                              fill="#0369a1"
-                            >
-                              {primaryData.label}
-                            </text>
-                          )}
-                        </g>
-                      );
-                    })}
-
-                    {/* Center circle */}
-                    <circle cx="140" cy="140" r="15" fill="#0ea5e9" stroke="#0369a1" strokeWidth="2"/>
-
-                    {/* Needle pointing to primary calling */}
-                    <g transform={`rotate(${(primary - 1) * 40} 140 140)`}>
-                      <path
-                        d="M 140 140 L 135 150 L 140 25 L 145 150 Z"
-                        fill="#dc2626"
-                        stroke="#991b1b"
-                        strokeWidth="1.5"
-                      />
-                    </g>
-                  </svg>
+              {/* Primary Calling Communication Tips */}
+              <div className="bg-gradient-to-br from-sky-50 to-blue-50 rounded-xl p-6 border-2 border-sky-300">
+                <h3 className="text-xl font-bold text-sky-900 mb-4">
+                  As "{primaryData.label}" ({primary}), you must be careful of:
+                </h3>
+                <div className="space-y-3">
+                  {primaryData.communicationTips.map((item, idx) => (
+                    <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-sky-600">
+                      <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                      <p className="text-sm italic text-sky-700">
+                        "{item.verse}"
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="space-y-4">
-                {primaryData.communicationTips.map((item, idx) => (
-                  <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-sky-600">
-                    <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
-                    <p className="text-sm italic text-sky-700">
-                      "{item.verse}"
-                    </p>
-                  </div>
-                ))}
+              {/* Secondary Calling Communication Tips */}
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-300">
+                <h3 className="text-xl font-bold text-blue-900 mb-4">
+                  With "{secondaryData.label}" ({secondary}) as a supporting calling:
+                </h3>
+                <div className="space-y-3">
+                  {secondaryData.communicationTips.map((item, idx) => (
+                    <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-blue-600">
+                      <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                      <p className="text-sm italic text-blue-700">
+                        "{item.verse}"
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Tertiary Calling Communication Tips */}
+              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border-2 border-indigo-300">
+                <h3 className="text-xl font-bold text-indigo-900 mb-4">
+                  With "{tertiaryData.label}" ({tertiary}) also influencing you:
+                </h3>
+                <div className="space-y-3">
+                  {tertiaryData.communicationTips.map((item, idx) => (
+                    <div key={idx} className="bg-white rounded-lg p-4 border-l-4 border-indigo-600">
+                      <p className="text-gray-800 font-medium mb-2">{item.tip}</p>
+                      <p className="text-sm italic text-indigo-700">
+                        "{item.verse}"
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="bg-white rounded-lg p-6 border-l-4 border-sky-600 mt-6">
