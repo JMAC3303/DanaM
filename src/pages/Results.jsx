@@ -406,16 +406,23 @@ export default function Results() {
 
         {/* Bible Heroes Section */}
         {matchedHeroes.length > 0 && (
-          <Card className="shadow-xl bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 border-2 mb-8">
-            <CardHeader>
+          <Card className="shadow-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-amber-50 border-amber-400 border-4 mb-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-amber-200/20 rounded-full blur-3xl -mr-32 -mt-32" />
+            <CardHeader className="relative">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-2xl text-amber-800">
-                  What Bible Hero Are You Most Like?
-                </CardTitle>
+                <div>
+                  <CardTitle className="text-3xl text-amber-900 flex items-center gap-3 mb-2">
+                    <Sparkles className="w-8 h-8 text-amber-600" />
+                    What Bible Hero Are You Most Like?
+                  </CardTitle>
+                  <p className="text-amber-700 font-medium">
+                    Discover biblical figures who share your divine design
+                  </p>
+                </div>
                 <Button
                   variant="ghost"
                   onClick={() => setShowBibleHeroes(!showBibleHeroes)}
-                  className="text-amber-700 hover:text-amber-900 hover:bg-amber-100"
+                  className="text-amber-700 hover:text-amber-900 hover:bg-amber-200 shrink-0"
                 >
                   {showBibleHeroes ? (
                     <>
