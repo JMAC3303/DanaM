@@ -1,23 +1,23 @@
 import Assessment from './pages/Assessment';
 import Dashboard from './pages/Dashboard';
-import Home from './pages/Home';
-import Results from './pages/Results';
-import GroupManagement from './pages/GroupManagement';
-import GroupJoin from './pages/GroupJoin';
 import GroupFacilitator from './pages/GroupFacilitator';
+import GroupJoin from './pages/GroupJoin';
+import GroupManagement from './pages/GroupManagement';
+import Home from './pages/Home';
 import PeerAssessment from './pages/PeerAssessment';
+import Results from './pages/Results';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "Assessment": Assessment,
     "Dashboard": Dashboard,
-    "Home": Home,
-    "Results": Results,
-    "GroupManagement": GroupManagement,
-    "GroupJoin": GroupJoin,
     "GroupFacilitator": GroupFacilitator,
+    "GroupJoin": GroupJoin,
+    "GroupManagement": GroupManagement,
+    "Home": Home,
     "PeerAssessment": PeerAssessment,
+    "Results": Results,
 }
 
 export const pagesConfig = {

@@ -209,11 +209,11 @@ export default function Assessment() {
               className="space-y-4"
             >
               {[
-                { value: '1', label: 'Strongly Disagree' },
-                { value: '2', label: 'Disagree' },
-                { value: '3', label: 'Neutral' },
+                { value: '5', label: 'Strongly Agree' },
                 { value: '4', label: 'Agree' },
-                { value: '5', label: 'Strongly Agree' }
+                { value: '3', label: 'Neutral' },
+                { value: '2', label: 'Disagree' },
+                { value: '1', label: 'Strongly Disagree' }
               ].map((option) => (
                 <Label
                   key={option.value}
