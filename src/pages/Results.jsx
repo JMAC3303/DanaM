@@ -5,7 +5,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
 import { CALLING_DATA } from '@/components/assessment/callingData';
@@ -411,8 +411,7 @@ export default function Results() {
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-3xl text-amber-900 flex items-center gap-3 mb-2">
-                    <Sparkles className="w-8 h-8 text-amber-600" />
+                  <CardTitle className="text-3xl text-amber-900 mb-2">
                     What Bible Hero Are You Most Like?
                   </CardTitle>
                   <p className="text-amber-700 font-medium">
