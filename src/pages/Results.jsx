@@ -5,17 +5,19 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check } from 'lucide-react';
+import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
 import { CALLING_DATA } from '@/components/assessment/callingData';
 import NamePrompt from '@/components/NamePrompt';
+import BibleHeroCard from '@/components/BibleHeroCard';
 
 export default function Results() {
   const navigate = useNavigate();
   const urlParams = new URLSearchParams(window.location.search);
   const assessmentId = urlParams.get('id');
   const [showNamePrompt, setShowNamePrompt] = useState(false);
+  const [showBibleHeroes, setShowBibleHeroes] = useState(false);
   
   const { data: currentUser } = useQuery({
     queryKey: ['current-user'],
@@ -88,6 +90,12 @@ export default function Results() {
     }
   });
 
+  const { data: allBibleHeroes } = useQuery({
+    queryKey: ['bible-heroes'],
+    queryFn: () => base44.entities.BibleHero.list(),
+    enabled: !!assessment
+  });
+
   if (isLoading || !assessment) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
@@ -103,6 +111,34 @@ export default function Results() {
   const tertiaryData = CALLING_DATA[tertiary];
   
   const firstName = currentUser?.full_name?.split(' ')[0] || '';
+
+  // Find matching Bible Heroes
+  const matchedHeroes = React.useMemo(() => {
+    if (!allBibleHeroes || allBibleHeroes.length === 0) return [];
+    
+    const heroes = [];
+    
+    // Find hero matching primary calling
+    const primaryHero = allBibleHeroes.find(h => h.primary_calling_number === primary);
+    if (primaryHero) heroes.push({ hero: primaryHero, callingNumber: primary });
+    
+    // Find heroes for secondary and tertiary callings (excluding already matched heroes)
+    const remainingHeroes = allBibleHeroes.filter(h => h.id !== primaryHero?.id);
+    
+    const secondaryHero = remainingHeroes.find(h => 
+      h.primary_calling_number === secondary || 
+      h.supporting_calling_numbers?.includes(secondary)
+    );
+    if (secondaryHero) heroes.push({ hero: secondaryHero, callingNumber: secondary });
+    
+    const tertiaryHero = remainingHeroes.filter(h => h.id !== secondaryHero?.id).find(h => 
+      h.primary_calling_number === tertiary || 
+      h.supporting_calling_numbers?.includes(tertiary)
+    );
+    if (tertiaryHero) heroes.push({ hero: tertiaryHero, callingNumber: tertiary });
+    
+    return heroes;
+  }, [allBibleHeroes, primary, secondary, tertiary]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
@@ -365,6 +401,64 @@ export default function Results() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Bible Heroes Section */}
+        {matchedHeroes.length > 0 && (
+          <Card className="shadow-xl bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 border-2 mb-8">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-2xl text-amber-800 flex items-center gap-2">
+                  <Sparkles className="w-6 h-6" />
+                  What Bible Hero Are You Most Like?
+                </CardTitle>
+                <Button
+                  variant="ghost"
+                  onClick={() => setShowBibleHeroes(!showBibleHeroes)}
+                  className="text-amber-700 hover:text-amber-900 hover:bg-amber-100"
+                >
+                  {showBibleHeroes ? (
+                    <>
+                      <ChevronUp className="w-5 h-5 mr-1" />
+                      Hide
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="w-5 h-5 mr-1" />
+                      Discover
+                    </>
+                  )}
+                </Button>
+              </div>
+            </CardHeader>
+            {showBibleHeroes && (
+              <CardContent className="space-y-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Based on your top calling and supporting callings, you share remarkable similarities with these heroes of the faith. 
+                  See how God used their unique design to accomplish His purposes—and how He wants to use yours.
+                </p>
+                
+                <div className="grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {matchedHeroes.map((match, idx) => (
+                    <BibleHeroCard 
+                      key={idx} 
+                      hero={match.hero} 
+                      callingNumber={match.callingNumber}
+                    />
+                  ))}
+                </div>
+
+                <div className="bg-white rounded-lg p-6 border-l-4 border-amber-600 mt-6">
+                  <h4 className="font-semibold text-amber-900 mb-2">Remember:</h4>
+                  <p className="text-gray-700">
+                    These heroes weren't perfect—they had the same struggles, failures, and tensions you do. 
+                    What made them heroes wasn't their strength, but their willingness to let God use their design for His purposes. 
+                    The same God who worked through them is ready to work through you.
+                  </p>
+                </div>
+              </CardContent>
+            )}
+          </Card>
+        )}
 
         {/* Next Steps */}
         <Card className="shadow-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white mb-8">
