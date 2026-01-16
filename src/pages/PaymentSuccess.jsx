@@ -26,8 +26,9 @@ export default function PaymentSuccess() {
           return;
         }
 
-        // Use base44.functions.invoke() to automatically inject Base44-App-Id header
-        const response = await base44.functions.invoke('verifyCheckoutSession', {
+        // Use base44.functions.invoke() to send POST request with sessionId in body
+        // This automatically injects Base44-App-Id header
+        const { data } = await base44.functions.invoke('verifyCheckoutSession', {
           sessionId,
         });
 
