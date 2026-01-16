@@ -27,7 +27,10 @@ export default function AdminCoupons() {
     discount_value: 0,
     usage_limit_type: 'unlimited',
     usage_limit: null,
-    expires_at: ''
+    expires_at: '',
+    is_promotion: false,
+    promotion_start_date: '',
+    promotion_end_date: ''
   });
   const queryClient = useQueryClient();
 
@@ -47,7 +50,10 @@ export default function AdminCoupons() {
         discount_value: 0,
         usage_limit_type: 'unlimited',
         usage_limit: null,
-        expires_at: ''
+        expires_at: '',
+        is_promotion: false,
+        promotion_start_date: '',
+        promotion_end_date: ''
       });
       setOpen(false);
       toast.success('Coupon created successfully');
@@ -177,14 +183,50 @@ export default function AdminCoupons() {
                 )}
 
                 <div>
-                  <label className="text-sm font-semibold">Expires At (Optional)</label>
-                  <Input
-                    type="datetime-local"
-                    value={formData.expires_at}
-                    onChange={(e) => setFormData({...formData, expires_at: e.target.value})}
-                    className="mt-1"
-                  />
+                   <label className="text-sm font-semibold">Expires At (Optional)</label>
+                   <Input
+                     type="datetime-local"
+                     value={formData.expires_at}
+                     onChange={(e) => setFormData({...formData, expires_at: e.target.value})}
+                     className="mt-1"
+                   />
                 </div>
+
+                <div className="border-t pt-4">
+                   <label className="flex items-center gap-2 cursor-pointer">
+                     <input
+                       type="checkbox"
+                       checked={formData.is_promotion}
+                       onChange={(e) => setFormData({...formData, is_promotion: e.target.checked})}
+                       className="w-4 h-4"
+                     />
+                     <span className="text-sm font-semibold">Public Promotion</span>
+                   </label>
+                   <p className="text-xs text-gray-500 mt-1">Show promotional pricing on pricing page</p>
+                </div>
+
+                {formData.is_promotion && (
+                   <div className="grid grid-cols-2 gap-4">
+                     <div>
+                       <label className="text-sm font-semibold">Promotion Start</label>
+                       <Input
+                         type="datetime-local"
+                         value={formData.promotion_start_date}
+                         onChange={(e) => setFormData({...formData, promotion_start_date: e.target.value})}
+                         className="mt-1"
+                       />
+                     </div>
+                     <div>
+                       <label className="text-sm font-semibold">Promotion End</label>
+                       <Input
+                         type="datetime-local"
+                         value={formData.promotion_end_date}
+                         onChange={(e) => setFormData({...formData, promotion_end_date: e.target.value})}
+                         className="mt-1"
+                       />
+                     </div>
+                   </div>
+                )}
 
                 <Button type="submit" className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]" disabled={createMutation.isPending}>
                   {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
@@ -215,18 +257,24 @@ export default function AdminCoupons() {
                       )}
                     </div>
                     {coupon.description && (
-                      <p className="text-sm text-gray-600 mb-2">{coupon.description}</p>
-                    )}
-                    <div className="text-xs text-gray-500 space-y-1">
-                      <p>Usage: {coupon.times_used} / {
-                        coupon.usage_limit_type === 'unlimited' ? '∞' :
-                        coupon.usage_limit_type === 'single_use' ? '1' :
-                        coupon.usage_limit
-                      }</p>
-                      {coupon.expires_at && (
-                        <p>Expires: {format(new Date(coupon.expires_at), 'MMM d, yyyy')}</p>
-                      )}
-                    </div>
+                       <p className="text-sm text-gray-600 mb-2">{coupon.description}</p>
+                     )}
+                     {coupon.is_promotion && (
+                       <p className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded mb-2 inline-block">Public Promotion</p>
+                     )}
+                     <div className="text-xs text-gray-500 space-y-1">
+                       <p>Usage: {coupon.times_used} / {
+                         coupon.usage_limit_type === 'unlimited' ? '∞' :
+                         coupon.usage_limit_type === 'single_use' ? '1' :
+                         coupon.usage_limit
+                       }</p>
+                       {coupon.expires_at && (
+                         <p>Expires: {format(new Date(coupon.expires_at), 'MMM d, yyyy')}</p>
+                       )}
+                       {coupon.is_promotion && coupon.promotion_start_date && coupon.promotion_end_date && (
+                         <p>Promotion: {format(new Date(coupon.promotion_start_date), 'MMM d')} - {format(new Date(coupon.promotion_end_date), 'MMM d, yyyy')}</p>
+                       )}
+                     </div>
                   </div>
                   <div className="flex gap-2">
                     <Button

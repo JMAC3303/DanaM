@@ -15,6 +15,17 @@ export default function Pricing() {
     queryFn: () => base44.auth.me().catch(() => null)
   });
 
+  const { data: activePromotion } = useQuery({
+    queryKey: ['active-promotion'],
+    queryFn: async () => {
+      const promotions = await base44.entities.Coupon.filter({ is_promotion: true, is_active: true });
+      const now = new Date();
+      return promotions?.find(p => 
+        new Date(p.promotion_start_date) <= now && new Date(p.promotion_end_date) >= now
+      ) || null;
+    }
+  });
+
   const handleSelectPremium = () => {
     if (!currentUser) {
       base44.auth.redirectToLogin();
@@ -44,7 +55,16 @@ export default function Pricing() {
     },
     {
       name: 'Premium',
-      price: '$9.99',
+      price: activePromotion ? '$9.99' : '$9.99',
+      originalPrice: activePromotion ? '$9.99' : null,
+      promoPrice: activePromotion ? (() => {
+        const basePrice = 9.99;
+        if (activePromotion.discount_type === 'percent') {
+          return (basePrice * (1 - activePromotion.discount_value / 100)).toFixed(2);
+        } else {
+          return Math.max(0, basePrice - activePromotion.discount_value).toFixed(2);
+        }
+      })() : null,
       period: '/month',
       description: 'For individuals seeking deeper discovery',
       features: [
@@ -108,8 +128,21 @@ export default function Pricing() {
                   <CardTitle className="text-2xl">{plan.name}</CardTitle>
                   <p className="text-gray-600 text-sm mt-2">{plan.description}</p>
                   <div className="mt-4">
-                    <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
-                    {plan.period && <span className="text-gray-600 ml-2">{plan.period}</span>}
+                    {plan.promoPrice ? (
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xl line-through text-gray-400">${plan.originalPrice}</span>
+                          <span className="text-4xl font-bold text-green-600">${plan.promoPrice}</span>
+                          <span className="text-gray-600 ml-2">{plan.period}</span>
+                        </div>
+                        <p className="text-xs text-green-600 font-semibold">Limited time offer!</p>
+                      </div>
+                    ) : (
+                      <>
+                        <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
+                        {plan.period && <span className="text-gray-600 ml-2">{plan.period}</span>}
+                      </>
+                    )}
                   </div>
                 </CardHeader>
                 <CardContent className="flex-grow flex flex-col">
