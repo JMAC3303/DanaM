@@ -6,6 +6,10 @@ import GroupManagement from './pages/GroupManagement';
 import Home from './pages/Home';
 import PeerAssessment from './pages/PeerAssessment';
 import Results from './pages/Results';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import RefundPolicy from './pages/RefundPolicy';
+import CookiePolicy from './pages/CookiePolicy';
 import __Layout from './Layout.jsx';
 
 
@@ -18,6 +22,10 @@ export const PAGES = {
     "Home": Home,
     "PeerAssessment": PeerAssessment,
     "Results": Results,
+    "PrivacyPolicy": PrivacyPolicy,
+    "TermsOfService": TermsOfService,
+    "RefundPolicy": RefundPolicy,
+    "CookiePolicy": CookiePolicy,
 }
 
 export const pagesConfig = {

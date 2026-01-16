@@ -5,6 +5,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
+import Footer from '@/components/Footer';
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -22,7 +23,7 @@ export default function Layout({ children, currentPageName }) {
   });
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <nav className="bg-[#1e3a5f] border-b border-[#2a4c6f] shadow-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
@@ -71,7 +72,11 @@ export default function Layout({ children, currentPageName }) {
         </div>
       </nav>
       
-      {children}
+      <div className="flex-grow">
+        {children}
+      </div>
+
+      <Footer />
     </div>
   );
 }
