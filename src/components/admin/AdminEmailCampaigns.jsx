@@ -5,11 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Loader2, Plus, Edit, Trash2, Mail, Settings } from 'lucide-react';
+import { Loader2, Plus, Settings } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import dynamic from 'next/dynamic';
+import EmailCampaignGroup from '@/components/admin/EmailCampaignGroup';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 export default function AdminEmailCampaigns() {
   const queryClient = useQueryClient();
@@ -89,26 +92,7 @@ export default function AdminEmailCampaigns() {
     }
   });
 
-  const sendTestEmailMutation = useMutation({
-    mutationFn: async (campaign) => {
-      const user = await base44.auth.me();
-      const firstName = user.full_name?.split(' ')[0] || 'Friend';
-      
-      let personalizedBody = campaign.body.replace(/\[User's Name\]/g, firstName);
-      const footer = footerTemplate.replace(/{{unsubscribe_url}}/g, window.location.origin + '/email-preferences');
-      
-      const fullBody = personalizedBody + '\n\n' + footer;
-      
-      return base44.integrations.Core.SendEmail({
-        to: user.email,
-        subject: `[TEST] ${campaign.subject}`,
-        body: fullBody
-      });
-    },
-    onSuccess: () => {
-      toast.success('Test email sent to your inbox!');
-    }
-  });
+
 
   const resetForm = () => {
     setFormData({
@@ -243,26 +227,37 @@ export default function AdminEmailCampaigns() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Email Body (use [User's Name] for personalization)</Label>
-                      <Textarea
-                        value={formData.body}
-                        onChange={(e) => setFormData({ ...formData, body: e.target.value })}
-                        placeholder="Email content (HTML supported)..."
-                        rows={10}
-                      />
-                    </div>
-                    <div className="flex justify-end gap-2">
-                      <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
-                        Cancel
-                      </Button>
-                      <Button type="submit" disabled={createEmailMutation.isPending}>
-                        {createEmailMutation.isPending ? (
-                          <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Saving...</>
-                        ) : (
-                          editingEmail ? 'Update' : 'Create'
-                        )}
-                      </Button>
-                    </div>
+                       <Label>Email Body (use [name] for personalization, starts with "Dear [name],")</Label>
+                       <div className="border rounded">
+                         <ReactQuill
+                           theme="snow"
+                           value={formData.body}
+                           onChange={(value) => setFormData({ ...formData, body: value })}
+                           placeholder="Email content..."
+                           modules={{
+                             toolbar: [
+                               [{ 'header': [2, 3, false] }],
+                               ['bold', 'italic', 'underline'],
+                               [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                               ['link'],
+                               ['clean']
+                             ]
+                           }}
+                         />
+                       </div>
+                     </div>
+                    <div className="flex justify-end gap-2 mt-6">
+                       <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+                         Cancel
+                       </Button>
+                       <Button type="submit" disabled={createEmailMutation.isPending} className="bg-[#1e3a5f] hover:bg-[#2a4c6f]">
+                         {createEmailMutation.isPending ? (
+                           <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Saving...</>
+                         ) : (
+                           editingEmail ? 'Update' : 'Create'
+                         )}
+                       </Button>
+                     </div>
                   </form>
                 </DialogContent>
               </Dialog>
@@ -273,50 +268,19 @@ export default function AdminEmailCampaigns() {
           {!emailCampaigns || emailCampaigns.length === 0 ? (
             <p className="text-gray-500 text-center py-8">No email campaigns yet</p>
           ) : (
-            <div className="space-y-4">
-              {emailCampaigns.map((email) => (
-                <div key={email.id} className="border rounded-lg p-4">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
-                          Calling {email.calling_number}
-                        </span>
-                        <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
-                          Week {email.week_number}
-                        </span>
-                      </div>
-                      <p className="font-semibold mb-1">{email.subject}</p>
-                      {email.scripture_reference && (
-                        <p className="text-sm text-gray-600 mb-2">{email.scripture_reference}</p>
-                      )}
-                      <p className="text-sm text-gray-500 line-clamp-2">{email.body}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        onClick={() => sendTestEmailMutation.mutate(email)}
-                        disabled={sendTestEmailMutation.isPending}
-                      >
-                        <Mail className="w-4 h-4" />
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={() => handleEdit(email)}>
-                        <Edit className="w-4 h-4" />
-                      </Button>
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => deleteEmailMutation.mutate(email.id)}
-                        disabled={deleteEmailMutation.isPending}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+           <div className="space-y-4">
+             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((callingNum) => {
+               const callingEmails = emailCampaigns.filter(e => e.calling_number === callingNum);
+               return callingEmails.length > 0 ? (
+                 <EmailCampaignGroup 
+                   key={callingNum}
+                   callingNumber={callingNum}
+                   emails={callingEmails}
+                   onEdit={handleEdit}
+                 />
+               ) : null;
+             })}
+           </div>
           )}
         </CardContent>
       </Card>
