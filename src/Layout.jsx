@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Home, FileText, LogOut, LogIn, Settings, Shield, Mail } from 'lucide-react';
+import { Compass, Home, FileText, LogOut, LogIn, Settings, Shield } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Footer from '@/components/Footer';
 
 export default function Layout({ children, currentPageName }) {
