@@ -77,8 +77,15 @@ Deno.serve(async (req) => {
       }).toString(),
     });
 
+    if (!customerResponse.ok) {
+      const error = await customerResponse.json();
+      console.error('Stripe customer creation failed:', error);
+      return Response.json({ error: 'Failed to create Stripe customer' }, { status: 500 });
+    }
+
     const customer = await customerResponse.json();
     if (!customer.id) {
+      console.error('No customer ID returned:', customer);
       return Response.json({ error: 'Failed to create Stripe customer' }, { status: 500 });
     }
 
