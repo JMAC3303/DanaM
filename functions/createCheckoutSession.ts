@@ -94,8 +94,8 @@ Deno.serve(async (req) => {
     // IMPORTANT: success_url and cancel_url point to Base44 PAGES, not backend functions.
     // This ensures Stripe redirects to our frontend, which can then call backend functions
     // via fetch() - automatically injecting the Base44-App-Id header.
-    const requestUrl = new URL(req.url);
-    const appUrl = `${requestUrl.protocol}//${requestUrl.host}`;
+    // Use explicit APP_URL env var to ensure Stripe redirects to current deployment, not old domains
+    const appUrl = Deno.env.get('APP_URL') || new URL(req.url).origin;
     const checkoutParams = new URLSearchParams({
       customer: customer.id,
       'line_items[0][price_data][currency]': 'usd',
