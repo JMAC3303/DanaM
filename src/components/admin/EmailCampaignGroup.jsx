@@ -5,7 +5,6 @@ import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { toast } from 'sonner';
 import { CALLING_DATA } from '@/components/assessment/callingData';
-import ReactMarkdown from 'react-markdown';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 
 export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
@@ -80,9 +79,7 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
                   {email.scripture_reference && (
                     <p className="text-sm text-gray-600 mb-3">{email.scripture_reference}</p>
                   )}
-                  <div className="text-sm text-gray-700 prose prose-sm max-w-none bg-gray-50 p-3 rounded border border-gray-200 max-h-40 overflow-y-auto">
-                    <ReactMarkdown>{email.body}</ReactMarkdown>
-                  </div>
+                  <div className="text-sm text-gray-700 bg-gray-50 p-3 rounded border border-gray-200 max-h-40 overflow-y-auto prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: email.body }} />
                 </div>
                 <div className="flex gap-2 flex-shrink-0">
                   <Button

@@ -11,7 +11,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Loader2, Plus, Edit2, Trash2, Send, Eye } from 'lucide-react';
 import { toast } from 'sonner';
 import { CALLING_DATA } from '@/components/assessment/callingData';
-import ReactMarkdown from 'react-markdown';
+
 
 const KICKOFF_EMAIL_TEMPLATES = {
   1: {
@@ -339,9 +339,7 @@ export default function AdminKickoffEmails() {
               </div>
               <div>
                 <h4 className="font-semibold text-gray-800 mb-2">Body:</h4>
-                <div className="bg-gray-50 rounded p-4 prose prose-sm max-w-none">
-                  <ReactMarkdown>{showPreview.body}</ReactMarkdown>
-                </div>
+                <div className="bg-gray-50 rounded p-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: showPreview.body }} />
               </div>
               <Button onClick={() => setShowPreview(null)} className="w-full">Close</Button>
             </CardContent>
