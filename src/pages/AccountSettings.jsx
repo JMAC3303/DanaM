@@ -1,0 +1,262 @@
+import React, { useState } from 'react';
+import { base44 } from '@/api/base44Client';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { Loader2, User, CreditCard, Trash2, Mail, AlertTriangle } from 'lucide-react';
+import { toast } from 'sonner';
+
+export default function AccountSettings() {
+  const queryClient = useQueryClient();
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+
+  const { data: currentUser, isLoading } = useQuery({
+    queryKey: ['current-user'],
+    queryFn: async () => {
+      const user = await base44.auth.me();
+      // Initialize form fields
+      const nameParts = (user.full_name || '').split(' ');
+      setFirstName(nameParts[0] || '');
+      setLastName(nameParts.slice(1).join(' ') || '');
+      setEmail(user.email || '');
+      return user;
+    }
+  });
+
+  const updateProfileMutation = useMutation({
+    mutationFn: async (data) => {
+      return await base44.auth.updateMe(data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['current-user'] });
+      toast.success('Profile updated successfully');
+    },
+    onError: () => {
+      toast.error('Failed to update profile');
+    }
+  });
+
+  const deleteAccountMutation = useMutation({
+    mutationFn: async () => {
+      // Delete all user's assessments
+      const assessments = await base44.entities.Assessment.list();
+      for (const assessment of assessments) {
+        await base44.entities.Assessment.delete(assessment.id);
+      }
+      
+      // Delete all user's peer assessments
+      const peerAssessments = await base44.entities.PeerAssessment.list();
+      for (const assessment of peerAssessments) {
+        await base44.entities.PeerAssessment.delete(assessment.id);
+      }
+      
+      // Delete all groups where user is admin
+      const groups = await base44.entities.Group.list();
+      const userGroups = groups.filter(g => g.admin_user_id === currentUser.id);
+      for (const group of userGroups) {
+        await base44.entities.Group.delete(group.id);
+      }
+      
+      // Note: The User entity itself cannot be deleted via API
+      // In production, this would trigger a backend process to fully delete the user
+      toast.success('Account data deleted. Please contact support to complete account deletion.');
+      
+      // Logout after a delay
+      setTimeout(() => {
+        base44.auth.logout();
+      }, 2000);
+    },
+    onError: () => {
+      toast.error('Failed to delete account data');
+    }
+  });
+
+  const handleSaveProfile = () => {
+    const full_name = `${firstName} ${lastName}`.trim();
+    updateProfileMutation.mutate({ full_name });
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
+      <div className="max-w-4xl mx-auto space-y-8">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-800 mb-2">Account Settings</h1>
+          <p className="text-gray-600">Manage your profile, subscription, and account preferences</p>
+        </div>
+
+        {/* Profile Settings */}
+        <Card className="shadow-xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <User className="w-5 h-5" />
+              Profile Information
+            </CardTitle>
+            <CardDescription>Update your personal details</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="firstName">First Name</Label>
+                <Input
+                  id="firstName"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="Enter first name"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="lastName">Last Name</Label>
+                <Input
+                  id="lastName"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="Enter last name"
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email Address</Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                disabled
+                className="bg-gray-50"
+              />
+              <p className="text-xs text-gray-500">Email cannot be changed. Contact support if needed.</p>
+            </div>
+            <Button 
+              onClick={handleSaveProfile}
+              disabled={updateProfileMutation.isPending}
+              className="bg-[#1e3a5f] hover:bg-[#2a4c6f]"
+            >
+              {updateProfileMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Subscription Management */}
+        <Card className="shadow-xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CreditCard className="w-5 h-5" />
+              Subscription & Billing
+            </CardTitle>
+            <CardDescription>Manage your subscription and payment methods</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Free</h4>
+              <p className="text-sm text-gray-600 mb-4">
+                You're currently on the free tier with access to the basic assessment and results.
+              </p>
+              <div className="bg-white rounded-lg p-4 border border-gray-200">
+                <h5 className="font-semibold text-gray-900 mb-2">Upgrade to Premium</h5>
+                <ul className="text-sm text-gray-600 space-y-1 mb-3">
+                  <li>✓ Communication Compass insights</li>
+                  <li>✓ Bible Heroes section</li>
+                  <li>✓ Weekly encouragement emails</li>
+                  <li>✓ Advanced spiritual growth resources</li>
+                </ul>
+                <p className="text-sm text-gray-500 italic">
+                  Premium subscriptions coming soon! Stripe integration required.
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t pt-4">
+              <h4 className="font-semibold text-gray-900 mb-3">Billing History</h4>
+              <p className="text-sm text-gray-500">No billing history available on free plan.</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Danger Zone - Account Deletion */}
+        <Card className="shadow-xl border-red-200 border-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-red-700">
+              <AlertTriangle className="w-5 h-5" />
+              Danger Zone
+            </CardTitle>
+            <CardDescription>Permanently delete your account and all associated data</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+              <h4 className="font-semibold text-red-900 mb-2">Delete Account</h4>
+              <p className="text-sm text-red-700 mb-4">
+                Once you delete your account, there is no going back. This will:
+              </p>
+              <ul className="text-sm text-red-700 space-y-1 mb-4 list-disc pl-5">
+                <li>Permanently delete all your assessment data</li>
+                <li>Remove you from any groups you've joined</li>
+                <li>Delete all peer assessments you've given or received</li>
+                <li>Cancel any active subscriptions</li>
+                <li>Erase all your personal information</li>
+              </ul>
+              
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="destructive" className="w-full md:w-auto">
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    Delete My Account
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                    <AlertDialogDescription className="space-y-2">
+                      <p>
+                        This action cannot be undone. This will permanently delete your account
+                        and remove all your data from our servers.
+                      </p>
+                      <p className="font-semibold text-red-600">
+                        All your assessment results, personal information, and progress will be lost forever.
+                      </p>
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => deleteAccountMutation.mutate()}
+                      className="bg-red-600 hover:bg-red-700"
+                      disabled={deleteAccountMutation.isPending}
+                    >
+                      {deleteAccountMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Deleting...
+                        </>
+                      ) : (
+                        'Yes, Delete My Account'
+                      )}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

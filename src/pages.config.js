@@ -10,6 +10,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import RefundPolicy from './pages/RefundPolicy';
 import CookiePolicy from './pages/CookiePolicy';
+import AccountSettings from './pages/AccountSettings';
 import __Layout from './Layout.jsx';
 
 
@@ -26,6 +27,7 @@ export const PAGES = {
     "TermsOfService": TermsOfService,
     "RefundPolicy": RefundPolicy,
     "CookiePolicy": CookiePolicy,
+    "AccountSettings": AccountSettings,
 }
 
 export const pagesConfig = {

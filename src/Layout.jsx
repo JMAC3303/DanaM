@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Home, FileText, LogOut } from 'lucide-react';
+import { Compass, Home, FileText, LogOut, Settings } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
@@ -49,16 +49,24 @@ export default function Layout({ children, currentPageName }) {
               </Link>
 
               {hasCompletedAssessment && (
+                  <Link 
+                    to={createPageUrl('Dashboard')} 
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span className="hidden sm:inline">Dashboard</span>
+                  </Link>
+                )}
+
                 <Link 
-                  to={createPageUrl('Dashboard')} 
+                  to={createPageUrl('AccountSettings')} 
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
                 >
-                  <FileText className="w-4 h-4" />
-                  <span className="hidden sm:inline">Dashboard</span>
+                  <Settings className="w-4 h-4" />
+                  <span className="hidden sm:inline">Settings</span>
                 </Link>
-              )}
 
-              <Button
+                <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => base44.auth.logout()}
