@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
       },
       body: new URLSearchParams({
         email: user.email,
-        metadata: `user_id=${user.id}`,
+        'metadata[user_id]': user.id,
       }).toString(),
     });
 
