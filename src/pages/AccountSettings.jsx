@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -9,6 +10,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Loader2, User, CreditCard, Trash2, Mail, AlertTriangle, Bell } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
+import { createPageUrl } from '@/utils';
 
 export default function AccountSettings() {
   const queryClient = useQueryClient();
@@ -343,12 +345,17 @@ export default function AccountSettings() {
                 </p>
                 <div className="bg-white rounded-lg p-4 border border-gray-200">
                   <h5 className="font-semibold text-gray-900 mb-2">Upgrade to Premium</h5>
-                  <ul className="text-sm text-gray-600 space-y-1 mb-3">
+                  <ul className="text-sm text-gray-600 space-y-1 mb-4">
                     <li>✓ Communication Compass insights</li>
                     <li>✓ Bible Heroes section</li>
                     <li>✓ Weekly encouragement emails</li>
                     <li>✓ Advanced spiritual growth resources</li>
                   </ul>
+                  <Link to={createPageUrl('Pricing')}>
+                    <Button className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]">
+                      View Pricing Plans
+                    </Button>
+                  </Link>
                 </div>
               </div>
             )}
