@@ -23,15 +23,21 @@ export default function PaymentSuccess() {
           return;
         }
 
-        const response = await base44.functions.invoke('verifyStripeSession', {
-          sessionId,
+        // Call backend function via fetch() - this automatically includes Base44-App-Id header
+        // Avoid using base44.functions.invoke() here as it may not include proper auth headers
+        const response = await fetch('/api/verifyCheckoutSession', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId }),
         });
 
-        if (response.data.success) {
+        const data = await response.json();
+
+        if (response.ok && data.success) {
           setStatus('success');
         } else {
           setStatus('error');
-          setError(response.data.error || 'Failed to verify payment');
+          setError(data.error || 'Failed to verify payment');
         }
       } catch (err) {
         setStatus('error');
