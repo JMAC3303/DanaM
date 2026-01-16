@@ -11,8 +11,7 @@ import { toast } from 'sonner';
 
 export default function Pricing() {
   const navigate = useNavigate();
-  const [couponCode, setCouponCode] = useState('');
-  const [userCoupon, setUserCoupon] = useState(null);
+
 
   const { data: currentUser } = useQuery({
     queryKey: ['current-user-pricing'],
@@ -39,31 +38,7 @@ export default function Pricing() {
     }
   });
 
-  const validateCouponMutation = useMutation({
-    mutationFn: async (code) => {
-      const response = await base44.functions.invoke('validateCoupon', { coupon_code: code });
-      return response.data;
-    },
-    onSuccess: (data) => {
-      setUserCoupon(data);
-      toast.success('Coupon applied!');
-    },
-    onError: (error) => {
-      toast.error(error.response?.data?.error || 'Invalid coupon code');
-      setUserCoupon(null);
-    }
-  });
 
-  const handleApplyCoupon = () => {
-    if (couponCode.trim()) {
-      validateCouponMutation.mutate(couponCode.trim());
-    }
-  };
-
-  const handleRemoveCoupon = () => {
-    setCouponCode('');
-    setUserCoupon(null);
-  };
 
   const calculateDiscount = (coupon) => {
     const basePrice = 9.99;
@@ -74,18 +49,8 @@ export default function Pricing() {
     }
   };
 
-  // Determine best coupon to apply
-  const appliedCoupon = useMemo(() => {
-    if (!userCoupon && !activePromotion) return null;
-    
-    if (userCoupon && activePromotion) {
-      const userPrice = parseFloat(calculateDiscount(userCoupon));
-      const promoPrice = parseFloat(calculateDiscount(activePromotion));
-      return userPrice < promoPrice ? userCoupon : activePromotion;
-    }
-    
-    return userCoupon || activePromotion;
-  }, [userCoupon, activePromotion]);
+  // Determine best coupon to apply (for display purposes)
+  const appliedCoupon = activePromotion;
 
   const handleSelectPremium = () => {
     if (!currentUser) {
@@ -167,52 +132,6 @@ export default function Pricing() {
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Choose the plan that best fits your journey of discovering your calling
           </p>
-        </div>
-
-        {/* Coupon Input */}
-        <div className="max-w-md mx-auto mb-12 bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
-          {activePromotion && (
-            <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
-              <p className="text-xs text-green-800 font-semibold">✓ Promotional offer automatically applied</p>
-            </div>
-          )}
-          <label className="block text-sm font-semibold text-gray-900 mb-2">
-            Have a different coupon code?
-          </label>
-          <div className="flex gap-2">
-            <Input
-              type="text"
-              placeholder="Enter coupon code"
-              value={couponCode}
-              onChange={(e) => setCouponCode(e.target.value)}
-              disabled={validateCouponMutation.isPending}
-              className="flex-1"
-            />
-            {userCoupon ? (
-              <Button
-                onClick={handleRemoveCoupon}
-                variant="outline"
-                className="text-red-600 hover:bg-red-50"
-              >
-                Remove
-              </Button>
-            ) : (
-              <Button
-                onClick={handleApplyCoupon}
-                disabled={!couponCode.trim() || validateCouponMutation.isPending}
-                className="bg-blue-600 hover:bg-blue-700"
-              >
-                {validateCouponMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  'Apply'
-                )}
-              </Button>
-            )}
-          </div>
-          {userCoupon && (
-            <p className="text-xs text-green-600 font-semibold mt-2">✓ Your coupon applied (better than promotion)</p>
-          )}
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
