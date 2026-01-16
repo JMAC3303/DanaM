@@ -8,11 +8,10 @@ import { Label } from '@/components/ui/label';
 import { Loader2, Plus, Settings } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import dynamic from 'next/dynamic';
 import EmailCampaignGroup from '@/components/admin/EmailCampaignGroup';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+import ReactQuill from 'react-quill';
 
 export default function AdminEmailCampaigns() {
   const queryClient = useQueryClient();
