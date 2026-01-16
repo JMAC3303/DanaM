@@ -53,7 +53,7 @@ export default function Checkout() {
 
   const validateCouponMutation = useMutation({
     mutationFn: async (code) => {
-      const response = await base44.functions.invoke('validateCoupon', { code });
+      const response = await base44.functions.invoke('validateCoupon', { coupon_code: code });
       return response.data;
     },
     onSuccess: (coupon) => {
