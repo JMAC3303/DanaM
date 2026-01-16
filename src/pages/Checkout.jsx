@@ -69,6 +69,7 @@ export default function Checkout() {
       return;
     }
 
+    setIsCheckoutLoading(true);
     try {
       const response = await base44.functions.invoke('createCheckoutSession', {
         couponCode: appliedCoupon?.code || null,
@@ -77,11 +78,16 @@ export default function Checkout() {
 
       if (response.data.url) {
         window.location.href = response.data.url;
+      } else if (response.data.error) {
+        toast.error(response.data.error);
       } else {
-        toast.error(response.data.error || 'Failed to start checkout');
+        toast.error('Failed to start checkout');
       }
     } catch (error) {
+      console.error('Checkout error:', error);
       toast.error(error.response?.data?.error || 'Failed to start checkout. Please try again.');
+    } finally {
+      setIsCheckoutLoading(false);
     }
   };
 
