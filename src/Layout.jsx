@@ -90,15 +90,27 @@ export default function Layout({ children, currentPageName }) {
                   <span className="hidden sm:inline">Settings</span>
                 </Link>
 
-                <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => base44.auth.logout()}
-                className="flex items-center gap-2 text-white hover:bg-[#2a4c6f] hover:text-white"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="hidden sm:inline">Logout</span>
-              </Button>
+                {currentUser ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => base44.auth.logout()}
+                    className="flex items-center gap-2 text-white hover:bg-[#2a4c6f] hover:text-white"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span className="hidden sm:inline">Logout</span>
+                  </Button>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => base44.auth.redirectToLogin()}
+                    className="flex items-center gap-2 text-white hover:bg-[#2a4c6f] hover:text-white"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span className="hidden sm:inline">Login</span>
+                  </Button>
+                )}
               </div>
           </div>
         </div>
