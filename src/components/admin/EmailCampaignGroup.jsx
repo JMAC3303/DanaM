@@ -34,7 +34,7 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
       const firstName = currentUser.full_name?.split(' ')[0] || 'Friend';
       
       let personalizedBody = campaign.body.replace(/\[name\]/g, firstName);
-      const footer = `<hr style='margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;'><p style='color: #6b7280; font-size: 12px; text-align: center;'>You're receiving this because you completed the Calling Navigator assessment.<br><a href='${window.location.origin}/email-preferences' style='color: #2563eb;'>Manage your email preferences</a></p>`;
+      const footer = `<hr style='margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;'><p style='color: #6b7280; font-size: 12px; text-align: center;'>You're receiving this because you completed the Calling Navigator assessment.<br><a href='${window.location.origin}/AccountSettings' style='color: #2563eb;'>Manage your email notifications</a></p>`;
       
       const fullBody = personalizedBody + '\n\n' + footer;
       
