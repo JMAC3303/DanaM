@@ -118,6 +118,20 @@ export default function AdminKickoffEmails() {
     onError: () => toast.error('Failed to delete kickoff email')
   });
 
+  const testEmailMutation = useMutation({
+    mutationFn: async () => {
+      const result = await base44.functions.invoke('sendTestKickoffEmail', {
+        subject: formData.subject,
+        body: formData.body
+      });
+      return result;
+    },
+    onSuccess: () => {
+      toast.success('Test email sent to your inbox');
+    },
+    onError: () => toast.error('Failed to send test email')
+  });
+
   const handleLoadTemplate = () => {
     const template = KICKOFF_EMAIL_TEMPLATES[parseInt(selectedCalling)]?.[selectedType];
     if (template) {
@@ -250,6 +264,10 @@ export default function AdminKickoffEmails() {
             <Button onClick={() => setShowPreview(formData)} variant="outline">
               <Eye className="w-4 h-4 mr-2" />
               Preview
+            </Button>
+            <Button onClick={() => testEmailMutation.mutate()} disabled={testEmailMutation.isPending || !formData.subject || !formData.body} variant="outline" className="text-green-600 hover:text-green-700">
+              {testEmailMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
+              Send Test
             </Button>
           </div>
         </CardContent>
