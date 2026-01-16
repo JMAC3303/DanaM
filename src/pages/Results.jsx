@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { useQuery, useMutation } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp, Save } from 'lucide-react';
 import { createPageUrl } from '@/utils';
+import { Textarea } from '@/components/ui/textarea';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
 import { CALLING_DATA } from '@/components/assessment/callingData';
 import NamePrompt from '@/components/NamePrompt';
@@ -14,11 +15,14 @@ import BibleHeroCard from '@/components/BibleHeroCard';
 
 export default function Results() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const urlParams = new URLSearchParams(window.location.search);
   const assessmentId = urlParams.get('id');
   const [showNamePrompt, setShowNamePrompt] = useState(false);
   const [showBibleHeroes, setShowBibleHeroes] = useState(false);
   const [showCommunicationTips, setShowCommunicationTips] = useState(false);
+  const [notes, setNotes] = useState('');
+  const [notesChanged, setNotesChanged] = useState(false);
   
   const { data: currentUser } = useQuery({
     queryKey: ['current-user'],
@@ -88,6 +92,23 @@ export default function Results() {
         return null;
       }
       return assessments[0];
+    },
+    onSuccess: (data) => {
+      if (data?.notes) setNotes(data.notes);
+    }
+  });
+
+  const updateNotesMutation = useMutation({
+    mutationFn: async (notesText) => {
+      return await base44.entities.Assessment.update(assessment.id, { notes: notesText });
+    },
+    onSuccess: () => {
+      setNotesChanged(false);
+      toast.success('Notes saved successfully');
+      queryClient.invalidateQueries(['assessment-result']);
+    },
+    onError: () => {
+      toast.error('Failed to save notes');
     }
   });
 
@@ -143,6 +164,11 @@ export default function Results() {
   
   const firstName = currentUser?.full_name?.split(' ')[0] || '';
 
+  const handleNotesChange = (newNotes) => {
+    setNotes(newNotes);
+    setNotesChanged(true);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
       <NamePrompt open={showNamePrompt} onComplete={() => setShowNamePrompt(false)} />
@@ -157,6 +183,38 @@ export default function Results() {
             {firstName ? `${firstName}, God` : 'God'} designed you with a unique way of reflecting His character and serving His kingdom.
           </p>
         </div>
+
+        {/* Assessment Notes */}
+        <Card className="shadow-xl bg-white/95 backdrop-blur mb-8">
+          <CardHeader>
+            <CardTitle>Personal Notes</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Textarea
+              value={notes}
+              onChange={(e) => handleNotesChange(e.target.value)}
+              placeholder="Add notes about what was happening in your life during this assessment. This helps you track your journey and context over time."
+              className="min-h-24"
+            />
+            <Button
+              onClick={() => updateNotesMutation.mutate(notes)}
+              disabled={!notesChanged || updateNotesMutation.isPending}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
+              {updateNotesMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Save className="w-4 h-4 mr-2" />
+                  Save Notes
+                </>
+              )}
+            </Button>
+          </CardContent>
+        </Card>
 
         <div className="grid lg:grid-cols-2 gap-8 mb-8">
           {/* Left Column - Compass */}
