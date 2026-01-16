@@ -27,6 +27,17 @@ Deno.serve(async (req) => {
       body: fullBody
     });
 
+    // Log the test email
+    await base44.asServiceRole.entities.SentEmail.create({
+      user_email: user.email,
+      campaign_id: null,
+      calling_number: null,
+      week_number: null,
+      subject: `[TEST] ${subject}`,
+      body: fullBody,
+      sent_at: new Date().toISOString()
+    });
+
     return Response.json({ success: true, sent_to: user.email });
   } catch (error) {
     console.error('Error sending test kickoff email:', error);
