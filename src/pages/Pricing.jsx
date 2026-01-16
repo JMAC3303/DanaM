@@ -162,8 +162,13 @@ export default function Pricing() {
 
         {/* Coupon Input */}
         <div className="max-w-md mx-auto mb-12 bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+          {activePromotion && (
+            <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+              <p className="text-xs text-green-800 font-semibold">✓ Promotional offer automatically applied</p>
+            </div>
+          )}
           <label className="block text-sm font-semibold text-gray-900 mb-2">
-            Have a coupon code?
+            Have a different coupon code?
           </label>
           <div className="flex gap-2">
             <Input
@@ -197,7 +202,7 @@ export default function Pricing() {
             )}
           </div>
           {userCoupon && (
-            <p className="text-xs text-green-600 font-semibold mt-2">✓ Coupon applied</p>
+            <p className="text-xs text-green-600 font-semibold mt-2">✓ Your coupon applied (better than promotion)</p>
           )}
         </div>
 
