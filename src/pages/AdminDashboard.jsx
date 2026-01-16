@@ -59,7 +59,7 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs defaultValue="analytics" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 gap-4 p-2">
+          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 gap-4 p-6 bg-white rounded-lg border shadow-sm">
             <TabsTrigger value="analytics" className="flex items-center gap-2 py-3">
               <TrendingUp className="w-4 h-4" />
               <span className="hidden sm:inline">Analytics</span>
