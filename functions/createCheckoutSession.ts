@@ -103,7 +103,7 @@ Deno.serve(async (req) => {
       'line_items[0][quantity]': '1',
       mode: 'subscription',
       'billing_address_collection': 'required',
-      success_url: appUrl,
+      success_url: appUrl + '/PaymentSuccess',
       cancel_url: appUrl,
     });
 
