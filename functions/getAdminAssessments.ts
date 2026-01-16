@@ -11,6 +11,11 @@ Deno.serve(async (req) => {
 
     // Use service role to bypass RLS and get all assessments with no limit
     const assessments = await base44.asServiceRole.entities.Assessment.list('', 1000);
+    
+    // Log first assessment to check structure
+    if (assessments?.length > 0) {
+      console.log('Sample assessment:', JSON.stringify(assessments[0], null, 2));
+    }
 
     return Response.json({ assessments, count: assessments?.length || 0 });
   } catch (error) {
