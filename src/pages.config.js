@@ -11,6 +11,7 @@ import TermsOfService from './pages/TermsOfService';
 import RefundPolicy from './pages/RefundPolicy';
 import CookiePolicy from './pages/CookiePolicy';
 import AccountSettings from './pages/AccountSettings';
+import AdminDashboard from './pages/AdminDashboard';
 import __Layout from './Layout.jsx';
 
 
@@ -28,6 +29,7 @@ export const PAGES = {
     "RefundPolicy": RefundPolicy,
     "CookiePolicy": CookiePolicy,
     "AccountSettings": AccountSettings,
+    "AdminDashboard": AdminDashboard,
 }
 
 export const pagesConfig = {
