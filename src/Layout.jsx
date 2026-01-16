@@ -15,18 +15,28 @@ export default function Layout({ children, currentPageName }) {
   const { data: hasCompletedAssessment } = useQuery({
     queryKey: ['has-completed-assessment'],
     queryFn: async () => {
-      const assessments = await base44.entities.Assessment.filter(
-        { status: 'completed' }, 
-        '-completed_at', 
-        1
-      );
-      return assessments && assessments.length > 0;
+      try {
+        const assessments = await base44.entities.Assessment.filter(
+          { status: 'completed' }, 
+          '-completed_at', 
+          1
+        );
+        return assessments && assessments.length > 0;
+      } catch (error) {
+        return false;
+      }
     }
   });
 
   const { data: currentUser } = useQuery({
     queryKey: ['current-user-nav'],
-    queryFn: () => base44.auth.me()
+    queryFn: async () => {
+      try {
+        return await base44.auth.me();
+      } catch (error) {
+        return null;
+      }
+    }
   });
 
   return (
