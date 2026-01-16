@@ -1,7 +1,6 @@
 import AccountSettings from './pages/AccountSettings';
 import AdminDashboard from './pages/AdminDashboard';
 import Assessment from './pages/Assessment';
-import Checkout from './pages/Checkout';
 import CookiePolicy from './pages/CookiePolicy';
 import Dashboard from './pages/Dashboard';
 import EncouragementEmails from './pages/EncouragementEmails';
@@ -17,6 +16,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import RefundPolicy from './pages/RefundPolicy';
 import Results from './pages/Results';
 import TermsOfService from './pages/TermsOfService';
+import Checkout from './pages/Checkout';
 import __Layout from './Layout.jsx';
 
 
@@ -24,7 +24,6 @@ export const PAGES = {
     "AccountSettings": AccountSettings,
     "AdminDashboard": AdminDashboard,
     "Assessment": Assessment,
-    "Checkout": Checkout,
     "CookiePolicy": CookiePolicy,
     "Dashboard": Dashboard,
     "EncouragementEmails": EncouragementEmails,
@@ -40,6 +39,7 @@ export const PAGES = {
     "RefundPolicy": RefundPolicy,
     "Results": Results,
     "TermsOfService": TermsOfService,
+    "Checkout": Checkout,
 }
 
 export const pagesConfig = {
