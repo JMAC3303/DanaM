@@ -339,7 +339,7 @@ export default function AdminKickoffEmails() {
               </div>
               <div>
                 <h4 className="font-semibold text-gray-800 mb-2">Body:</h4>
-                <div className="bg-gray-50 rounded p-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: showPreview.body }} />
+                <div className="bg-gray-50 rounded p-4 max-w-none" style={{ lineHeight: '1.6' }} dangerouslySetInnerHTML={{ __html: showPreview.body.replace(/<p>/g, '<p style="margin: 12px 0;">').replace(/<h[1-6]>/g, (match) => `${match.slice(0, -1)} style="margin: 16px 0 8px; font-weight: 600;">`) }} />
               </div>
               <Button onClick={() => setShowPreview(null)} className="w-full">Close</Button>
             </CardContent>

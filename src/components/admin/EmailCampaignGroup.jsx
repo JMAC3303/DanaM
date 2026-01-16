@@ -79,7 +79,7 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
                   {email.scripture_reference && (
                     <p className="text-sm text-gray-600 mb-3">{email.scripture_reference}</p>
                   )}
-                  <div className="text-sm text-gray-700 bg-gray-50 p-3 rounded border border-gray-200 max-h-40 overflow-y-auto prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: email.body }} />
+                  <div className="text-sm text-gray-700 bg-gray-50 p-3 rounded border border-gray-200 max-h-40 overflow-y-auto max-w-none" style={{ lineHeight: '1.6' }} dangerouslySetInnerHTML={{ __html: email.body.replace(/<p>/g, '<p style="margin: 12px 0;">').replace(/<h[1-6]>/g, (match) => `${match.slice(0, -1)} style="margin: 16px 0 8px; font-weight: 600;">`) }} />
                 </div>
                 <div className="flex gap-2 flex-shrink-0">
                   <Button
