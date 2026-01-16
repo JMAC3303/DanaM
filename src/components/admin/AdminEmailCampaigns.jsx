@@ -35,12 +35,17 @@ export default function AdminEmailCampaigns() {
     queryFn: async () => {
       const settings = await base44.entities.EmailSettings.list();
       if (settings && settings.length > 0) {
-        setFooterTemplate(settings[0].footer_template || '');
         return settings[0];
       }
       return null;
     }
   });
+
+  React.useEffect(() => {
+    if (emailSettings?.footer_template) {
+      setFooterTemplate(emailSettings.footer_template);
+    }
+  }, [emailSettings]);
 
   const createEmailMutation = useMutation({
     mutationFn: async (data) => {
