@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, Users, CreditCard, Mail, TrendingUp, Settings, BookOpen } from 'lucide-react';
+import { Loader2, Users, CreditCard, Mail, TrendingUp, Settings, BookOpen, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import AdminSubscriptions from '@/components/admin/AdminSubscriptions';
@@ -11,6 +11,7 @@ import AdminUsers from '@/components/admin/AdminUsers';
 import AdminEmailCampaigns from '@/components/admin/AdminEmailCampaigns';
 import AdminAnalytics from '@/components/admin/AdminAnalytics';
 import AdminContent from '@/components/admin/AdminContent';
+import AdminCoupons from '@/components/admin/AdminCoupons';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
