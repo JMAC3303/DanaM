@@ -9,11 +9,12 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
-    // Use service role to bypass RLS and get all assessments
-    const assessments = await base44.asServiceRole.entities.Assessment.list();
+    // Use service role to bypass RLS and get all assessments with no limit
+    const assessments = await base44.asServiceRole.entities.Assessment.list('', 1000);
 
-    return Response.json({ assessments });
+    return Response.json({ assessments, count: assessments?.length || 0 });
   } catch (error) {
+    console.error('Error fetching admin assessments:', error);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });
