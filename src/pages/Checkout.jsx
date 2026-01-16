@@ -189,9 +189,10 @@ export default function Checkout() {
 
             <Button
               onClick={handleCheckout}
-              className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white py-6 text-lg"
+              disabled={isCheckoutLoading}
+              className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white py-6 text-lg disabled:opacity-50"
             >
-              Continue to Payment
+              {isCheckoutLoading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Continue to Payment'}
             </Button>
 
             <p className="text-xs text-gray-500 text-center">
