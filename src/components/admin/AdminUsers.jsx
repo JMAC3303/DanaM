@@ -28,8 +28,8 @@ export default function AdminUsers() {
     );
   }
 
-  const getAssessmentStatus = (userEmail) => {
-    const userAssessments = assessments?.filter(a => a.created_by === userEmail);
+  const getAssessmentStatus = (userId) => {
+    const userAssessments = assessments?.filter(a => a.created_by_id === userId);
     const completed = userAssessments?.filter(a => a.status === 'completed').length || 0;
     return completed > 0 ? 'Completed' : 'Not Started';
   };
@@ -70,7 +70,7 @@ export default function AdminUsers() {
                       <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
                         {user.role}
                       </Badge>
-                      <Badge variant="outline">{getAssessmentStatus(user.email)}</Badge>
+                      <Badge variant="outline">{getAssessmentStatus(user.id)}</Badge>
                     </div>
                   </div>
                   <div className="text-sm text-gray-500">
