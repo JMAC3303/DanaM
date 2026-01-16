@@ -53,6 +53,14 @@ export default function Layout({ children, currentPageName }) {
                 <span className="hidden sm:inline">Home</span>
               </Link>
 
+              <Link 
+                to={createPageUrl('Pricing')} 
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
+              >
+                <Compass className="w-4 h-4" />
+                <span className="hidden sm:inline">Pricing</span>
+              </Link>
+
               {hasCompletedAssessment && (
                   <>
                     <Link 
