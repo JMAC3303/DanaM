@@ -115,9 +115,10 @@ Deno.serve(async (req) => {
 
     if (!sessionResponse.ok) {
       const error = await sessionResponse.json();
-      console.error('Stripe session creation failed:', error);
+      console.error('Stripe session creation failed - Status:', sessionResponse.status);
+      console.error('Stripe error response:', JSON.stringify(error, null, 2));
       return Response.json(
-        { error: 'Failed to create checkout session' },
+        { error: error.error?.message || 'Failed to create checkout session' },
         { status: 500 }
       );
     }
