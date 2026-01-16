@@ -32,11 +32,11 @@ export default function PaymentSuccess() {
           sessionId,
         });
 
-        if (response.data.success) {
+        if (data.success) {
           setStatus('success');
         } else {
           setStatus('error');
-          setError(response.data.error || 'Failed to verify payment');
+          setError(data.error || 'Failed to verify payment');
         }
       } catch (err) {
         setStatus('error');
