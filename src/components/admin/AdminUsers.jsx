@@ -70,7 +70,12 @@ export default function AdminUsers() {
                       <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
                         {user.role}
                       </Badge>
-                      <Badge variant="outline">{getAssessmentStatus(user.id)}</Badge>
+                      <Badge 
+                        variant="outline" 
+                        className={getAssessmentStatus(user.id) === 'Completed' ? 'border-green-500 text-green-700 bg-green-50' : ''}
+                      >
+                        {getAssessmentStatus(user.id)}
+                      </Badge>
                     </div>
                   </div>
                   <div className="text-sm text-gray-500">
