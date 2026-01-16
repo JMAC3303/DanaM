@@ -17,7 +17,10 @@ export default function AdminUsers() {
 
   const { data: assessments } = useQuery({
     queryKey: ['admin-assessments'],
-    queryFn: () => base44.entities.Assessment.list()
+    queryFn: async () => {
+      const response = await base44.functions.invoke('getAdminAssessments');
+      return response.data.assessments;
+    }
   });
 
   if (isLoading) {
