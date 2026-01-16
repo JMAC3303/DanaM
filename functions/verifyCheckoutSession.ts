@@ -38,11 +38,12 @@ Deno.serve(async (req) => {
     );
 
     if (!sessionResponse.ok) {
-      console.error('Failed to fetch session from Stripe');
-      return Response.json(
-        { error: 'Failed to verify payment session' },
-        { status: 400 }
-      );
+     const stripeError = await sessionResponse.json();
+     console.error('Failed to fetch session from Stripe:', stripeError);
+     return Response.json(
+       { error: 'Failed to verify payment session' },
+       { status: 400 }
+     );
     }
 
     const session = await sessionResponse.json();
