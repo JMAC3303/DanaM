@@ -274,38 +274,48 @@ export default function AdminKickoffEmails() {
       </Card>
 
       {/* List */}
-      <div>
-        <h3 className="text-lg font-bold text-gray-800 mb-4">All Kickoff Emails</h3>
-        <div className="space-y-3 max-h-96 overflow-y-auto">
-          {kickoffEmails?.map((email) => (
-            <Card key={email.id} className={!email.is_active ? 'opacity-50' : ''}>
-              <CardContent className="p-4">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">
-                        {CALLING_DATA[email.calling_number].label}
-                      </span>
-                      <span className={`text-xs font-semibold px-2 py-1 rounded ${email.recipient_type === 'premium' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
-                        {email.recipient_type === 'premium' ? 'Premium' : 'Non-Member'}
-                      </span>
-                    </div>
-                    <h4 className="font-semibold text-gray-800">{email.subject}</h4>
-                    <p className="text-sm text-gray-600 mt-1">{email.body.substring(0, 100)}...</p>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button size="icon" variant="outline" onClick={() => handleEdit(email)}>
-                      <Edit2 className="w-4 h-4" />
-                    </Button>
-                    <Button size="icon" variant="outline" onClick={() => setShowDeleteDialog(email.id)} className="text-red-600 hover:text-red-700">
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      <div className="space-y-6">
+        {['premium', 'non_premium'].map((type) => {
+          const typeEmails = kickoffEmails?.filter(e => e.recipient_type === type) || [];
+          return (
+            <div key={type}>
+              <h3 className="text-lg font-bold text-gray-800 mb-4">
+                {type === 'premium' ? 'Premium Subscriber Emails' : 'Non-Member Emails'}
+              </h3>
+              <div className="space-y-3 max-h-96 overflow-y-auto">
+                {typeEmails.length === 0 ? (
+                  <p className="text-gray-500 text-sm py-4">No emails configured</p>
+                ) : (
+                  typeEmails.map((email) => (
+                    <Card key={email.id} className={!email.is_active ? 'opacity-50' : ''}>
+                      <CardContent className="p-4">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">
+                                {email.calling_number} - {CALLING_DATA[email.calling_number].label}
+                              </span>
+                            </div>
+                            <h4 className="font-semibold text-gray-800">{email.subject}</h4>
+                            <p className="text-sm text-gray-600 mt-1">{email.body.substring(0, 100)}...</p>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button size="icon" variant="outline" onClick={() => handleEdit(email)}>
+                              <Edit2 className="w-4 h-4" />
+                            </Button>
+                            <Button size="icon" variant="outline" onClick={() => setShowDeleteDialog(email.id)} className="text-red-600 hover:text-red-700">
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {/* Delete Dialog */}
