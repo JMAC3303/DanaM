@@ -14,6 +14,7 @@ export default function Checkout() {
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [discountAmount, setDiscountAmount] = useState(0);
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
 
   const monthlyPrice = 9.99;
 
