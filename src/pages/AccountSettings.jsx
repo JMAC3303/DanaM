@@ -16,6 +16,7 @@ export default function AccountSettings() {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(true);
+  const [marketingEmailsEnabled, setMarketingEmailsEnabled] = useState(true);
 
   const { data: currentUser, isLoading } = useQuery({
     queryKey: ['current-user'],
@@ -27,6 +28,7 @@ export default function AccountSettings() {
       setLastName(nameParts.slice(1).join(' ') || '');
       setEmail(user.email || '');
       setEmailNotificationsEnabled(user.email_notifications_enabled !== false);
+      setMarketingEmailsEnabled(user.marketing_emails_enabled !== false);
       return user;
     }
   });
@@ -68,6 +70,19 @@ export default function AccountSettings() {
     },
     onError: () => {
       toast.error('Failed to update email notification settings');
+    }
+  });
+
+  const updateMarketingEmailsMutation = useMutation({
+    mutationFn: async (enabled) => {
+      return await base44.auth.updateMe({ marketing_emails_enabled: enabled });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['current-user'] });
+      toast.success('Marketing email settings updated');
+    },
+    onError: () => {
+      toast.error('Failed to update marketing email settings');
     }
   });
 
@@ -225,11 +240,25 @@ export default function AccountSettings() {
                 disabled={updateEmailNotificationsMutation.isPending}
               />
             </div>
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <h4 className="font-semibold text-gray-900">Marketing & Promotional Emails</h4>
+                <p className="text-sm text-gray-600 mt-1">Receive updates on new features, products, and special offers</p>
+              </div>
+              <Switch
+                checked={marketingEmailsEnabled}
+                onCheckedChange={(checked) => {
+                  setMarketingEmailsEnabled(checked);
+                  updateMarketingEmailsMutation.mutate(checked);
+                }}
+                disabled={updateMarketingEmailsMutation.isPending}
+              />
+            </div>
             <p className="text-xs text-gray-500 italic">
               Note: You can view all emails sent to you in the Encouragement Emails section, regardless of your notification preference.
             </p>
-          </CardContent>
-        </Card>
+            </CardContent>
+            </Card>
 
         {/* Subscription Management */}
          <Card className="shadow-xl">
