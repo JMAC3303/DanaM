@@ -81,6 +81,10 @@ export default function AdminDashboard() {
               <BookOpen className="w-4 h-4" />
               <span className="hidden sm:inline">Content</span>
             </TabsTrigger>
+            <TabsTrigger value="coupons" className="flex items-center gap-2 py-3 data-[state=active]:bg-indigo-500 data-[state=active]:text-white">
+              <Tag className="w-4 h-4" />
+              <span className="hidden sm:inline">Coupons</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="analytics">
