@@ -1,16 +1,25 @@
 import React, { useState } from 'react';
 import { ChevronDown, Edit, Mail, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { toast } from 'sonner';
 import { CALLING_DATA } from '@/components/assessment/callingData';
 import ReactMarkdown from 'react-markdown';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 
 export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [testEmailDialog, setTestEmailDialog] = useState({ open: false, campaign: null });
   const queryClient = useQueryClient();
   const calling = CALLING_DATA[callingNumber];
+
+  const { data: currentUser } = useQuery({
+    queryKey: ['current-user-email'],
+    queryFn: async () => {
+      return await base44.auth.me();
+    }
+  });
 
   const deleteEmailMutation = useMutation({
     mutationFn: (emailId) => base44.entities.EmailCampaign.delete(emailId),
@@ -22,8 +31,7 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
 
   const sendTestEmailMutation = useMutation({
     mutationFn: async (campaign) => {
-      const user = await base44.auth.me();
-      const firstName = user.full_name?.split(' ')[0] || 'Friend';
+      const firstName = currentUser.full_name?.split(' ')[0] || 'Friend';
       
       let personalizedBody = campaign.body.replace(/\[name\]/g, firstName);
       const footer = `<hr style='margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;'><p style='color: #6b7280; font-size: 12px; text-align: center;'>You're receiving this because you completed the Calling Navigator assessment.<br><a href='${window.location.origin}/email-preferences' style='color: #2563eb;'>Manage your email preferences</a></p>`;
@@ -31,13 +39,14 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
       const fullBody = personalizedBody + '\n\n' + footer;
       
       return base44.integrations.Core.SendEmail({
-        to: user.email,
+        to: currentUser.email,
         subject: `[TEST] ${campaign.subject}`,
         body: fullBody
       });
     },
     onSuccess: () => {
       toast.success('Test email sent to your inbox!');
+      setTestEmailDialog({ open: false, campaign: null });
     }
   });
 
@@ -79,7 +88,7 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => sendTestEmailMutation.mutate(email)}
+                    onClick={() => setTestEmailDialog({ open: true, campaign: email })}
                     disabled={sendTestEmailMutation.isPending}
                     title="Send test email"
                   >
@@ -108,6 +117,27 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
           ))}
         </div>
       )}
+
+      <AlertDialog open={testEmailDialog.open} onOpenChange={(open) => setTestEmailDialog({ ...testEmailDialog, open })}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Send Test Email</AlertDialogTitle>
+            <AlertDialogDescription>
+              Do you want to send a test email to <span className="font-semibold text-gray-900">{currentUser?.email}</span>?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex justify-end gap-3">
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => testEmailDialog.campaign && sendTestEmailMutation.mutate(testEmailDialog.campaign)}
+              disabled={sendTestEmailMutation.isPending}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
+              {sendTestEmailMutation.isPending ? 'Sending...' : 'Send Now'}
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
