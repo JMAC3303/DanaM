@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    // Initialize Base44 client - fetch() includes Base44-App-Id header automatically
+    // Initialize Base44 client
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
 
@@ -18,8 +18,18 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { sessionId } = await req.json();
+    let body;
+    try {
+      body = await req.json();
+    } catch (parseError) {
+      console.error('Failed to parse request body:', parseError);
+      return Response.json({ error: 'Invalid request body' }, { status: 400 });
+    }
+
+    const { sessionId } = body;
     const stripeKey = Deno.env.get('STRIPE_SECRET_KEY');
+
+    console.log('Verifying checkout session:', { sessionId, userId: user.id });
 
     if (!stripeKey || !sessionId) {
       return Response.json(
