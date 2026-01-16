@@ -83,14 +83,16 @@ Deno.serve(async (req) => {
     );
 
     if (!subscriptionResponse.ok) {
-      console.error('Failed to fetch subscription from Stripe');
+      const stripeError = await subscriptionResponse.json();
+      console.error('Failed to fetch subscription from Stripe:', stripeError);
       return Response.json(
-        { error: 'Failed to fetch subscription' },
-        { status: 500 }
+        { error: 'Failed to fetch subscription details' },
+        { status: 400 }
       );
     }
 
     const stripeSubscription = await subscriptionResponse.json();
+    console.log('Fetched Stripe subscription:', { id: stripeSubscription.id, status: stripeSubscription.status });
 
     // IDEMPOTENT: Check if subscription already exists for this user
     // This prevents duplicate subscriptions if the user refreshes or webhook runs first
