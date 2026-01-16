@@ -83,24 +83,49 @@ export default function Layout({ children, currentPageName }) {
                   </Link>
                 )}
 
-                <Link 
-                  to={createPageUrl('AccountSettings')} 
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
-                >
-                  <Settings className="w-4 h-4" />
-                  <span className="hidden sm:inline">Settings</span>
-                </Link>
-
                 {currentUser ? (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => base44.auth.logout()}
-                    className="flex items-center gap-2 text-white hover:bg-[#2a4c6f] hover:text-white"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span className="hidden sm:inline">Logout</span>
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="text-white hover:bg-[#2a4c6f]">
+                        <Avatar className="w-8 h-8 bg-[#5fb3d6]">
+                          <AvatarFallback className="text-[#1e3a5f] font-bold">
+                            {currentUser.full_name?.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
+                          </AvatarFallback>
+                        </Avatar>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-48">
+                      {hasCompletedAssessment && (
+                        <>
+                          <DropdownMenuItem asChild>
+                            <Link to={createPageUrl('Dashboard')} className="cursor-pointer">
+                              <FileText className="w-4 h-4 mr-2" />
+                              Dashboard
+                            </Link>
+                          </DropdownMenuItem>
+                        </>
+                      )}
+                      {currentUser?.role === 'admin' && (
+                        <DropdownMenuItem asChild>
+                          <Link to={createPageUrl('AdminDashboard')} className="cursor-pointer">
+                            <Shield className="w-4 h-4 mr-2" />
+                            Admin Dashboard
+                          </Link>
+                        </DropdownMenuItem>
+                      )}
+                      <DropdownMenuItem asChild>
+                        <Link to={createPageUrl('AccountSettings')} className="cursor-pointer">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Settings
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => base44.auth.logout()} className="text-red-600 cursor-pointer">
+                        <LogOut className="w-4 h-4 mr-2" />
+                        Logout
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 ) : (
                   <Button
                     variant="ghost"
