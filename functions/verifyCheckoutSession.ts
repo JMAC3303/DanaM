@@ -104,6 +104,7 @@ Deno.serve(async (req) => {
 
     if (existingSubs && existingSubs.length > 0) {
       // Subscription already created - return success
+      console.log('Subscription already exists');
       return Response.json({ success: true, alreadyExists: true });
     }
 
@@ -120,7 +121,9 @@ Deno.serve(async (req) => {
       cancel_at_period_end: stripeSubscription.cancel_at_period_end,
     };
 
-    await base44.entities.Subscription.create(subscriptionData);
+    console.log('Creating subscription in database:', subscriptionData);
+    const created = await base44.entities.Subscription.create(subscriptionData);
+    console.log('Subscription created successfully:', created.id);
 
     return Response.json({ success: true });
   } catch (error) {
