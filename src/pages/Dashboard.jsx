@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle, Trash2 } from 'lucide-react';
+import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle, Trash2, Mail } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { format } from 'date-fns';
 import { CALLING_DATA } from '@/components/assessment/callingData';
