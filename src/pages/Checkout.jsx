@@ -23,6 +23,25 @@ export default function Checkout() {
     queryFn: () => base44.auth.me()
   });
 
+  const { data: activePromotion } = useQuery({
+    queryKey: ['active-promotion-checkout'],
+    queryFn: async () => {
+      const promotions = await base44.entities.Coupon.filter({ is_promotion: true, is_active: true });
+      const now = new Date();
+      return promotions?.find(p => 
+        new Date(p.promotion_start_date) <= now && new Date(p.promotion_end_date) >= now
+      ) || null;
+    }
+  });
+
+  // Autofill active promotion on load
+  React.useEffect(() => {
+    if (activePromotion && !appliedCoupon) {
+      setCouponCode(activePromotion.code);
+      validateCouponMutation.mutate(activePromotion.code);
+    }
+  }, [activePromotion]);
+
   const validateCouponMutation = useMutation({
     mutationFn: async (code) => {
       const response = await base44.functions.invoke('validateCoupon', { code });
