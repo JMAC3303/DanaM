@@ -518,19 +518,7 @@ export default function Results() {
               )}
             </div>
           </CardHeader>
-                {showCommunicationTips ? (
-                  <>
-                    <ChevronUp className="w-5 h-5 mr-2" />
-                    Hide Tips
-                  </>
-                ) : (
-                  <>
-                    <ChevronDown className="w-5 h-5 mr-2" />
-                    Discover How You Communicate
-                  </>
-                </div>
-                </CardHeader>
-                {subscription && subscription.status === 'active' && showCommunicationTips && (
+          {subscription && subscription.status === 'active' && showCommunicationTips && (
             <CardContent className="space-y-6">
               <p className="text-gray-700 leading-relaxed">
                 Your unique calling shapes how you communicate. Understanding these tendencies helps you connect more effectively with others.
