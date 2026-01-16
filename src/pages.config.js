@@ -9,6 +9,7 @@ import GroupFacilitator from './pages/GroupFacilitator';
 import GroupJoin from './pages/GroupJoin';
 import GroupManagement from './pages/GroupManagement';
 import Home from './pages/Home';
+import PaymentCancel from './pages/PaymentCancel';
 import PaymentSuccess from './pages/PaymentSuccess';
 import PeerAssessment from './pages/PeerAssessment';
 import Pricing from './pages/Pricing';
@@ -16,7 +17,6 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import RefundPolicy from './pages/RefundPolicy';
 import Results from './pages/Results';
 import TermsOfService from './pages/TermsOfService';
-import PaymentCancel from './pages/PaymentCancel';
 import __Layout from './Layout.jsx';
 
 
@@ -32,6 +32,7 @@ export const PAGES = {
     "GroupJoin": GroupJoin,
     "GroupManagement": GroupManagement,
     "Home": Home,
+    "PaymentCancel": PaymentCancel,
     "PaymentSuccess": PaymentSuccess,
     "PeerAssessment": PeerAssessment,
     "Pricing": Pricing,
@@ -39,7 +40,6 @@ export const PAGES = {
     "RefundPolicy": RefundPolicy,
     "Results": Results,
     "TermsOfService": TermsOfService,
-    "PaymentCancel": PaymentCancel,
 }
 
 export const pagesConfig = {

@@ -15,6 +15,9 @@ export default function PaymentSuccess() {
   useEffect(() => {
     const verifySession = async () => {
       try {
+        // Stripe redirects with session_id in query params (?session_id=...)
+        // This page calls verifyCheckoutSession backend function via base44.functions.invoke()
+        // which automatically injects Base44-App-Id header
         const sessionId = searchParams.get('session_id');
         
         if (!sessionId) {
