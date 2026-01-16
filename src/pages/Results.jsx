@@ -478,18 +478,8 @@ export default function Results() {
         </Card>
 
         {/* Communication Tips Section */}
-        <Card className={`shadow-2xl bg-gradient-to-br from-sky-100 via-blue-50 to-sky-50 border-sky-400 border-4 mb-8 relative overflow-hidden ${!subscription || subscription.status !== 'active' ? 'opacity-60' : ''}`}>
+        <Card className="shadow-2xl bg-gradient-to-br from-sky-100 via-blue-50 to-sky-50 border-sky-400 border-4 mb-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-sky-200/20 rounded-full blur-3xl -mr-32 -mt-32" />
-          {!subscription || subscription.status !== 'active' ? (
-            <div className="absolute inset-0 bg-black/20 flex items-center justify-center z-10 rounded-xl cursor-pointer" onClick={() => window.location.href = createPageUrl('Pricing')}>
-              <div className="bg-white rounded-lg p-6 text-center shadow-xl">
-                <Lock className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                <h3 className="font-bold text-gray-800 text-lg mb-2">Premium Feature</h3>
-                <p className="text-gray-600 text-sm mb-4">Upgrade to unlock Communication Compass insights</p>
-                <Button className="bg-blue-600 hover:bg-blue-700">View Pricing</Button>
-              </div>
-            </div>
-          ) : null}
           <CardHeader className="relative">
             <div className="flex items-center justify-between">
               <div>
@@ -500,11 +490,34 @@ export default function Results() {
                   Discover how your calling shapes the way you communicate
                 </p>
               </div>
-              <Button
-                onClick={() => setShowCommunicationTips(!showCommunicationTips)}
-                disabled={!subscription || subscription.status !== 'active'}
-                className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
+              {subscription && subscription.status === 'active' ? (
+                <Button
+                  onClick={() => setShowCommunicationTips(!showCommunicationTips)}
+                  className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                >
+                  {showCommunicationTips ? (
+                    <>
+                      <ChevronUp className="w-5 h-5 mr-2" />
+                      Hide Tips
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="w-5 h-5 mr-2" />
+                      Discover How You Communicate
+                    </>
+                  )}
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => window.location.href = createPageUrl('Pricing')}
+                  className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                >
+                  <Lock className="w-5 h-5 mr-2" />
+                  UNLOCK
+                </Button>
+              )}
+            </div>
+          </CardHeader>
                 {showCommunicationTips ? (
                   <>
                     <ChevronUp className="w-5 h-5 mr-2" />
@@ -515,11 +528,9 @@ export default function Results() {
                     <ChevronDown className="w-5 h-5 mr-2" />
                     Discover How You Communicate
                   </>
-                )}
-              </Button>
-            </div>
-          </CardHeader>
-          {showCommunicationTips && (
+                </div>
+                </CardHeader>
+                {subscription && subscription.status === 'active' && showCommunicationTips && (
             <CardContent className="space-y-6">
               <p className="text-gray-700 leading-relaxed">
                 Your unique calling shapes how you communicate. Understanding these tendencies helps you connect more effectively with others.
@@ -597,18 +608,8 @@ export default function Results() {
 
         {/* Bible Heroes Section */}
         {matchedHeroes.length > 0 && (
-          <Card className={`shadow-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-amber-50 border-amber-400 border-4 mb-8 relative overflow-hidden ${!subscription || subscription.status !== 'active' ? 'opacity-60' : ''}`}>
+          <Card className="shadow-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-amber-50 border-amber-400 border-4 mb-8 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-200/20 rounded-full blur-3xl -mr-32 -mt-32" />
-            {!subscription || subscription.status !== 'active' ? (
-              <div className="absolute inset-0 bg-black/20 flex items-center justify-center z-10 rounded-xl cursor-pointer" onClick={() => window.location.href = createPageUrl('Pricing')}>
-                <div className="bg-white rounded-lg p-6 text-center shadow-xl">
-                  <Lock className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                  <h3 className="font-bold text-gray-800 text-lg mb-2">Premium Feature</h3>
-                  <p className="text-gray-600 text-sm mb-4">Upgrade to unlock Bible Heroes section</p>
-                  <Button className="bg-amber-600 hover:bg-amber-700">View Pricing</Button>
-                </div>
-              </div>
-            ) : null}
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div>
@@ -619,26 +620,35 @@ export default function Results() {
                     Discover biblical figures who share your divine design
                   </p>
                 </div>
-                <Button
-                  onClick={() => setShowBibleHeroes(!showBibleHeroes)}
-                  disabled={!subscription || subscription.status !== 'active'}
-                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {showBibleHeroes ? (
-                    <>
-                      <ChevronUp className="w-5 h-5 mr-2" />
-                      Hide Heroes
-                    </>
-                  ) : (
-                    <>
-                      <ChevronDown className="w-5 h-5 mr-2" />
-                      Discover Your Heroes
-                    </>
-                  )}
-                </Button>
+                {subscription && subscription.status === 'active' ? (
+                  <Button
+                    onClick={() => setShowBibleHeroes(!showBibleHeroes)}
+                    className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                  >
+                      {showBibleHeroes ? (
+                      <>
+                        <ChevronUp className="w-5 h-5 mr-2" />
+                        Hide Heroes
+                      </>
+                    ) : (
+                      <>
+                        <ChevronDown className="w-5 h-5 mr-2" />
+                        Discover Your Heroes
+                      </>
+                    )}
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={() => window.location.href = createPageUrl('Pricing')}
+                    className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                  >
+                    <Lock className="w-5 h-5 mr-2" />
+                    UNLOCK
+                  </Button>
+                )}
               </div>
             </CardHeader>
-            {showBibleHeroes && (
+            {subscription && subscription.status === 'active' && showBibleHeroes && (
               <CardContent className="space-y-6">
                 <p className="text-gray-700 leading-relaxed">
                   Based on your top calling and supporting callings, you share remarkable similarities with these heroes of the faith. 
