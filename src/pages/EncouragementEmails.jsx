@@ -65,7 +65,7 @@ export default function EncouragementEmails() {
                 </CardHeader>
                 <CardContent>
                   <div 
-                    className="prose prose-sm max-w-none"
+                    className="prose prose-sm max-w-none [&>p]:mb-4 [&>p:last-child]:mb-0"
                     dangerouslySetInnerHTML={{ __html: email.body }}
                   />
                 </CardContent>
