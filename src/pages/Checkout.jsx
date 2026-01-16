@@ -23,22 +23,15 @@ export default function Checkout() {
     queryFn: () => base44.auth.me()
   });
 
-  const { data: coupon, isLoading: couponLoading } = useQuery({
-    queryKey: ['coupon', couponCode],
-    queryFn: async () => {
-      if (!couponCode) return null;
-      const response = await base44.functions.invoke('validateCoupon', { code: couponCode });
+  const validateCouponMutation = useMutation({
+    mutationFn: async (code) => {
+      const response = await base44.functions.invoke('validateCoupon', { code });
       return response.data;
     },
-    enabled: !!couponCode
-  });
-
-  const applyCouponMutation = useMutation({
-    mutationFn: async () => {
-      if (!coupon) return;
-      
+    onSuccess: (coupon) => {
       if (!coupon.valid) {
         toast.error(coupon.message || 'Invalid coupon code');
+        setCouponCode('');
         return;
       }
 
@@ -52,6 +45,11 @@ export default function Checkout() {
       }
       setDiscountAmount(Math.min(discount, monthlyPrice));
       toast.success('Coupon applied successfully!');
+      setCouponCode('');
+    },
+    onError: () => {
+      toast.error('Failed to validate coupon');
+      setCouponCode('');
     }
   });
 
@@ -60,7 +58,7 @@ export default function Checkout() {
       toast.error('Please enter a coupon code');
       return;
     }
-    applyCouponMutation.mutate();
+    validateCouponMutation.mutate(couponCode.toUpperCase());
   };
 
   const handleCheckout = async () => {
