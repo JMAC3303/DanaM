@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { createPageUrl } from '@/utils';
 import { format } from 'date-fns';
 import { CALLING_DATA } from '@/components/assessment/callingData';
+import PremiumBenefitsModal from '@/components/PremiumBenefitsModal';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,6 +26,7 @@ export default function Dashboard() {
   const queryClient = useQueryClient();
   const [showWarning, setShowWarning] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
   
   const { data: currentUser } = useQuery({
     queryKey: ['current-user-dashboard'],
@@ -70,6 +72,11 @@ export default function Dashboard() {
   });
 
   const handleRetakeAssessment = () => {
+    const isPremium = subscription && subscription.status === 'active';
+    if (!isPremium && assessments && assessments.length > 0) {
+      setShowPremiumModal(true);
+      return;
+    }
     if (assessments && assessments.length > 0) {
       setShowWarning(true);
     } else {
@@ -131,6 +138,8 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
+      <PremiumBenefitsModal open={showPremiumModal} onOpenChange={setShowPremiumModal} />
+
       <AlertDialog open={showWarning} onOpenChange={setShowWarning}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -244,7 +253,7 @@ export default function Dashboard() {
               </Link>
             ) : (
               <Button 
-                onClick={() => window.location.href = createPageUrl('Pricing')}
+                onClick={() => setShowPremiumModal(true)}
                 className="bg-blue-600 hover:bg-blue-700"
                 size="lg"
               >

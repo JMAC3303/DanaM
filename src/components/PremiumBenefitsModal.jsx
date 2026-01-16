@@ -1,0 +1,62 @@
+import React from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Check, Zap } from 'lucide-react';
+import { createPageUrl } from '@/utils';
+
+export default function PremiumBenefitsModal({ open, onOpenChange }) {
+  const benefits = [
+    'Unlimited reassessments every 6 months',
+    'Weekly personalized encouragement emails',
+    'Communication Compass insights',
+    'Bible Heroes section with spiritual figures',
+    'Personal notes and assessment tracking',
+    'Advanced spiritual growth resources'
+  ];
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Zap className="w-5 h-5 text-amber-500" />
+            Unlock Premium Features
+          </DialogTitle>
+          <DialogDescription>
+            Take your calling discovery deeper with premium access
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4 py-4">
+          <p className="text-gray-700 font-medium">Premium includes:</p>
+          <ul className="space-y-2">
+            {benefits.map((benefit, idx) => (
+              <li key={idx} className="flex items-start gap-3">
+                <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700">{benefit}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+            <p className="text-sm text-blue-900">
+              Only <span className="font-bold">$9.99/month</span> for unlimited access to all premium features and spiritual growth resources.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex gap-3">
+          <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1">
+            Maybe Later
+          </Button>
+          <Button 
+            onClick={() => window.location.href = createPageUrl('Pricing')}
+            className="flex-1 bg-blue-600 hover:bg-blue-700"
+          >
+            View Pricing
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
