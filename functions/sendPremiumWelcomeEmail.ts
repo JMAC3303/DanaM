@@ -3,13 +3,24 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { user_id, user_email, full_name } = await req.json();
+    const payload = await req.json();
+    
+    // Handle automation payload (event, data, old_data)
+    const subscriptionData = payload.data || payload;
+    const user_id = subscriptionData.user_id;
 
-    if (!user_email) {
-      return Response.json({ error: 'Missing user_email' }, { status: 400 });
+    if (!user_id) {
+      return Response.json({ error: 'Missing user_id' }, { status: 400 });
     }
 
-    const firstName = full_name ? full_name.split(' ')[0] : 'Friend';
+    // Look up the user to get their email and name
+    const user = await base44.asServiceRole.entities.User.get(user_id);
+    if (!user) {
+      return Response.json({ error: `User not found with ID: ${user_id}` }, { status: 404 });
+    }
+
+    const user_email = user.email;
+    const firstName = user.full_name ? user.full_name.split(' ')[0] : 'Friend';
 
     const emailBody = `
       <p>Hello ${firstName},</p>
