@@ -195,29 +195,55 @@ export default function AccountSettings() {
             <CardDescription>Manage your subscription and payment methods</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Free</h4>
-              <p className="text-sm text-gray-600 mb-4">
-                You're currently on the free tier with access to the basic assessment and results.
-              </p>
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <h5 className="font-semibold text-gray-900 mb-2">Upgrade to Premium</h5>
-                <ul className="text-sm text-gray-600 space-y-1 mb-3">
-                  <li>✓ Communication Compass insights</li>
-                  <li>✓ Bible Heroes section</li>
-                  <li>✓ Weekly encouragement emails</li>
-                  <li>✓ Advanced spiritual growth resources</li>
-                </ul>
-                <p className="text-sm text-gray-500 italic">
-                  Premium subscriptions coming soon! Stripe integration required.
+            {subscription && subscription.status === 'active' ? (
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Premium</h4>
+                <p className="text-sm text-gray-600 mb-4">
+                  Your premium subscription is active. You have access to all premium features.
                 </p>
+                <div className="space-y-2 mb-4">
+                  <p className="text-sm text-gray-600">
+                    <span className="font-semibold">Subscription Status:</span> Active
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    <span className="font-semibold">Plan Type:</span> {subscription.plan_type === 'premium' ? 'Premium Monthly' : 'Organizational'}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    <span className="font-semibold">Next Billing Date:</span> {new Date(subscription.current_period_end).toLocaleDateString()}
+                  </p>
+                </div>
+                <Button 
+                  variant="destructive"
+                  onClick={() => cancelSubscriptionMutation.mutate()}
+                  disabled={cancelSubscriptionMutation.isPending}
+                >
+                  {cancelSubscriptionMutation.isPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Cancelling...
+                    </>
+                  ) : (
+                    'Cancel Subscription'
+                  )}
+                </Button>
               </div>
-            </div>
-
-            <div className="border-t pt-4">
-              <h4 className="font-semibold text-gray-900 mb-3">Billing History</h4>
-              <p className="text-sm text-gray-500">No billing history available on free plan.</p>
-            </div>
+            ) : (
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Free</h4>
+                <p className="text-sm text-gray-600 mb-4">
+                  You're currently on the free tier with access to the basic assessment and results.
+                </p>
+                <div className="bg-white rounded-lg p-4 border border-gray-200">
+                  <h5 className="font-semibold text-gray-900 mb-2">Upgrade to Premium</h5>
+                  <ul className="text-sm text-gray-600 space-y-1 mb-3">
+                    <li>✓ Communication Compass insights</li>
+                    <li>✓ Bible Heroes section</li>
+                    <li>✓ Weekly encouragement emails</li>
+                    <li>✓ Advanced spiritual growth resources</li>
+                  </ul>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
 
