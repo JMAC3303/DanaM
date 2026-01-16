@@ -46,6 +46,17 @@ Deno.serve(async (req) => {
       body: personalizedBody
     });
 
+    // Log the sent email
+    await base44.asServiceRole.entities.SentEmail.create({
+      user_email: email,
+      campaign_id: campaign.id,
+      calling_number,
+      week_number,
+      subject: campaign.subject,
+      body: personalizedBody,
+      sent_at: new Date().toISOString()
+    });
+
     return Response.json({ 
       success: true, 
       message: `Test email sent to ${email} (${firstName})`,
