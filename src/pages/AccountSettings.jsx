@@ -28,6 +28,20 @@ export default function AccountSettings() {
     }
   });
 
+  const { data: subscription } = useQuery({
+    queryKey: ['user-subscription', currentUser?.id],
+    queryFn: async () => {
+      if (!currentUser?.id) return null;
+      const subs = await base44.entities.Subscription.filter(
+        { user_id: currentUser.id },
+        '-created_date',
+        1
+      );
+      return subs && subs.length > 0 ? subs[0] : null;
+    },
+    enabled: !!currentUser?.id
+  });
+
   const updateProfileMutation = useMutation({
     mutationFn: async (data) => {
       return await base44.auth.updateMe(data);
