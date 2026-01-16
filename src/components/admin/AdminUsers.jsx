@@ -15,15 +15,16 @@ export default function AdminUsers() {
     queryFn: () => base44.entities.User.list('-created_date')
   });
 
-  const { data: assessments } = useQuery({
+  const { data: assessments, isLoading: assessmentsLoading } = useQuery({
     queryKey: ['admin-assessments'],
     queryFn: async () => {
       const response = await base44.functions.invoke('getAdminAssessments');
+      console.log('Admin assessments response:', response.data.assessments);
       return response.data.assessments;
     }
   });
 
-  if (isLoading) {
+  if (isLoading || assessmentsLoading) {
     return (
       <div className="flex items-center justify-center py-12">
         <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
@@ -32,8 +33,10 @@ export default function AdminUsers() {
   }
 
   const getAssessmentStatus = (userEmail) => {
-    const userAssessments = assessments?.filter(a => a.created_by === userEmail);
-    const completed = userAssessments?.filter(a => a.status === 'completed').length || 0;
+    if (!assessments) return 'Loading...';
+    const userAssessments = assessments.filter(a => a.created_by === userEmail);
+    console.log(`User ${userEmail} assessments:`, userAssessments);
+    const completed = userAssessments.filter(a => a.status === 'completed').length;
     return completed > 0 ? 'Completed' : 'Not Started';
   };
 
