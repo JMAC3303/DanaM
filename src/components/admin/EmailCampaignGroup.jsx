@@ -9,7 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [testEmailDialog, setTestEmailDialog] = useState({ open: false, campaign: null });
+  const [testEmailDialog, setTestEmailDialog] = useState({ open: false, campaign: null, targetEmail: '' });
   const queryClient = useQueryClient();
   const calling = CALLING_DATA[callingNumber];
 
