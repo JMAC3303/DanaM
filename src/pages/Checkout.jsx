@@ -63,7 +63,7 @@ export default function Checkout() {
         return;
       }
 
-      setAppliedCoupon(coupon);
+      setAppliedCoupon({ ...coupon, code: couponCode.toUpperCase() });
       
       let discount = 0;
       if (coupon.discount_type === 'percent') {
