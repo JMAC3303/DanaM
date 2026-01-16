@@ -4,8 +4,62 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Loader2, Search, Mail } from 'lucide-react';
 import { format } from 'date-fns';
+
+function EmailLogModal({ userEmail }) {
+  const { data: sentEmails, isLoading } = useQuery({
+    queryKey: ['user-sent-emails', userEmail],
+    queryFn: () => base44.entities.SentEmail.filter(
+      { user_email: userEmail },
+      '-sent_at',
+      100
+    )
+  });
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm" className="flex items-center gap-2">
+          <Mail className="w-4 h-4" />
+          Email Log
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Email History: {userEmail}</DialogTitle>
+        </DialogHeader>
+        {isLoading ? (
+          <div className="flex items-center justify-center py-8">
+            <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
+          </div>
+        ) : !sentEmails || sentEmails.length === 0 ? (
+          <p className="text-gray-500 text-center py-8">No emails sent yet</p>
+        ) : (
+          <div className="space-y-3">
+            {sentEmails.map((email) => (
+              <div key={email.id} className="border rounded-lg p-3 bg-gray-50">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="flex-1">
+                    <p className="font-semibold text-sm">{email.subject}</p>
+                    <p className="text-xs text-gray-600 mt-1">
+                      Week {email.week_number} • Calling {email.calling_number}
+                    </p>
+                  </div>
+                  <p className="text-xs text-gray-500 whitespace-nowrap ml-2">
+                    {format(new Date(email.sent_at || email.created_date), 'MMM d, yyyy')}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 export default function AdminUsers() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -72,17 +126,18 @@ export default function AdminUsers() {
                       <p className="font-semibold text-lg">{user.full_name || 'No name set'}</p>
                       <p className="text-sm text-gray-600">{user.email}</p>
                     </div>
-                    <div className="flex gap-2">
-                      <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
-                        {user.role}
-                      </Badge>
-                      <Badge 
-                        variant="outline" 
-                        className={getAssessmentStatus(user.email) === 'Completed' ? 'border-green-500 text-green-700 bg-green-50' : ''}
-                      >
-                        {getAssessmentStatus(user.email)}
-                      </Badge>
-                    </div>
+                    <div className="flex gap-2 items-center">
+                        <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
+                          {user.role}
+                        </Badge>
+                        <Badge 
+                          variant="outline" 
+                          className={getAssessmentStatus(user.email) === 'Completed' ? 'border-green-500 text-green-700 bg-green-50' : ''}
+                        >
+                          {getAssessmentStatus(user.email)}
+                        </Badge>
+                        <EmailLogModal userEmail={user.email} />
+                      </div>
                   </div>
                   <div className="text-sm text-gray-500">
                     Joined: {format(new Date(user.created_date), 'MMM d, yyyy')}
