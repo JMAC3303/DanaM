@@ -22,6 +22,11 @@ export default function Layout({ children, currentPageName }) {
     }
   });
 
+  const { data: currentUser } = useQuery({
+    queryKey: ['current-user-nav'],
+    queryFn: () => base44.auth.me()
+  });
+
   return (
     <div className="min-h-screen flex flex-col">
       <nav className="bg-[#1e3a5f] border-b border-[#2a4c6f] shadow-sm sticky top-0 z-50">
