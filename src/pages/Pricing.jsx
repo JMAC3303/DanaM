@@ -68,7 +68,7 @@ export default function Pricing() {
       features: [
         { text: 'Divine Design Assessment', included: true },
         { text: 'Personalized Results Report', included: true },
-        { text: 'Encouragement Email Series', included: true },
+        { text: 'Encouragement Email Series (1/week for 52 weeks)', included: true },
         { text: 'Peer Assessment Tools', included: true },
         { text: 'Group Management', included: true },
         { text: 'Unlimited Group Seats', included: true },
