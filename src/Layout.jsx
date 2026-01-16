@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Compass, Home, FileText, LogOut, LogIn, Settings, Shield } from 'lucide-react';
 import { createPageUrl } from '@/utils';
@@ -11,6 +11,11 @@ import Footer from '@/components/Footer';
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
+  const [isClientReady, setIsClientReady] = useState(false);
+
+  useEffect(() => {
+    setIsClientReady(true);
+  }, []);
   
   const { data: hasCompletedAssessment } = useQuery({
     queryKey: ['has-completed-assessment'],
@@ -25,7 +30,8 @@ export default function Layout({ children, currentPageName }) {
       } catch (error) {
         return false;
       }
-    }
+    },
+    enabled: isClientReady
   });
 
   const { data: currentUser } = useQuery({
@@ -36,7 +42,8 @@ export default function Layout({ children, currentPageName }) {
       } catch (error) {
         return null;
       }
-    }
+    },
+    enabled: isClientReady
   });
 
   return (
