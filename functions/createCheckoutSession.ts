@@ -91,6 +91,7 @@ Deno.serve(async (req) => {
     }
 
     // Create checkout session
+    const appUrl = Deno.env.get('APP_URL') || new URL(req.url).origin;
     const checkoutParams = new URLSearchParams({
       customer: customer.id,
       'line_items[0][price_data][currency]': 'usd',
@@ -101,8 +102,8 @@ Deno.serve(async (req) => {
       'line_items[0][quantity]': '1',
       mode: 'subscription',
       'billing_address_collection': 'required',
-      success_url: `${Deno.env.get('APP_URL') || 'http://localhost:3000'}/dashboard?payment=success`,
-      cancel_url: `${Deno.env.get('APP_URL') || 'http://localhost:3000'}/checkout`,
+      success_url: `${appUrl}/dashboard?payment=success`,
+      cancel_url: `${appUrl}/checkout`,
     });
 
     const sessionResponse = await fetch('https://api.stripe.com/v1/checkout/sessions', {
