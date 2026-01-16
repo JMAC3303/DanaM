@@ -163,12 +163,12 @@ export default function Checkout() {
                   className="flex-1"
                 />
                 <Button
-                  onClick={handleApplyCoupon}
-                  disabled={!!appliedCoupon || couponLoading || !couponCode}
-                  variant="outline"
-                >
-                  {couponLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
-                </Button>
+                   onClick={handleApplyCoupon}
+                   disabled={!!appliedCoupon || validateCouponMutation.isPending || !couponCode}
+                   variant="outline"
+                 >
+                   {validateCouponMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
+                 </Button>
               </div>
               {appliedCoupon && (
                 <div className="bg-green-50 border border-green-200 rounded-lg p-3">
