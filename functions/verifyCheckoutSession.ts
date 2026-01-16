@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
     }
 
     const stripeSubscription = await subscriptionResponse.json();
-    console.log('Fetched Stripe subscription:', { id: stripeSubscription.id, status: stripeSubscription.status });
+    console.log('Fetched Stripe subscription full object:', JSON.stringify(stripeSubscription, null, 2));
 
     // IDEMPOTENT: Check if subscription already exists for this user
     // This prevents duplicate subscriptions if the user refreshes or webhook runs first
