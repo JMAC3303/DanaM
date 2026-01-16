@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
       mode: 'subscription',
       'billing_address_collection': 'required',
       'subscription_data[items][0][billing_cycle_anchor_config][day_of_month]': '1',
-      success_url: `${Deno.env.get('APP_URL') || 'http://localhost:3000'}/success?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${Deno.env.get('APP_URL') || 'http://localhost:3000'}/dashboard?payment=success`,
       cancel_url: `${Deno.env.get('APP_URL') || 'http://localhost:3000'}/checkout`,
     });
 
