@@ -95,6 +95,22 @@ export default function AccountSettings() {
     updateProfileMutation.mutate({ full_name });
   };
 
+  const cancelSubscriptionMutation = useMutation({
+    mutationFn: async () => {
+      const response = await base44.functions.invoke('cancelSubscription', { 
+        subscriptionId: subscription.stripe_subscription_id 
+      });
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['user-subscription'] });
+      toast.success('Subscription cancelled successfully');
+    },
+    onError: () => {
+      toast.error('Failed to cancel subscription');
+    }
+  });
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center">
