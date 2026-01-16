@@ -22,11 +22,20 @@ export default function Pricing() {
   const { data: activePromotion } = useQuery({
     queryKey: ['active-promotion'],
     queryFn: async () => {
-      const promotions = await base44.entities.Coupon.filter({ is_promotion: true, is_active: true });
-      const now = new Date();
-      return promotions?.find(p => 
-        new Date(p.promotion_start_date) <= now && new Date(p.promotion_end_date) >= now
-      ) || null;
+      try {
+        const promotions = await base44.entities.Coupon.filter({ is_promotion: true, is_active: true }, '', 100);
+        if (!promotions || promotions.length === 0) return null;
+        
+        const now = new Date();
+        const validPromo = promotions.find(p => {
+          if (!p.promotion_start_date || !p.promotion_end_date) return false;
+          return new Date(p.promotion_start_date) <= now && new Date(p.promotion_end_date) >= now;
+        });
+        return validPromo || null;
+      } catch (error) {
+        console.error('Error fetching active promotion:', error);
+        return null;
+      }
     }
   });
 
