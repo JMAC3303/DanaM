@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle, Trash2, Mail } from 'lucide-react';
+import { toast } from 'sonner';
 import { createPageUrl } from '@/utils';
 import { format } from 'date-fns';
 import { CALLING_DATA } from '@/components/assessment/callingData';
@@ -24,6 +25,25 @@ export default function Dashboard() {
   const queryClient = useQueryClient();
   const [showWarning, setShowWarning] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
+  
+  const { data: currentUser } = useQuery({
+    queryKey: ['current-user-dashboard'],
+    queryFn: () => base44.auth.me()
+  });
+
+  const { data: subscription } = useQuery({
+    queryKey: ['user-subscription-dashboard', currentUser?.id],
+    queryFn: async () => {
+      if (!currentUser?.id) return null;
+      const subs = await base44.entities.Subscription.filter(
+        { user_id: currentUser.id },
+        '-created_date',
+        1
+      );
+      return subs && subs.length > 0 ? subs[0] : null;
+    },
+    enabled: !!currentUser?.id
+  });
   
   const { data: assessments, isLoading } = useQuery({
     queryKey: ['all-assessments'],
@@ -66,10 +86,28 @@ export default function Dashboard() {
   };
 
   const deleteAssessmentMutation = useMutation({
-    mutationFn: (assessmentId) => base44.entities.Assessment.delete(assessmentId),
+    mutationFn: async (assessmentId) => {
+      const completedCount = assessments?.filter(a => a.status === 'completed').length || 0;
+      const isPremium = subscription && subscription.status === 'active';
+
+      // For free users deleting their only assessment
+      if (!isPremium && completedCount === 1) {
+        const confirmed = window.confirm(
+          'This is your only assessment on the free plan. You won\'t be able to retake it unless you upgrade to Premium. Are you sure?'
+        );
+        if (!confirmed) throw new Error('Deletion cancelled');
+      }
+
+      return base44.entities.Assessment.delete(assessmentId);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(['all-assessments']);
       setDeleteConfirm(null);
+    },
+    onError: (error) => {
+      if (error.message !== 'Deletion cancelled') {
+        toast.error('Failed to delete assessment');
+      }
     }
   });
 
