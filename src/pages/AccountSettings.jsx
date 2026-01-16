@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
-import { Loader2, User, CreditCard, Trash2, Mail, AlertTriangle, Bell } from 'lucide-react';
+import { Loader2, User, CreditCard, Trash2, Mail, AlertTriangle, Bell, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
 import { createPageUrl } from '@/utils';
@@ -242,19 +242,33 @@ export default function AccountSettings() {
                 disabled={updateEmailNotificationsMutation.isPending}
               />
             </div>
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div>
-                <h4 className="font-semibold text-gray-900">Marketing & Promotional Emails</h4>
-                <p className="text-sm text-gray-600 mt-1">Receive updates on new features, products, and special offers</p>
+            <div className={`flex items-center justify-between p-4 rounded-lg ${!subscription || subscription.status !== 'active' ? 'bg-gray-100 cursor-pointer' : 'bg-gray-50'}`} onClick={() => {
+              if (!subscription || subscription.status !== 'active') {
+                window.location.href = createPageUrl('Pricing');
+              }
+            }}>
+              <div className="flex items-start gap-3">
+                {!subscription || subscription.status !== 'active' ? (
+                  <Lock className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
+                ) : null}
+                <div>
+                  <h4 className="font-semibold text-gray-900">Marketing & Promotional Emails</h4>
+                  <p className="text-sm text-gray-600 mt-1">Receive updates on new features, products, and special offers</p>
+                  {!subscription || subscription.status !== 'active' ? (
+                    <p className="text-xs text-blue-600 mt-2 font-medium">Upgrade to Premium to unlock</p>
+                  ) : null}
+                </div>
               </div>
-              <Switch
-                checked={marketingEmailsEnabled}
-                onCheckedChange={(checked) => {
-                  setMarketingEmailsEnabled(checked);
-                  updateMarketingEmailsMutation.mutate(checked);
-                }}
-                disabled={updateMarketingEmailsMutation.isPending}
-              />
+              {subscription && subscription.status === 'active' ? (
+                <Switch
+                  checked={marketingEmailsEnabled}
+                  onCheckedChange={(checked) => {
+                    setMarketingEmailsEnabled(checked);
+                    updateMarketingEmailsMutation.mutate(checked);
+                  }}
+                  disabled={updateMarketingEmailsMutation.isPending}
+                />
+              ) : null}
             </div>
             <p className="text-xs text-gray-500 italic">
               Note: You can view all emails sent to you in the Encouragement Emails section, regardless of your notification preference.
