@@ -39,8 +39,13 @@ export default function PremiumBenefitsModal({ open, onOpenChange }) {
           </ul>
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-            <p className="text-sm text-blue-900">
-              Only <span className="font-bold">$9.99/month</span> for unlimited access to all premium features and spiritual growth resources.
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-400 line-through">$14.99</span>
+              <span className="text-2xl font-bold text-blue-900">$9.99</span>
+              <span className="text-sm text-gray-600">/month</span>
+            </div>
+            <p className="text-xs text-blue-700 font-semibold mt-2">
+              Unlimited access to all premium features and spiritual growth resources
             </p>
           </div>
         </div>
