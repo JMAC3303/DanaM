@@ -13,13 +13,14 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Trash2, Copy, Check } from 'lucide-react';
+import { Loader2, Plus, Trash2, Copy, Check, Pencil } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 
 export default function AdminCoupons() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(null);
+  const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState({
     code: '',
     description: '',
@@ -43,22 +44,22 @@ export default function AdminCoupons() {
     mutationFn: (coupon) => base44.entities.Coupon.create(coupon),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-coupons'] });
-      setFormData({
-        code: '',
-        description: '',
-        discount_type: 'percent',
-        discount_value: 0,
-        usage_limit_type: 'unlimited',
-        usage_limit: null,
-        expires_at: '',
-        is_promotion: false,
-        promotion_start_date: '',
-        promotion_end_date: ''
-      });
+      resetForm();
       setOpen(false);
       toast.success('Coupon created successfully');
     },
     onError: () => toast.error('Failed to create coupon')
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, coupon }) => base44.entities.Coupon.update(id, coupon),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-coupons'] });
+      resetForm();
+      setOpen(false);
+      toast.success('Coupon updated successfully');
+    },
+    onError: () => toast.error('Failed to update coupon')
   });
 
   const deleteMutation = useMutation({
@@ -70,13 +71,50 @@ export default function AdminCoupons() {
     onError: () => toast.error('Failed to delete coupon')
   });
 
+  const resetForm = () => {
+    setFormData({
+      code: '',
+      description: '',
+      discount_type: 'percent',
+      discount_value: 0,
+      usage_limit_type: 'unlimited',
+      usage_limit: null,
+      expires_at: '',
+      is_promotion: false,
+      promotion_start_date: '',
+      promotion_end_date: ''
+    });
+    setEditingId(null);
+  };
+
+  const openEditDialog = (coupon) => {
+    setFormData({
+      code: coupon.code,
+      description: coupon.description || '',
+      discount_type: coupon.discount_type,
+      discount_value: coupon.discount_value,
+      usage_limit_type: coupon.usage_limit_type,
+      usage_limit: coupon.usage_limit,
+      expires_at: coupon.expires_at || '',
+      is_promotion: coupon.is_promotion || false,
+      promotion_start_date: coupon.promotion_start_date || '',
+      promotion_end_date: coupon.promotion_end_date || ''
+    });
+    setEditingId(coupon.id);
+    setOpen(true);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.code || !formData.discount_value) {
       toast.error('Please fill in all required fields');
       return;
     }
-    createMutation.mutate(formData);
+    if (editingId) {
+      updateMutation.mutate({ id: editingId, coupon: formData });
+    } else {
+      createMutation.mutate(formData);
+    }
   };
 
   const copyCode = (code) => {
@@ -98,7 +136,10 @@ export default function AdminCoupons() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Coupon Codes</CardTitle>
-          <Dialog open={open} onOpenChange={setOpen}>
+          <Dialog open={open} onOpenChange={(newOpen) => {
+            setOpen(newOpen);
+            if (!newOpen) resetForm();
+          }}>
             <DialogTrigger asChild>
               <Button className="bg-[#1e3a5f] hover:bg-[#2a4c6f]">
                 <Plus className="w-4 h-4 mr-2" />
@@ -107,7 +148,7 @@ export default function AdminCoupons() {
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
-                <DialogTitle>Create New Coupon</DialogTitle>
+                <DialogTitle>{editingId ? 'Edit Coupon' : 'Create New Coupon'}</DialogTitle>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
@@ -228,9 +269,9 @@ export default function AdminCoupons() {
                    </div>
                 )}
 
-                <Button type="submit" className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]" disabled={createMutation.isPending}>
-                  {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-                  Create Coupon
+                <Button type="submit" className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]" disabled={createMutation.isPending || updateMutation.isPending}>
+                   {createMutation.isPending || updateMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+                   {editingId ? 'Update Coupon' : 'Create Coupon'}
                 </Button>
               </form>
             </DialogContent>
@@ -284,6 +325,13 @@ export default function AdminCoupons() {
                       className="gap-2"
                     >
                       {copied === coupon.code ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => openEditDialog(coupon)}
+                    >
+                      <Pencil className="w-4 h-4" />
                     </Button>
                     <Button
                       size="sm"
