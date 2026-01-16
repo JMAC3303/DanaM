@@ -15,6 +15,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import RefundPolicy from './pages/RefundPolicy';
 import Results from './pages/Results';
 import TermsOfService from './pages/TermsOfService';
+import PaymentSuccess from './pages/PaymentSuccess';
 import __Layout from './Layout.jsx';
 
 
@@ -36,6 +37,7 @@ export const PAGES = {
     "RefundPolicy": RefundPolicy,
     "Results": Results,
     "TermsOfService": TermsOfService,
+    "PaymentSuccess": PaymentSuccess,
 }
 
 export const pagesConfig = {
