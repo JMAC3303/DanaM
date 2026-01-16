@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, Users, CreditCard, Mail, TrendingUp, Settings, BookOpen, Tag } from 'lucide-react';
+import { Loader2, Users, CreditCard, Mail, TrendingUp, Settings, BookOpen, Tag, Zap } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import AdminSubscriptions from '@/components/admin/AdminSubscriptions';
@@ -12,6 +12,7 @@ import AdminEmailCampaigns from '@/components/admin/AdminEmailCampaigns';
 import AdminAnalytics from '@/components/admin/AdminAnalytics';
 import AdminContent from '@/components/admin/AdminContent';
 import AdminCoupons from '@/components/admin/AdminCoupons';
+import AdminKickoffEmails from '@/components/admin/AdminKickoffEmails';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -60,7 +61,7 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs defaultValue="analytics" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 gap-2 p-2 bg-white rounded-lg border shadow-sm h-auto">
+          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-6 gap-2 p-2 bg-white rounded-lg border shadow-sm h-auto">
             <TabsTrigger value="analytics" className="flex items-center gap-2 py-3 data-[state=active]:bg-emerald-500 data-[state=active]:text-white">
               <TrendingUp className="w-4 h-4" />
               <span className="hidden sm:inline">Analytics</span>
@@ -75,7 +76,11 @@ export default function AdminDashboard() {
             </TabsTrigger>
             <TabsTrigger value="emails" className="flex items-center gap-2 py-3 data-[state=active]:bg-orange-500 data-[state=active]:text-white">
               <Mail className="w-4 h-4" />
-              <span className="hidden sm:inline">Email Campaigns</span>
+              <span className="hidden sm:inline">Campaigns</span>
+            </TabsTrigger>
+            <TabsTrigger value="kickoff" className="flex items-center gap-2 py-3 data-[state=active]:bg-red-500 data-[state=active]:text-white">
+              <Zap className="w-4 h-4" />
+              <span className="hidden sm:inline">Kickoff</span>
             </TabsTrigger>
             <TabsTrigger value="content" className="flex items-center gap-2 py-3 data-[state=active]:bg-pink-500 data-[state=active]:text-white">
               <BookOpen className="w-4 h-4" />
@@ -101,6 +106,10 @@ export default function AdminDashboard() {
 
           <TabsContent value="emails">
             <AdminEmailCampaigns />
+          </TabsContent>
+
+          <TabsContent value="kickoff">
+            <AdminKickoffEmails />
           </TabsContent>
 
           <TabsContent value="content">
