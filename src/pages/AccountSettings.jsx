@@ -209,7 +209,7 @@ export default function AccountSettings() {
                     <span className="font-semibold">Plan Type:</span> {subscription.plan_type === 'premium' ? 'Premium Monthly' : 'Organizational'}
                   </p>
                   <p className="text-sm text-gray-600">
-                    <span className="font-semibold">Next Billing Date:</span> {new Date(subscription.current_period_end).toLocaleDateString()}
+                    <span className="font-semibold">Next Billing Date:</span> {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : 'Loading...'}
                   </p>
                 </div>
                 <Button 
