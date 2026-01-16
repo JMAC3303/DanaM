@@ -196,7 +196,10 @@ export default function Checkout() {
             </Button>
 
             <p className="text-xs text-gray-500 text-center">
-              By completing this purchase, you agree to our Terms of Service
+              By completing this purchase, you agree to our{' '}
+              <Link to={createPageUrl('TermsOfService')} className="text-blue-600 hover:underline">
+                Terms of Service
+              </Link>
             </p>
           </CardContent>
         </Card>
