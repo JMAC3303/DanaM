@@ -62,6 +62,9 @@ export default function Footer() {
           <p className="text-[#5fb3d6] text-sm">
             © {new Date().getFullYear()} Calling Navigator. All rights reserved.
           </p>
+          <p className="text-[#5fb3d6] text-xs mt-2">
+            Owned and operated by Stay the Course, LLC
+          </p>
         </div>
       </div>
     </footer>
