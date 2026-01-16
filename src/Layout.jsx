@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Home, FileText, LogOut, Settings, Shield, Mail } from 'lucide-react';
+import { Compass, Home, FileText, LogOut, LogIn, Settings, Shield, Mail } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
