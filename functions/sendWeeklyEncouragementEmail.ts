@@ -1,0 +1,115 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req, { requireAuth: false });
+
+    // Fetch all active subscriptions
+    const subscriptions = await base44.asServiceRole.entities.Subscription.filter(
+      { status: 'active', plan_type: 'premium' },
+      '',
+      1000
+    );
+
+    if (!subscriptions || subscriptions.length === 0) {
+      return Response.json({ success: true, message: 'No active subscriptions' });
+    }
+
+    let successCount = 0;
+    let failureCount = 0;
+
+    for (const subscription of subscriptions) {
+      try {
+        // Get user
+        const users = await base44.asServiceRole.entities.User.filter(
+          { id: subscription.user_id },
+          '',
+          1
+        );
+
+        if (!users || users.length === 0) {
+          failureCount++;
+          continue;
+        }
+
+        const user = users[0];
+
+        // Get user's latest completed assessment
+        const assessments = await base44.asServiceRole.entities.Assessment.filter(
+          { created_by: user.email, status: 'completed' },
+          '-completed_at',
+          1
+        );
+
+        if (!assessments || assessments.length === 0 || !assessments[0].results) {
+          failureCount++;
+          continue;
+        }
+
+        const assessment = assessments[0];
+        const primaryCallingNumber = assessment.results.top_three[0];
+
+        // Get user's current email progress (default to week 1)
+        const currentWeek = user.email_progress_week || 1;
+        const nextWeek = currentWeek > 52 ? 1 : currentWeek;
+
+        // Get the email campaign for this calling and week
+        const campaigns = await base44.asServiceRole.entities.EmailCampaign.filter(
+          {
+            calling_number: primaryCallingNumber,
+            week_number: nextWeek,
+            is_active: true
+          },
+          '',
+          1
+        );
+
+        if (!campaigns || campaigns.length === 0) {
+          failureCount++;
+          continue;
+        }
+
+        const campaign = campaigns[0];
+
+        // Send the email
+        await base44.asServiceRole.integrations.Core.SendEmail({
+          to: user.email,
+          subject: campaign.subject,
+          body: campaign.body
+        });
+
+        // Record sent email
+        await base44.asServiceRole.entities.SentEmail.create({
+          user_email: user.email,
+          campaign_id: campaign.id,
+          calling_number: primaryCallingNumber,
+          week_number: nextWeek,
+          subject: campaign.subject,
+          body: campaign.body,
+          sent_at: new Date().toISOString()
+        });
+
+        // Update user's email progress
+        const newWeek = nextWeek + 1;
+        await base44.asServiceRole.entities.User.update(user.id, {
+          email_progress_week: newWeek > 52 ? 1 : newWeek
+        });
+
+        successCount++;
+      } catch (error) {
+        console.error(`Error processing subscription ${subscription.id}:`, error.message);
+        failureCount++;
+      }
+    }
+
+    return Response.json({
+      success: true,
+      message: `Sent ${successCount} emails, ${failureCount} failures`,
+      successCount,
+      failureCount
+    });
+  } catch (error) {
+    console.error('Error in sendWeeklyEncouragementEmail:', error.message);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
