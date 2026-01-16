@@ -89,6 +89,12 @@ export default function Checkout() {
     validateCouponMutation.mutate(couponCode.toUpperCase());
   };
 
+  const handleClearCoupon = () => {
+    setAppliedCoupon(null);
+    setDiscountAmount(0);
+    setCouponCode('');
+  };
+
   const handleCheckout = async () => {
     if (!currentUser) {
       navigate(createPageUrl('Home'));
@@ -187,16 +193,26 @@ export default function Checkout() {
                    placeholder="Enter coupon code"
                    value={couponCode}
                    onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                   disabled={!!appliedCoupon || validateCouponMutation.isPending}
+                   disabled={validateCouponMutation.isPending}
                    className="flex-1"
                  />
-                <Button
+                {appliedCoupon ? (
+                  <Button
+                   onClick={handleClearCoupon}
+                   variant="outline"
+                   className="text-red-600 hover:bg-red-50"
+                 >
+                   Remove
+                 </Button>
+                ) : (
+                  <Button
                    onClick={handleApplyCoupon}
-                   disabled={!!appliedCoupon || validateCouponMutation.isPending || !couponCode}
+                   disabled={validateCouponMutation.isPending || !couponCode}
                    variant="outline"
                  >
                    {validateCouponMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
                  </Button>
+                )}
               </div>
               {appliedCoupon && (
                 <div className="bg-green-50 border border-green-200 rounded-lg p-3">
