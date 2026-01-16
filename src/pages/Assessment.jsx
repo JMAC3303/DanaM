@@ -7,9 +7,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2, Clock, AlertTriangle } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { QUESTIONS } from '@/components/assessment/questions';
+import { toast } from 'sonner';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 
 export default function Assessment() {
   const navigate = useNavigate();
@@ -17,6 +19,41 @@ export default function Assessment() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [responses, setResponses] = useState({});
   const [assessmentId, setAssessmentId] = useState(null);
+  const [showRestrictionDialog, setShowRestrictionDialog] = useState(false);
+  const [restrictionMessage, setRestrictionMessage] = useState('');
+  const [showDaysReminderDialog, setShowDaysReminderDialog] = useState(false);
+  const [daysUntilNextAssessment, setDaysUntilNextAssessment] = useState(0);
+
+  const { data: currentUser } = useQuery({
+    queryKey: ['current-user-assessment'],
+    queryFn: () => base44.auth.me()
+  });
+
+  const { data: subscription } = useQuery({
+    queryKey: ['user-subscription-assessment', currentUser?.id],
+    queryFn: async () => {
+      if (!currentUser?.id) return null;
+      const subs = await base44.entities.Subscription.filter(
+        { user_id: currentUser.id },
+        '-created_date',
+        1
+      );
+      return subs && subs.length > 0 ? subs[0] : null;
+    },
+    enabled: !!currentUser?.id
+  });
+
+  const { data: completedAssessments } = useQuery({
+    queryKey: ['completed-assessments'],
+    queryFn: async () => {
+      const assessments = await base44.entities.Assessment.filter(
+        { status: 'completed' },
+        '-completed_at',
+        10
+      );
+      return assessments || [];
+    }
+  });
 
   // Load or create assessment
   const { data: existingAssessment, isLoading: loadingAssessment } = useQuery({
@@ -46,13 +83,41 @@ export default function Assessment() {
     mutationFn: () => base44.entities.Assessment.create({
       status: 'in_progress',
       current_question: 0,
-      responses: []
+      responses: [],
+      notes: ''
     }),
     onSuccess: (data) => {
       setAssessmentId(data.id);
       queryClient.invalidateQueries(['current-assessment']);
     }
   });
+
+  const checkCanTakeAssessment = () => {
+    const isPremium = subscription && subscription.status === 'active';
+    const completedCount = completedAssessments?.length || 0;
+
+    if (!isPremium && completedCount > 0) {
+      setRestrictionMessage('Free users can only take one assessment. Upgrade to Premium to take another assessment.');
+      setShowRestrictionDialog(true);
+      return false;
+    }
+
+    if (isPremium && completedCount > 0) {
+      const lastAssessment = completedAssessments[0];
+      const completedDate = new Date(lastAssessment.completed_at);
+      const sixMonthsAgo = new Date();
+      sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+
+      if (completedDate > sixMonthsAgo) {
+        const daysRemaining = Math.ceil((completedDate.getTime() + 6 * 30 * 24 * 60 * 60 * 1000 - new Date().getTime()) / (1000 * 60 * 60 * 24));
+        setDaysUntilNextAssessment(daysRemaining);
+        setShowDaysReminderDialog(true);
+        return false;
+      }
+    }
+
+    return true;
+  };
 
   // Update assessment
   const updateAssessmentMutation = useMutation({
@@ -62,9 +127,11 @@ export default function Assessment() {
   // Initialize assessment if needed
   useEffect(() => {
     if (!loadingAssessment && !existingAssessment && !assessmentId) {
-      createAssessmentMutation.mutate();
+      if (checkCanTakeAssessment()) {
+        createAssessmentMutation.mutate();
+      }
     }
-  }, [loadingAssessment, existingAssessment, assessmentId]);
+  }, [loadingAssessment, existingAssessment, assessmentId, completedAssessments, subscription]);
 
   const currentQuestion = QUESTIONS[currentIndex];
   const progress = ((currentIndex + 1) / QUESTIONS.length) * 100;
@@ -169,6 +236,66 @@ export default function Assessment() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-8 px-4 relative overflow-hidden">
+      {/* Restriction Dialog */}
+      <AlertDialog open={showRestrictionDialog} onOpenChange={setShowRestrictionDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Assessment Limit Reached</AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3">
+              <p>{restrictionMessage}</p>
+              <p className="font-semibold text-gray-900">Premium includes:</p>
+              <ul className="list-disc pl-5 space-y-1 text-gray-700">
+                <li>One assessment every 6 months</li>
+                <li>Retake anytime if you weren't relaxed</li>
+                <li>Weekly encouragement emails</li>
+                <li>Much more premium content</li>
+              </ul>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex gap-3">
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={() => navigate(createPageUrl('Pricing'))}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
+              View Pricing
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Days Reminder Dialog */}
+      <AlertDialog open={showDaysReminderDialog} onOpenChange={setShowDaysReminderDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Clock className="w-5 h-5 text-blue-600" />
+              Not Recommended Yet
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3">
+              <p>
+                It's recommended to take a new assessment about every 6 months to track your growth. You have <span className="font-semibold text-gray-900">{daysUntilNextAssessment} days</span> remaining.
+              </p>
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                <p className="text-sm text-blue-900 font-medium">However, if you weren't relaxed or distracted when you took your last assessment, you can retake it now for a more accurate result.</p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex gap-3">
+            <AlertDialogCancel>Not Right Now</AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={() => {
+                setShowDaysReminderDialog(false);
+                createAssessmentMutation.mutate();
+              }}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
+              Take Assessment Anyway
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
+
       {/* Subtle pattern overlay */}
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

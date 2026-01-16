@@ -40,7 +40,8 @@ export default function Pricing() {
       price: '$0',
       description: 'Perfect for getting started',
       features: [
-        { text: 'Divine Design Assessment', included: true },
+        { text: 'Divine Design Assessment (1 total)', included: true },
+        { text: 'Assessment Notes & Journaling', included: true },
         { text: 'Personalized Results Report', included: true },
         { text: 'Basic Email Support', included: true },
         { text: 'Encouragement Email Series', included: false },
@@ -68,7 +69,9 @@ export default function Pricing() {
       period: '/month',
       description: 'For individuals seeking deeper discovery',
       features: [
-        { text: 'Divine Design Assessment', included: true },
+        { text: 'Divine Design Assessment (1 every 6 months)', included: true },
+        { text: 'Retake Anytime If Not Relaxed', included: true },
+        { text: 'Assessment Notes & Journaling', included: true },
         { text: 'Personalized Results Report', included: true },
         { text: 'Encouragement Email Series (1/week for 52 weeks)', included: true },
         { text: 'Basic Email Support', included: true },
