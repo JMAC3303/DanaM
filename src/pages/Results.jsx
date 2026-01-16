@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp, Save } from 'lucide-react';
+import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp, Save, Lock } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { Textarea } from '@/components/ui/textarea';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
@@ -110,6 +110,20 @@ export default function Results() {
     onError: () => {
       toast.error('Failed to save notes');
     }
+  });
+
+  const { data: subscription } = useQuery({
+    queryKey: ['user-subscription', currentUser?.id],
+    queryFn: async () => {
+      if (!currentUser?.id) return null;
+      const subs = await base44.entities.Subscription.filter(
+        { user_id: currentUser.id },
+        '-created_date',
+        1
+      );
+      return subs && subs.length > 0 ? subs[0] : null;
+    },
+    enabled: !!currentUser?.id
   });
 
   const { data: allBibleHeroes } = useQuery({
@@ -464,8 +478,18 @@ export default function Results() {
         </Card>
 
         {/* Communication Tips Section */}
-        <Card className="shadow-2xl bg-gradient-to-br from-sky-100 via-blue-50 to-sky-50 border-sky-400 border-4 mb-8 relative overflow-hidden">
+        <Card className={`shadow-2xl bg-gradient-to-br from-sky-100 via-blue-50 to-sky-50 border-sky-400 border-4 mb-8 relative overflow-hidden ${!subscription || subscription.status !== 'active' ? 'opacity-60' : ''}`}>
           <div className="absolute top-0 right-0 w-64 h-64 bg-sky-200/20 rounded-full blur-3xl -mr-32 -mt-32" />
+          {!subscription || subscription.status !== 'active' ? (
+            <div className="absolute inset-0 bg-black/20 flex items-center justify-center z-10 rounded-xl cursor-pointer" onClick={() => window.location.href = createPageUrl('Pricing')}>
+              <div className="bg-white rounded-lg p-6 text-center shadow-xl">
+                <Lock className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+                <h3 className="font-bold text-gray-800 text-lg mb-2">Premium Feature</h3>
+                <p className="text-gray-600 text-sm mb-4">Upgrade to unlock Communication Compass insights</p>
+                <Button className="bg-blue-600 hover:bg-blue-700">View Pricing</Button>
+              </div>
+            </div>
+          ) : null}
           <CardHeader className="relative">
             <div className="flex items-center justify-between">
               <div>
@@ -478,7 +502,8 @@ export default function Results() {
               </div>
               <Button
                 onClick={() => setShowCommunicationTips(!showCommunicationTips)}
-                className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                disabled={!subscription || subscription.status !== 'active'}
+                className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {showCommunicationTips ? (
                   <>
@@ -572,8 +597,18 @@ export default function Results() {
 
         {/* Bible Heroes Section */}
         {matchedHeroes.length > 0 && (
-          <Card className="shadow-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-amber-50 border-amber-400 border-4 mb-8 relative overflow-hidden">
+          <Card className={`shadow-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-amber-50 border-amber-400 border-4 mb-8 relative overflow-hidden ${!subscription || subscription.status !== 'active' ? 'opacity-60' : ''}`}>
             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-200/20 rounded-full blur-3xl -mr-32 -mt-32" />
+            {!subscription || subscription.status !== 'active' ? (
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center z-10 rounded-xl cursor-pointer" onClick={() => window.location.href = createPageUrl('Pricing')}>
+                <div className="bg-white rounded-lg p-6 text-center shadow-xl">
+                  <Lock className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+                  <h3 className="font-bold text-gray-800 text-lg mb-2">Premium Feature</h3>
+                  <p className="text-gray-600 text-sm mb-4">Upgrade to unlock Bible Heroes section</p>
+                  <Button className="bg-amber-600 hover:bg-amber-700">View Pricing</Button>
+                </div>
+              </div>
+            ) : null}
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div>
@@ -586,7 +621,8 @@ export default function Results() {
                 </div>
                 <Button
                   onClick={() => setShowBibleHeroes(!showBibleHeroes)}
-                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                  disabled={!subscription || subscription.status !== 'active'}
+                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {showBibleHeroes ? (
                     <>
