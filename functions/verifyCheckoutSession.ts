@@ -112,14 +112,21 @@ Deno.serve(async (req) => {
     // Webhook will update/verify this record on future subscription lifecycle events
     
     // Validate and safely convert timestamps (Stripe uses seconds, toISOString needs ms)
-    let periodStart, periodEnd;
+    let periodStart = null, periodEnd = null;
     try {
-      if (stripeSubscription.current_period_start && typeof stripeSubscription.current_period_start === 'number') {
-        periodStart = new Date(stripeSubscription.current_period_start * 1000).toISOString();
+      const startTime = stripeSubscription.current_period_start;
+      const endTime = stripeSubscription.current_period_end;
+      
+      console.log('Raw timestamps from Stripe:', { startTime, endTime });
+      
+      if (startTime && typeof startTime === 'number' && startTime > 0) {
+        periodStart = new Date(startTime * 1000).toISOString();
       }
-      if (stripeSubscription.current_period_end && typeof stripeSubscription.current_period_end === 'number') {
-        periodEnd = new Date(stripeSubscription.current_period_end * 1000).toISOString();
+      if (endTime && typeof endTime === 'number' && endTime > 0) {
+        periodEnd = new Date(endTime * 1000).toISOString();
       }
+      
+      console.log('Converted timestamps:', { periodStart, periodEnd });
     } catch (dateError) {
       console.error('Failed to convert timestamps:', { 
         start: stripeSubscription.current_period_start, 
