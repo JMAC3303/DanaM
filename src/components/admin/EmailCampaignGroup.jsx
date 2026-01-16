@@ -109,25 +109,34 @@ export default function EmailCampaignGroup({ callingNumber, emails, onEdit }) {
       )}
 
       <AlertDialog open={testEmailDialog.open} onOpenChange={(open) => setTestEmailDialog({ ...testEmailDialog, open })}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Send Test Email</AlertDialogTitle>
-            <AlertDialogDescription>
-              Do you want to send a test email to <span className="font-semibold text-gray-900">{currentUser?.email}</span>?
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="flex justify-end gap-3">
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => testEmailDialog.campaign && sendTestEmailMutation.mutate(testEmailDialog.campaign)}
-              disabled={sendTestEmailMutation.isPending}
-              className="bg-blue-600 hover:bg-blue-700"
-            >
-              {sendTestEmailMutation.isPending ? 'Sending...' : 'Send Now'}
-            </AlertDialogAction>
-          </div>
-        </AlertDialogContent>
-      </AlertDialog>
+         <AlertDialogContent>
+           <AlertDialogHeader>
+             <AlertDialogTitle>Send Test Email</AlertDialogTitle>
+             <AlertDialogDescription>
+               Enter the email address to send the test to
+             </AlertDialogDescription>
+           </AlertDialogHeader>
+           <div className="space-y-3">
+             <input
+               type="email"
+               placeholder="user@example.com"
+               value={testEmailDialog.targetEmail}
+               onChange={(e) => setTestEmailDialog({ ...testEmailDialog, targetEmail: e.target.value })}
+               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+             />
+             <div className="flex justify-end gap-3">
+               <AlertDialogCancel>Cancel</AlertDialogCancel>
+               <AlertDialogAction
+                 onClick={() => testEmailDialog.campaign && testEmailDialog.targetEmail && sendTestEmailMutation.mutate({ campaign: testEmailDialog.campaign, targetEmail: testEmailDialog.targetEmail })}
+                 disabled={sendTestEmailMutation.isPending || !testEmailDialog.targetEmail}
+                 className="bg-blue-600 hover:bg-blue-700"
+               >
+                 {sendTestEmailMutation.isPending ? 'Sending...' : 'Send Now'}
+               </AlertDialogAction>
+             </div>
+           </div>
+         </AlertDialogContent>
+       </AlertDialog>
     </div>
   );
 }
