@@ -3,8 +3,31 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import { Check, Zap } from 'lucide-react';
 import { createPageUrl } from '@/utils';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
 
 export default function PremiumBenefitsModal({ open, onOpenChange }) {
+  const { data: activePromotion } = useQuery({
+    queryKey: ['active-promotion-modal'],
+    queryFn: async () => {
+      const promotions = await base44.entities.Coupon.filter({ is_promotion: true, is_active: true });
+      const now = new Date();
+      return promotions?.find(p => 
+        new Date(p.promotion_start_date) <= now && new Date(p.promotion_end_date) >= now
+      ) || null;
+    },
+    enabled: open
+  });
+
+  const basePrice = 9.99;
+  const promoPrice = activePromotion ? (() => {
+    if (activePromotion.discount_type === 'percent') {
+      return (basePrice * (1 - activePromotion.discount_value / 100)).toFixed(2);
+    } else {
+      return Math.max(0, basePrice - activePromotion.discount_value).toFixed(2);
+    }
+  })() : null;
+
   const benefits = [
     'Unlimited reassessments every 6 months',
     'Weekly personalized encouragement emails',
@@ -39,11 +62,21 @@ export default function PremiumBenefitsModal({ open, onOpenChange }) {
           </ul>
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-400 line-through">$14.99</span>
-              <span className="text-2xl font-bold text-blue-900">$9.99</span>
-              <span className="text-sm text-gray-600">/month</span>
-            </div>
+            {promoPrice ? (
+              <>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-400 line-through">${basePrice.toFixed(2)}</span>
+                  <span className="text-2xl font-bold text-green-600">${promoPrice}</span>
+                  <span className="text-sm text-gray-600">/month</span>
+                </div>
+                <p className="text-xs text-green-600 font-semibold mt-2">Limited time offer!</p>
+              </>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span className="text-2xl font-bold text-blue-900">${basePrice.toFixed(2)}</span>
+                <span className="text-sm text-gray-600">/month</span>
+              </div>
+            )}
             <p className="text-xs text-blue-700 font-semibold mt-2">
               Unlimited access to all premium features and spiritual growth resources
             </p>
