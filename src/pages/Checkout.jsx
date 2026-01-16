@@ -30,7 +30,7 @@ export default function Checkout() {
     },
     onSuccess: (coupon) => {
       if (!coupon.valid) {
-        toast.error(coupon.message || 'Invalid coupon code');
+        toast.error('Coupon code not valid or expired.');
         setCouponCode('');
         return;
       }
