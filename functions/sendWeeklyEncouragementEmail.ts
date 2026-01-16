@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
         const primaryCallingNumber = assessment.results.top_three[0];
 
         // Get user's current email progress (default to week 1)
-        const currentWeek = user.email_progress_week || 1;
+        const currentWeek = user.current_email_week || 1;
         const nextWeek = currentWeek > 52 ? 1 : currentWeek;
 
         // Get the email campaign for this calling and week
@@ -92,7 +92,8 @@ Deno.serve(async (req) => {
         // Update user's email progress
         const newWeek = nextWeek + 1;
         await base44.asServiceRole.entities.User.update(user.id, {
-          email_progress_week: newWeek > 52 ? 1 : newWeek
+          current_email_week: newWeek > 52 ? 1 : newWeek,
+          last_email_sent_at: new Date().toISOString()
         });
 
         successCount++;
