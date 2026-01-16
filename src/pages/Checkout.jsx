@@ -156,12 +156,12 @@ export default function Checkout() {
               <label className="block text-sm font-semibold text-gray-900">Have a coupon code?</label>
               <div className="flex gap-2">
                 <Input
-                  placeholder="Enter coupon code"
-                  value={couponCode}
-                  onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                  disabled={!!appliedCoupon || couponLoading}
-                  className="flex-1"
-                />
+                   placeholder="Enter coupon code"
+                   value={couponCode}
+                   onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                   disabled={!!appliedCoupon || validateCouponMutation.isPending}
+                   className="flex-1"
+                 />
                 <Button
                    onClick={handleApplyCoupon}
                    disabled={!!appliedCoupon || validateCouponMutation.isPending || !couponCode}
