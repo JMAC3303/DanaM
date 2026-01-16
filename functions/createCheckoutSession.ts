@@ -96,6 +96,8 @@ Deno.serve(async (req) => {
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': priceInCents.toString(),
       'line_items[0][price_data][product_data][name]': productName,
+      'line_items[0][price_data][recurring][interval]': 'month',
+      'line_items[0][price_data][recurring][interval_count]': '1',
       'line_items[0][quantity]': '1',
       mode: 'subscription',
       'billing_address_collection': 'required',
