@@ -180,7 +180,7 @@ export default function Dashboard() {
         </div>
 
         {assessments && assessments.length > 0 && (
-          <div className="mb-8 flex justify-center">
+          <div className="mb-8 flex justify-center gap-4 flex-wrap">
             <Button 
               onClick={handleRetakeAssessment}
               disabled={deleteInProgressMutation.isPending}
@@ -194,6 +194,15 @@ export default function Dashboard() {
               )}
               Take New Assessment
             </Button>
+            <Link to={createPageUrl('EncouragementEmails')}>
+              <Button 
+                className="bg-blue-600 hover:bg-blue-700"
+                size="lg"
+              >
+                <Mail className="w-5 h-5 mr-2" />
+                View Encouragement Emails
+              </Button>
+            </Link>
           </div>
         )}
 
