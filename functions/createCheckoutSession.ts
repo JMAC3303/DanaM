@@ -104,6 +104,7 @@ Deno.serve(async (req) => {
     }
 
     // Routes must match actual Base44 page files (pages/PaymentSuccess.js, pages/PaymentCancel.js)
+    // Base44 routes pages using the file name, so pages/PaymentSuccess.js is at /PaymentSuccess
     // Stripe will redirect here after checkout, and pages use useSearchParams to extract session_id
     const checkoutParams = new URLSearchParams({
       customer: customer.id,
@@ -115,8 +116,8 @@ Deno.serve(async (req) => {
       'line_items[0][quantity]': '1',
       mode: 'subscription',
       'billing_address_collection': 'required',
-      success_url: `${appUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${appUrl}/payment-cancel`,
+      success_url: `${appUrl}/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${appUrl}/PaymentCancel`,
       // Store base44_user_id in metadata so webhook can match user without relying on email lookup
       'metadata[base44_user_id]': user.id,
     });
