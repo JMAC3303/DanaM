@@ -1,58 +1,91 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
 Deno.serve(async (req) => {
+  if (req.method !== 'POST') {
+    return Response.json({ error: 'Method not allowed' }, { status: 405 });
+  }
+
   try {
-    const base44 = createClientFromRequest(req);
-    const payload = await req.json();
-    
-    // Handle automation payload (event, data, old_data)
-    const subscriptionData = payload.data || payload;
-    const user_id = subscriptionData.user_id;
+    const base44 = createClientFromRequest(req, { requireAuth: false });
+    const body = await req.json();
+    const { user_id } = body;
 
     if (!user_id) {
-      return Response.json({ error: 'Missing user_id' }, { status: 400 });
+      return Response.json({ error: 'user_id required' }, { status: 400 });
     }
 
-    // Look up the user to get their email and name
+    // Get user details
     const user = await base44.asServiceRole.entities.User.get(user_id);
     if (!user) {
-      return Response.json({ error: `User not found with ID: ${user_id}` }, { status: 404 });
+      return Response.json({ error: 'User not found' }, { status: 404 });
     }
 
-    const user_email = user.email;
-    const firstName = user.full_name ? user.full_name.split(' ')[0] : 'Friend';
+    // Calculate next Monday 8 AM EST
+    const now = new Date();
+    const nextMonday = new Date(now);
+    const daysUntilMonday = (8 - nextMonday.getDay() + 7) % 7;
+    nextMonday.setDate(nextMonday.getDate() + (daysUntilMonday === 0 ? 7 : daysUntilMonday));
+    nextMonday.setHours(8, 0, 0, 0);
 
-    const emailBody = `
-      <p>Hello ${firstName},</p>
-      
-      <p>Welcome to the Premium version of Calling Navigator! Thank you for your subscription.</p>
-      
-      <h3>Your Premium Membership Includes:</h3>
-      <ul>
-        <li><strong>Personalized Weekly Emails</strong> - Receive encouragement and insights tailored to your top three callings every week</li>
-        <li><strong>Full Access to Your Dashboard</strong> - Track your calling journey, view your complete assessment results, and reflect on your growth</li>
-        <li><strong>Advanced Reports</strong> - Download and share your assessment results as professional PDFs</li>
-        <li><strong>Extended Resources</strong> - Access deeper biblical insights and spiritual growth materials for your specific calling</li>
-        <li><strong>Priority Support</strong> - Get help when you need it</li>
-      </ul>
-      
-      <p>Start exploring your calling journey by visiting your dashboard and setting up your email preferences.</p>
-      
-      <p>In service together,<br>
-      The Calling Navigator Team</p>
-    `;
-
-    await base44.asServiceRole.integrations.Core.SendEmail({
-      to: user_email,
-      subject: 'Welcome to Calling Navigator Premium!',
-      body: emailBody
+    // Convert to EST
+    const estTime = nextMonday.toLocaleString('en-US', { 
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
     });
 
-    return Response.json({ 
-      success: true, 
-      message: `Welcome email sent to ${user_email}`
+    // Send welcome email
+    await base44.integrations.Core.SendEmail({
+      to: user.email,
+      subject: 'Welcome to Premium! 🎉 Your Weekly Encouragement Emails Start Soon',
+      body: `
+        <h2>Welcome to Your Calling Navigator Premium Journey!</h2>
+        
+        <p>Hi ${user.full_name || 'Friend'},</p>
+        
+        <p>Thank you for upgrading to Premium! We're thrilled to have you on this deeper journey of discovering and living out your divine design.</p>
+        
+        <h3>Your Weekly Encouragement Emails Begin:</h3>
+        <p><strong>${estTime} EST (Monday)</strong></p>
+        
+        <p>Each week, you'll receive personalized encouragement emails tailored to your unique calling. These messages will help you:</p>
+        <ul>
+          <li>💪 Understand your strengths and how to steward them</li>
+          <li>🌱 Navigate growth opportunities and tensions</li>
+          <li>📖 Explore scripture that speaks to your calling</li>
+          <li>🙏 Discover practical ways to live out God's design for you</li>
+        </ul>
+        
+        <h3>You Now Have Access To:</h3>
+        <ul>
+          <li>✓ Weekly personalized encouragement emails</li>
+          <li>✓ Communication Compass insights</li>
+          <li>✓ Bible Heroes section</li>
+          <li>✓ Personal notes and assessment tracking</li>
+          <li>✓ Unlimited reassessments</li>
+        </ul>
+        
+        <p>If you ever need to manage your email preferences, visit your <a href="{{app_url}}/AccountSettings">Account Settings</a>.</p>
+        
+        <p>God has uniquely designed you for His purposes. We can't wait to walk alongside you on this journey!</p>
+        
+        <p>Blessings,<br/>The Calling Navigator Team</p>
+      `
     });
+
+    // Initialize email tracking - start at week 0 (first email next Monday)
+    await base44.asServiceRole.entities.User.update(user_id, {
+      current_email_week: 0,
+      subscription_paused_at: null,
+      subscription_resumed_at: null
+    });
+
+    return Response.json({ success: true, message: 'Welcome email sent' });
   } catch (error) {
+    console.error('Error sending premium welcome email:', error.message);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });

@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle, Trash2, Mail } from 'lucide-react';
+import { Loader2, Eye, RefreshCw, Calendar, Compass, AlertTriangle, Trash2, Mail, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { createPageUrl } from '@/utils';
 import { format } from 'date-fns';
@@ -232,15 +232,26 @@ export default function Dashboard() {
               )}
               Take New Assessment
             </Button>
-            <Link to={createPageUrl('EncouragementEmails')}>
+            {subscription && subscription.status === 'active' ? (
+              <Link to={createPageUrl('EncouragementEmails')}>
+                <Button 
+                  className="bg-blue-600 hover:bg-blue-700"
+                  size="lg"
+                >
+                  <Mail className="w-5 h-5 mr-2" />
+                  View Encouragement Emails
+                </Button>
+              </Link>
+            ) : (
               <Button 
+                onClick={() => window.location.href = createPageUrl('Pricing')}
                 className="bg-blue-600 hover:bg-blue-700"
                 size="lg"
               >
                 <Mail className="w-5 h-5 mr-2" />
                 View Encouragement Emails
               </Button>
-            </Link>
+            )}
           </div>
         )}
 

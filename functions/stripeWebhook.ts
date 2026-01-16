@@ -207,6 +207,15 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
 
   await base44.asServiceRole.entities.Subscription.create(subscriptionData);
   console.log('Subscription created for user:', userId, 'Stripe sub ID:', stripeSubscription.id);
+  
+  // Send premium welcome email
+  try {
+    await base44.functions.invoke('sendPremiumWelcomeEmail', { user_id: userId });
+    console.log('Premium welcome email queued for user:', userId);
+  } catch (emailError) {
+    console.error('Failed to send welcome email:', emailError.message);
+    // Don't fail the webhook if email fails - subscription was created successfully
+  }
 }
 
 // Handle customer.subscription.updated event
