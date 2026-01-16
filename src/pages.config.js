@@ -14,6 +14,7 @@ import RefundPolicy from './pages/RefundPolicy';
 import Results from './pages/Results';
 import TermsOfService from './pages/TermsOfService';
 import Pricing from './pages/Pricing';
+import Checkout from './pages/Checkout';
 import __Layout from './Layout.jsx';
 
 
@@ -34,6 +35,7 @@ export const PAGES = {
     "Results": Results,
     "TermsOfService": TermsOfService,
     "Pricing": Pricing,
+    "Checkout": Checkout,
 }
 
 export const pagesConfig = {
