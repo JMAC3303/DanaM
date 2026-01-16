@@ -108,6 +108,8 @@ Deno.serve(async (req) => {
       'billing_address_collection': 'required',
       success_url: appUrl + '/?page=PaymentSuccess&session_id={CHECKOUT_SESSION_ID}',
       cancel_url: appUrl + '/?page=PaymentCancel',
+      // Store base44_user_id in metadata so webhook can match user without relying on email lookup
+      'metadata[base44_user_id]': user.id,
     });
 
     const sessionResponse = await fetch('https://api.stripe.com/v1/checkout/sessions', {
