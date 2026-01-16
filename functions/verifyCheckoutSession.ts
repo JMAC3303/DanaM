@@ -149,7 +149,10 @@ Deno.serve(async (req) => {
 
     console.log('Creating subscription in database:', subscriptionData);
     const created = await base44.entities.Subscription.create(subscriptionData);
-    console.log('Subscription created successfully:', created.id);
+    console.log('Subscription created successfully:', { 
+      id: created.id, 
+      current_period_end: created.current_period_end 
+    });
 
     return Response.json({ success: true });
   } catch (error) {
