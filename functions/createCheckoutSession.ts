@@ -91,11 +91,20 @@ Deno.serve(async (req) => {
     }
 
     // Create checkout session
-    // IMPORTANT: success_url and cancel_url point to Base44 PAGES, not backend functions.
-    // This ensures Stripe redirects to our frontend, which can then call backend functions
-    // via fetch() - automatically injecting the Base44-App-Id header.
-    // Use explicit APP_URL env var to ensure Stripe redirects to current deployment, not old domains
-    const appUrl = Deno.env.get('APP_URL') || new URL(req.url).origin;
+    // CRITICAL: success_url and cancel_url MUST redirect to actual Base44 frontend pages
+    // using proper routes (not query params), so the frontend can call backend functions
+    // via base44.functions.invoke() which automatically injects Base44-App-Id header.
+    // Use explicit APP_URL env var (set to app domain) to ensure correct redirects.
+    const appUrl = Deno.env.get('APP_URL');
+    if (!appUrl) {
+      return Response.json(
+        { error: 'APP_URL environment variable is required' },
+        { status: 500 }
+      );
+    }
+
+    // Routes must match actual Base44 page files (pages/PaymentSuccess.js, pages/PaymentCancel.js)
+    // Stripe will redirect here after checkout, and pages use useSearchParams to extract session_id
     const checkoutParams = new URLSearchParams({
       customer: customer.id,
       'line_items[0][price_data][currency]': 'usd',
@@ -106,8 +115,8 @@ Deno.serve(async (req) => {
       'line_items[0][quantity]': '1',
       mode: 'subscription',
       'billing_address_collection': 'required',
-      success_url: appUrl + '/?page=PaymentSuccess&session_id={CHECKOUT_SESSION_ID}',
-      cancel_url: appUrl + '/?page=PaymentCancel',
+      success_url: `${appUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${appUrl}/payment-cancel`,
       // Store base44_user_id in metadata so webhook can match user without relying on email lookup
       'metadata[base44_user_id]': user.id,
     });
