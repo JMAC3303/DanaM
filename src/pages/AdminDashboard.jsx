@@ -106,6 +106,10 @@ export default function AdminDashboard() {
           <TabsContent value="content">
             <AdminContent />
           </TabsContent>
+
+          <TabsContent value="coupons">
+            <AdminCoupons />
+          </TabsContent>
         </Tabs>
       </div>
     </div>
