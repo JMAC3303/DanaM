@@ -91,6 +91,9 @@ Deno.serve(async (req) => {
     }
 
     // Create checkout session
+    // IMPORTANT: success_url and cancel_url point to Base44 PAGES, not backend functions.
+    // This ensures Stripe redirects to our frontend, which can then call backend functions
+    // via fetch() - automatically injecting the Base44-App-Id header.
     const requestUrl = new URL(req.url);
     const appUrl = `${requestUrl.protocol}//${requestUrl.host}`;
     const checkoutParams = new URLSearchParams({
@@ -103,8 +106,8 @@ Deno.serve(async (req) => {
       'line_items[0][quantity]': '1',
       mode: 'subscription',
       'billing_address_collection': 'required',
-      success_url: appUrl + '/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}',
-      cancel_url: appUrl,
+      success_url: appUrl + '/?page=PaymentSuccess&session_id={CHECKOUT_SESSION_ID}',
+      cancel_url: appUrl + '/?page=PaymentCancel',
     });
 
     const sessionResponse = await fetch('https://api.stripe.com/v1/checkout/sessions', {
