@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Home, FileText } from 'lucide-react';
+import { Compass, Home, FileText, LogOut } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -55,7 +56,17 @@ export default function Layout({ children, currentPageName }) {
                   <span className="hidden sm:inline">Dashboard</span>
                 </Link>
               )}
-            </div>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => base44.auth.logout()}
+                className="flex items-center gap-2 text-white hover:bg-[#2a4c6f] hover:text-white"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline">Logout</span>
+              </Button>
+              </div>
           </div>
         </div>
       </nav>
