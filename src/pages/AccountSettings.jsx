@@ -6,14 +6,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
-import { Loader2, User, CreditCard, Trash2, Mail, AlertTriangle } from 'lucide-react';
+import { Loader2, User, CreditCard, Trash2, Mail, AlertTriangle, Bell } from 'lucide-react';
 import { toast } from 'sonner';
+import { Switch } from '@/components/ui/switch';
 
 export default function AccountSettings() {
   const queryClient = useQueryClient();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
+  const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(true);
 
   const { data: currentUser, isLoading } = useQuery({
     queryKey: ['current-user'],
@@ -24,6 +26,7 @@ export default function AccountSettings() {
       setFirstName(nameParts[0] || '');
       setLastName(nameParts.slice(1).join(' ') || '');
       setEmail(user.email || '');
+      setEmailNotificationsEnabled(user.email_notifications_enabled !== false);
       return user;
     }
   });
@@ -52,6 +55,19 @@ export default function AccountSettings() {
     },
     onError: () => {
       toast.error('Failed to update profile');
+    }
+  });
+
+  const updateEmailNotificationsMutation = useMutation({
+    mutationFn: async (enabled) => {
+      return await base44.auth.updateMe({ email_notifications_enabled: enabled });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['current-user'] });
+      toast.success('Email notification settings updated');
+    },
+    onError: () => {
+      toast.error('Failed to update email notification settings');
     }
   });
 
@@ -185,8 +201,38 @@ export default function AccountSettings() {
           </CardContent>
         </Card>
 
+        {/* Email Notifications */}
+         <Card className="shadow-xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Bell className="w-5 h-5" />
+              Email Notifications
+            </CardTitle>
+            <CardDescription>Manage your email preferences</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <h4 className="font-semibold text-gray-900">Weekly Encouragement Emails</h4>
+                <p className="text-sm text-gray-600 mt-1">Receive weekly emails based on your calling</p>
+              </div>
+              <Switch
+                checked={emailNotificationsEnabled}
+                onCheckedChange={(checked) => {
+                  setEmailNotificationsEnabled(checked);
+                  updateEmailNotificationsMutation.mutate(checked);
+                }}
+                disabled={updateEmailNotificationsMutation.isPending}
+              />
+            </div>
+            <p className="text-xs text-gray-500 italic">
+              Note: You can view all emails sent to you in the Encouragement Emails section, regardless of your notification preference.
+            </p>
+          </CardContent>
+        </Card>
+
         {/* Subscription Management */}
-        <Card className="shadow-xl">
+         <Card className="shadow-xl">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CreditCard className="w-5 h-5" />
