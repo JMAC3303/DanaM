@@ -3,6 +3,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import Assessment from './pages/Assessment';
 import CookiePolicy from './pages/CookiePolicy';
 import Dashboard from './pages/Dashboard';
+import EncouragementEmails from './pages/EncouragementEmails';
 import GroupFacilitator from './pages/GroupFacilitator';
 import GroupJoin from './pages/GroupJoin';
 import GroupManagement from './pages/GroupManagement';
@@ -12,7 +13,6 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import RefundPolicy from './pages/RefundPolicy';
 import Results from './pages/Results';
 import TermsOfService from './pages/TermsOfService';
-import EncouragementEmails from './pages/EncouragementEmails';
 import __Layout from './Layout.jsx';
 
 
@@ -22,6 +22,7 @@ export const PAGES = {
     "Assessment": Assessment,
     "CookiePolicy": CookiePolicy,
     "Dashboard": Dashboard,
+    "EncouragementEmails": EncouragementEmails,
     "GroupFacilitator": GroupFacilitator,
     "GroupJoin": GroupJoin,
     "GroupManagement": GroupManagement,
@@ -31,7 +32,6 @@ export const PAGES = {
     "RefundPolicy": RefundPolicy,
     "Results": Results,
     "TermsOfService": TermsOfService,
-    "EncouragementEmails": EncouragementEmails,
 }
 
 export const pagesConfig = {
