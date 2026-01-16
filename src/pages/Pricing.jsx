@@ -65,10 +65,18 @@ export default function Pricing() {
     }
   };
 
-  // Only apply user coupon, not automatic promotion
+  // Determine best coupon to apply
   const appliedCoupon = useMemo(() => {
-    return userCoupon || null;
-  }, [userCoupon]);
+    if (!userCoupon && !activePromotion) return null;
+    
+    if (userCoupon && activePromotion) {
+      const userPrice = parseFloat(calculateDiscount(userCoupon));
+      const promoPrice = parseFloat(calculateDiscount(activePromotion));
+      return userPrice < promoPrice ? userCoupon : activePromotion;
+    }
+    
+    return userCoupon || activePromotion;
+  }, [userCoupon, activePromotion]);
 
   const handleSelectPremium = () => {
     if (!currentUser) {
@@ -153,52 +161,43 @@ export default function Pricing() {
         </div>
 
         {/* Coupon Input */}
-        <div className="max-w-md mx-auto mb-12 bg-white rounded-lg border border-gray-200 p-4 shadow-sm space-y-3">
-          <div>
-            <label className="block text-sm font-semibold text-gray-900 mb-2">
-              Have a coupon code?
-            </label>
-            <div className="flex gap-2">
-              <Input
-                type="text"
-                placeholder="Enter coupon code"
-                value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value)}
-                disabled={validateCouponMutation.isPending}
-                className="flex-1"
-              />
-              {userCoupon ? (
-                <Button
-                  onClick={handleRemoveCoupon}
-                  variant="outline"
-                  className="text-red-600 hover:bg-red-50"
-                >
-                  Remove
-                </Button>
-              ) : (
-                <Button
-                  onClick={handleApplyCoupon}
-                  disabled={!couponCode.trim() || validateCouponMutation.isPending}
-                  className="bg-blue-600 hover:bg-blue-700"
-                >
-                  {validateCouponMutation.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    'Apply'
-                  )}
-                </Button>
-              )}
-            </div>
-            {userCoupon && (
-              <p className="text-xs text-green-600 font-semibold mt-2">✓ Coupon applied</p>
+        <div className="max-w-md mx-auto mb-12 bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+          <label className="block text-sm font-semibold text-gray-900 mb-2">
+            Have a coupon code?
+          </label>
+          <div className="flex gap-2">
+            <Input
+              type="text"
+              placeholder="Enter coupon code"
+              value={couponCode}
+              onChange={(e) => setCouponCode(e.target.value)}
+              disabled={validateCouponMutation.isPending}
+              className="flex-1"
+            />
+            {userCoupon ? (
+              <Button
+                onClick={handleRemoveCoupon}
+                variant="outline"
+                className="text-red-600 hover:bg-red-50"
+              >
+                Remove
+              </Button>
+            ) : (
+              <Button
+                onClick={handleApplyCoupon}
+                disabled={!couponCode.trim() || validateCouponMutation.isPending}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                {validateCouponMutation.isPending ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  'Apply'
+                )}
+              </Button>
             )}
           </div>
-
-          {activePromotion && !userCoupon && (
-            <div className="bg-green-50 border border-green-200 rounded p-3">
-              <p className="text-sm text-green-900 font-semibold mb-1">🎉 Limited Time Offer!</p>
-              <p className="text-xs text-green-800 mb-2">Enter code <span className="font-mono font-bold">{activePromotion.code}</span> to get {activePromotion.discount_type === 'percent' ? `${activePromotion.discount_value}% off` : `$${activePromotion.discount_value} off`}</p>
-            </div>
+          {userCoupon && (
+            <p className="text-xs text-green-600 font-semibold mt-2">✓ Coupon applied</p>
           )}
         </div>
 
