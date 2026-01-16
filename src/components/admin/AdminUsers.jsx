@@ -17,7 +17,7 @@ export default function AdminUsers() {
 
   const { data: assessments } = useQuery({
     queryKey: ['admin-assessments'],
-    queryFn: () => base44.asServiceRole.entities.Assessment.list()
+    queryFn: () => base44.entities.Assessment.list()
   });
 
   if (isLoading) {
