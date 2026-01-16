@@ -52,7 +52,7 @@ export default function Pricing() {
         { text: 'Personalized Results Report', included: true },
         { text: 'Encouragement Email Series (1/week for 52 weeks)', included: true },
         { text: 'Basic Email Support', included: true },
-        { text: 'Peer Assessment Tools', included: true },
+        { text: 'Peer Assessment Tools', included: false },
         { text: 'Group Management', included: false },
         { text: 'Premium Content & Resources', included: true },
         { text: 'Priority Support', included: false }
