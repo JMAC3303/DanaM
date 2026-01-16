@@ -37,7 +37,6 @@ export default function Checkout() {
   // Autofill active promotion on load
   React.useEffect(() => {
     if (activePromotion && !appliedCoupon) {
-      setCouponCode(activePromotion.code);
       validateCouponMutation.mutate(activePromotion.code);
     }
   }, [activePromotion]);
@@ -55,7 +54,7 @@ export default function Checkout() {
       }
 
       setAppliedCoupon(coupon);
-      
+
       let discount = 0;
       if (coupon.discount_type === 'percent') {
         discount = (monthlyPrice * coupon.discount_value) / 100;
@@ -63,7 +62,9 @@ export default function Checkout() {
         discount = coupon.discount_value;
       }
       setDiscountAmount(Math.min(discount, monthlyPrice));
-      toast.success('Coupon applied successfully!');
+      if (coupon.code !== activePromotion?.code) {
+        toast.success('Coupon applied successfully!');
+      }
       setCouponCode('');
     },
     onError: () => {
@@ -78,6 +79,16 @@ export default function Checkout() {
       return;
     }
     validateCouponMutation.mutate(couponCode.toUpperCase());
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponCode('');
+    setDiscountAmount(0);
+    // Reapply active promotion if it exists
+    if (activePromotion) {
+      validateCouponMutation.mutate(activePromotion.code);
+    }
   };
 
   const handleCheckout = async () => {
@@ -178,22 +189,34 @@ export default function Checkout() {
                    placeholder="Enter coupon code"
                    value={couponCode}
                    onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                   disabled={!!appliedCoupon || validateCouponMutation.isPending}
+                   disabled={validateCouponMutation.isPending}
                    className="flex-1"
                  />
-                <Button
-                   onClick={handleApplyCoupon}
-                   disabled={!!appliedCoupon || validateCouponMutation.isPending || !couponCode}
-                   variant="outline"
-                 >
-                   {validateCouponMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
-                 </Button>
+                {appliedCoupon ? (
+                  <Button
+                     onClick={handleRemoveCoupon}
+                     variant="outline"
+                     className="text-red-600 hover:bg-red-50"
+                   >
+                     Remove
+                   </Button>
+                ) : (
+                  <Button
+                     onClick={handleApplyCoupon}
+                     disabled={validateCouponMutation.isPending || !couponCode}
+                     variant="outline"
+                   >
+                     {validateCouponMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
+                   </Button>
+                )}
               </div>
               {appliedCoupon && (
                 <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                  <p className="text-sm text-green-800">
-                    ✓ Coupon "{appliedCoupon.code}" applied
-                  </p>
+                  <div className="flex justify-between items-center">
+                    <p className="text-sm text-green-800">
+                      ✓ Coupon "{appliedCoupon.code}" applied
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
