@@ -11,7 +11,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import EmailCampaignGroup from '@/components/admin/EmailCampaignGroup';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import ReactQuill from 'react-quill';
 
 export default function AdminEmailCampaigns() {
   const queryClient = useQueryClient();
@@ -226,24 +225,13 @@ export default function AdminEmailCampaigns() {
                       />
                     </div>
                     <div className="space-y-2">
-                       <Label>Email Body (use [name] for personalization, starts with "Dear [name],")</Label>
-                       <div className="border rounded">
-                         <ReactQuill
-                           theme="snow"
-                           value={formData.body}
-                           onChange={(value) => setFormData({ ...formData, body: value })}
-                           placeholder="Email content..."
-                           modules={{
-                             toolbar: [
-                               [{ 'header': [2, 3, false] }],
-                               ['bold', 'italic', 'underline'],
-                               [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                               ['link'],
-                               ['clean']
-                             ]
-                           }}
-                         />
-                       </div>
+                       <Label>Email Body (HTML supported - use [name] for personalization)</Label>
+                       <Textarea
+                         value={formData.body}
+                         onChange={(e) => setFormData({ ...formData, body: e.target.value })}
+                         placeholder="Email content (HTML supported)..."
+                         rows={10}
+                       />
                      </div>
                     <div className="flex justify-end gap-2 mt-6">
                        <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
