@@ -70,15 +70,17 @@ export default function Checkout() {
 
     try {
       const response = await base44.functions.invoke('createCheckoutSession', {
-        email: currentUser.email,
-        couponCode: appliedCoupon?.code || null
+        couponCode: appliedCoupon?.code || null,
+        planType: 'premium'
       });
 
-      if (response.data.checkoutUrl) {
-        window.location.href = response.data.checkoutUrl;
+      if (response.data.url) {
+        window.location.href = response.data.url;
+      } else {
+        toast.error(response.data.error || 'Failed to start checkout');
       }
     } catch (error) {
-      toast.error('Failed to start checkout. Please try again.');
+      toast.error(error.response?.data?.error || 'Failed to start checkout. Please try again.');
     }
   };
 
