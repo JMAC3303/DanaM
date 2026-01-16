@@ -28,8 +28,8 @@ export default function AdminUsers() {
     );
   }
 
-  const getAssessmentStatus = (userId) => {
-    const userAssessments = assessments?.filter(a => a.created_by_id === userId);
+  const getAssessmentStatus = (userEmail) => {
+    const userAssessments = assessments?.filter(a => a.created_by === userEmail);
     const completed = userAssessments?.filter(a => a.status === 'completed').length || 0;
     return completed > 0 ? 'Completed' : 'Not Started';
   };
@@ -72,9 +72,9 @@ export default function AdminUsers() {
                       </Badge>
                       <Badge 
                         variant="outline" 
-                        className={getAssessmentStatus(user.id) === 'Completed' ? 'border-green-500 text-green-700 bg-green-50' : ''}
+                        className={getAssessmentStatus(user.email) === 'Completed' ? 'border-green-500 text-green-700 bg-green-50' : ''}
                       >
-                        {getAssessmentStatus(user.id)}
+                        {getAssessmentStatus(user.email)}
                       </Badge>
                     </div>
                   </div>
