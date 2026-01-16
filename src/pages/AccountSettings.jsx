@@ -258,20 +258,53 @@ export default function AccountSettings() {
                     <span className="font-semibold">Next Billing Date:</span> {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : 'Loading...'}
                   </p>
                 </div>
-                <Button 
-                  variant="destructive"
-                  onClick={() => cancelSubscriptionMutation.mutate()}
-                  disabled={cancelSubscriptionMutation.isPending}
-                >
-                  {cancelSubscriptionMutation.isPending ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Cancelling...
-                    </>
-                  ) : (
-                    'Cancel Subscription'
-                  )}
-                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive">
+                      Cancel Subscription
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle className="flex items-center gap-2">
+                        <AlertTriangle className="w-5 h-5 text-yellow-600" />
+                        Cancel Subscription?
+                      </AlertDialogTitle>
+                      <AlertDialogDescription className="space-y-3">
+                        <p>
+                          Once your current billing period ends on <span className="font-semibold text-gray-900">{subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : 'your renewal date'}</span>, the following will happen:
+                        </p>
+                        <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
+                          <li>Access to premium features will be locked</li>
+                          <li>You'll only be able to view your most recent assessment</li>
+                          <li>Communication Compass insights will no longer be available</li>
+                          <li>Bible Heroes section will be restricted</li>
+                          <li>Weekly encouragement emails will stop</li>
+                        </ul>
+                        <p className="text-sm text-gray-600 italic">
+                          You can reactivate your subscription anytime before your renewal date, or upgrade again in the future.
+                        </p>
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Keep Subscription</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => cancelSubscriptionMutation.mutate()}
+                        className="bg-red-600 hover:bg-red-700"
+                        disabled={cancelSubscriptionMutation.isPending}
+                      >
+                        {cancelSubscriptionMutation.isPending ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Cancelling...
+                          </>
+                        ) : (
+                          'Yes, Cancel Subscription'
+                        )}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </div>
             ) : (
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
