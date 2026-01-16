@@ -198,38 +198,6 @@ export default function Results() {
           </p>
         </div>
 
-        {/* Assessment Notes */}
-        <Card className="shadow-xl bg-white/95 backdrop-blur mb-8">
-          <CardHeader>
-            <CardTitle>Personal Notes</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Textarea
-              value={notes}
-              onChange={(e) => handleNotesChange(e.target.value)}
-              placeholder="Add notes about what was happening in your life during this assessment. This helps you track your journey and context over time."
-              className="min-h-24"
-            />
-            <Button
-              onClick={() => updateNotesMutation.mutate(notes)}
-              disabled={!notesChanged || updateNotesMutation.isPending}
-              className="bg-blue-600 hover:bg-blue-700"
-            >
-              {updateNotesMutation.isPending ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Saving...
-                </>
-              ) : (
-                <>
-                  <Save className="w-4 h-4 mr-2" />
-                  Save Notes
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
-
         <div className="grid lg:grid-cols-2 gap-8 mb-8">
           {/* Left Column - Compass */}
           <Card className="shadow-xl bg-white/95 backdrop-blur flex items-center justify-center p-8">
@@ -664,6 +632,59 @@ export default function Results() {
               </CardContent>
             )}
           </Card>
+        )}
+
+        {/* Assessment Notes - Premium Feature */}
+        {subscription && subscription.status === 'active' ? (
+         <Card className="shadow-xl bg-white/95 backdrop-blur mb-8">
+           <CardHeader>
+             <CardTitle>Personal Notes</CardTitle>
+           </CardHeader>
+           <CardContent className="space-y-4">
+             <Textarea
+               value={notes}
+               onChange={(e) => handleNotesChange(e.target.value)}
+               placeholder="Add notes about what was happening in your life during this assessment. This helps you track your journey and context over time."
+               className="min-h-24"
+             />
+             <Button
+               onClick={() => updateNotesMutation.mutate(notes)}
+               disabled={!notesChanged || updateNotesMutation.isPending}
+               className="bg-blue-600 hover:bg-blue-700"
+             >
+               {updateNotesMutation.isPending ? (
+                 <>
+                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                   Saving...
+                 </>
+               ) : (
+                 <>
+                   <Save className="w-4 h-4 mr-2" />
+                   Save Notes
+                 </>
+               )}
+             </Button>
+           </CardContent>
+         </Card>
+        ) : (
+         <Card className="shadow-xl bg-gradient-to-br from-blue-50 to-sky-50 border-blue-200 border-2 mb-8">
+           <CardHeader>
+             <CardTitle className="flex items-center gap-2">
+               <Lock className="w-5 h-5 text-blue-600" />
+               Personal Notes
+             </CardTitle>
+           </CardHeader>
+           <CardContent>
+             <p className="text-gray-700 mb-4">Save personal notes about your assessment journey and context.</p>
+             <Button
+               onClick={() => window.location.href = createPageUrl('Pricing')}
+               className="bg-blue-600 hover:bg-blue-700"
+             >
+               <Lock className="w-4 h-4 mr-2" />
+               UNLOCK WITH PREMIUM
+             </Button>
+           </CardContent>
+         </Card>
         )}
 
         {/* Next Steps */}
