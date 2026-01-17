@@ -41,7 +41,7 @@ export default function Pricing() {
 
 
   const calculateDiscount = (coupon) => {
-    const basePrice = 9.99;
+    const basePrice = 99;
     if (coupon.discount_type === 'percent') {
       return (basePrice * (1 - coupon.discount_value / 100)).toFixed(2);
     } else {
@@ -82,10 +82,10 @@ export default function Pricing() {
     },
     {
       name: 'Premium',
-      price: '$9.99',
-      originalPrice: '$9.99',
+      price: '$99',
+      originalPrice: '$99',
       promoPrice: appliedCoupon ? calculateDiscount(appliedCoupon) : null,
-      period: '/month',
+      period: '/year',
       description: 'For individuals seeking deeper discovery',
       features: [
         { text: 'Divine Design Assessment (1 every 6 months)', included: true },
