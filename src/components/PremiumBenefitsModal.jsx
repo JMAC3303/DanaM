@@ -19,7 +19,7 @@ export default function PremiumBenefitsModal({ open, onOpenChange }) {
     enabled: open
   });
 
-  const basePrice = 9.99;
+  const basePrice = 99;
   const promoPrice = activePromotion ? (() => {
     if (activePromotion.discount_type === 'percent') {
       return (basePrice * (1 - activePromotion.discount_value / 100)).toFixed(2);
@@ -67,14 +67,14 @@ export default function PremiumBenefitsModal({ open, onOpenChange }) {
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-400 line-through">${basePrice.toFixed(2)}</span>
                   <span className="text-2xl font-bold text-green-600">${promoPrice}</span>
-                  <span className="text-sm text-gray-600">/month</span>
+                  <span className="text-sm text-gray-600">/year</span>
                 </div>
                 <p className="text-xs text-green-600 font-semibold mt-2">Limited time offer!</p>
               </>
             ) : (
               <div className="flex items-center gap-2">
                 <span className="text-2xl font-bold text-blue-900">${basePrice.toFixed(2)}</span>
-                <span className="text-sm text-gray-600">/month</span>
+                <span className="text-sm text-gray-600">/year</span>
               </div>
             )}
             <p className="text-xs text-blue-700 font-semibold mt-2">
