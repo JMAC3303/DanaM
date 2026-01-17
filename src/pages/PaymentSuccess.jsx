@@ -15,19 +15,15 @@ export default function PaymentSuccess() {
   useEffect(() => {
     const verifySession = async () => {
       try {
-        // Stripe redirects with session_id in query params (?session_id=...)
-        // This page calls verifyCheckoutSession backend function via base44.functions.invoke()
-        // which automatically injects Base44-App-Id header
         const sessionId = searchParams.get('session_id');
         
+        // If no session_id, this is a free subscription (directly activated)
         if (!sessionId) {
-          setStatus('error');
-          setError('No session ID found');
+          setStatus('success');
           return;
         }
 
-        // Use base44.functions.invoke() to send POST request with sessionId in body
-        // This automatically injects Base44-App-Id header
+        // Otherwise verify Stripe session
         const { data } = await base44.functions.invoke('verifyCheckoutSession', {
           sessionId,
         });

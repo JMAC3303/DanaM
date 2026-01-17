@@ -297,7 +297,7 @@ export default function AccountSettings() {
                     <span className="font-semibold">Subscription Status:</span> Active
                   </p>
                   <p className="text-sm text-gray-600">
-                    <span className="font-semibold">Plan Type:</span> {subscription.plan_type === 'premium' ? 'Premium Monthly' : 'Organizational'}
+                    <span className="font-semibold">Plan Type:</span> {subscription.plan_type === 'premium' ? 'Premium Annual' : 'Organizational'}
                   </p>
                   <p className="text-sm text-gray-600">
                     <span className="font-semibold">Next Billing Date:</span> {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : 'Loading...'}
