@@ -10,6 +10,30 @@ Deno.serve(async (req) => {
     }
 
     const { subscriptionId } = await req.json();
+
+    // Check if this is a free subscription (doesn't need Stripe cancellation)
+    if (subscriptionId.startsWith('free_')) {
+      // Find and cancel the subscription in our database only
+      const dbSubscriptions = await base44.asServiceRole.entities.Subscription.filter(
+        { stripe_subscription_id: subscriptionId },
+        '',
+        1
+      );
+
+      if (dbSubscriptions && dbSubscriptions.length > 0) {
+        await base44.asServiceRole.entities.Subscription.update(
+          dbSubscriptions[0].id,
+          { status: 'cancelled' }
+        );
+      }
+
+      return Response.json({
+        success: true,
+        message: 'Subscription cancelled successfully',
+      });
+    }
+
+    // For Stripe subscriptions, proceed with Stripe API cancellation
     const stripeKey = Deno.env.get('STRIPE_SECRET_KEY');
 
     if (!stripeKey) {
