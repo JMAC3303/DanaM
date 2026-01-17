@@ -16,7 +16,7 @@ export default function Checkout() {
   const [discountAmount, setDiscountAmount] = useState(0);
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
 
-  const monthlyPrice = 9.99;
+  const basePrice = 99;
 
   const { data: currentUser, isLoading: userLoading } = useQuery({
     queryKey: ['current-user-checkout'],
@@ -67,11 +67,11 @@ export default function Checkout() {
       
       let discount = 0;
       if (coupon.discount_type === 'percent') {
-        discount = (monthlyPrice * coupon.discount_value) / 100;
+        discount = (basePrice * coupon.discount_value) / 100;
       } else {
         discount = coupon.discount_value;
       }
-      setDiscountAmount(Math.min(discount, monthlyPrice));
+      setDiscountAmount(Math.min(discount, basePrice));
       toast.success('Coupon applied successfully!');
       setCouponCode('');
     },
@@ -152,14 +152,14 @@ export default function Checkout() {
     );
   }
 
-  const finalPrice = Math.max(monthlyPrice - discountAmount, 0);
+  const finalPrice = Math.max(basePrice - discountAmount, 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Upgrade to Premium</h1>
-          <p className="text-gray-600">Start your monthly subscription today</p>
+          <p className="text-gray-600">Start your annual subscription today</p>
         </div>
 
         <Card className="shadow-lg border-2 border-[#1e3a5f]">
@@ -170,8 +170,8 @@ export default function Checkout() {
             <div className="border-t pt-6">
               <div className="space-y-4">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Premium Plan (Monthly)</span>
-                  <span className="font-semibold">${monthlyPrice.toFixed(2)}</span>
+                  <span className="text-gray-600">Premium Plan (Annual)</span>
+                  <span className="font-semibold">${basePrice.toFixed(2)}</span>
                 </div>
                 {appliedCoupon && (
                   <div className="flex justify-between text-green-600">
@@ -180,7 +180,7 @@ export default function Checkout() {
                   </div>
                 )}
                 <div className="border-t pt-4 flex justify-between text-lg font-bold">
-                  <span>Total (Monthly)</span>
+                  <span>Total (Annual)</span>
                   <span>${finalPrice.toFixed(2)}</span>
                 </div>
               </div>
