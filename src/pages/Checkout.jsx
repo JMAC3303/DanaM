@@ -103,17 +103,30 @@ export default function Checkout() {
 
     setIsCheckoutLoading(true);
     try {
-      const response = await base44.functions.invoke('createCheckoutSession', {
-        couponCode: appliedCoupon?.code || null,
-        planType: 'premium'
-      });
-
-      if (response.data.url) {
-        window.location.href = response.data.url;
-      } else if (response.data.error) {
-        toast.error(response.data.error);
+      // If final price is $0, create free subscription directly
+      if (finalPrice === 0) {
+        const response = await base44.functions.invoke('createFreeSubscription');
+        
+        if (response.data.success) {
+          toast.success('Welcome to Premium!');
+          navigate(createPageUrl('PaymentSuccess'));
+        } else {
+          toast.error(response.data.error || 'Failed to activate subscription');
+        }
       } else {
-        toast.error('Failed to start checkout');
+        // Otherwise, go through Stripe checkout
+        const response = await base44.functions.invoke('createCheckoutSession', {
+          couponCode: appliedCoupon?.code || null,
+          planType: 'premium'
+        });
+
+        if (response.data.url) {
+          window.location.href = response.data.url;
+        } else if (response.data.error) {
+          toast.error(response.data.error);
+        } else {
+          toast.error('Failed to start checkout');
+        }
       }
     } catch (error) {
       console.error('Checkout error:', error);
