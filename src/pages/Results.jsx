@@ -198,6 +198,8 @@ export default function Results() {
             </AlertDialogTitle>
             <AlertDialogDescription>
               Your Divine Design Assessment report has been sent to {currentUser?.email}. Check your inbox to review your results.
+              <br /><br />
+              <strong>Note:</strong> If you don't see the email, please check your spam or junk folder.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
