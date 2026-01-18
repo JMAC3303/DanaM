@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Loader2, Download, Mail, Home, BookOpen, AlertTriangle, Compass, Users, Check, ChevronDown, ChevronUp, Save, Lock } from 'lucide-react';
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { createPageUrl } from '@/utils';
 import { Textarea } from '@/components/ui/textarea';
 import CompassVisualization from '@/components/assessment/CompassVisualization';
@@ -23,6 +24,7 @@ export default function Results() {
   const [showCommunicationTips, setShowCommunicationTips] = useState(false);
   const [notes, setNotes] = useState('');
   const [notesChanged, setNotesChanged] = useState(false);
+  const [showEmailSentDialog, setShowEmailSentDialog] = useState(false);
   
   const { data: currentUser } = useQuery({
     queryKey: ['current-user'],
@@ -67,7 +69,7 @@ export default function Results() {
       });
     },
     onSuccess: () => {
-      toast.success('Report sent to your email!');
+      setShowEmailSentDialog(true);
     },
     onError: () => {
       toast.error('Failed to send email. Please try again.');
@@ -186,6 +188,25 @@ export default function Results() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-12 px-4">
       <NamePrompt open={showNamePrompt} onComplete={() => setShowNamePrompt(false)} />
+      
+      <AlertDialog open={showEmailSentDialog} onOpenChange={setShowEmailSentDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Mail className="w-5 h-5 text-green-600" />
+              Email Sent Successfully!
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Your Divine Design Assessment report has been sent to {currentUser?.email}. Check your inbox to review your results.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction className="bg-blue-600 hover:bg-blue-700">
+              Got it
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       
       <div className="max-w-7xl mx-auto">
         {/* Header */}
