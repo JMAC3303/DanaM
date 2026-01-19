@@ -32,7 +32,7 @@ export default function AdminMarketingEmails() {
   const { data: marketingEmails, isLoading } = useQuery({
     queryKey: ['marketing-emails'],
     queryFn: async () => {
-      const emails = await base44.asServiceRole.entities.MarketingEmail.list('-created_date', 100);
+      const emails = await base44.entities.MarketingEmail.list('-created_date', 100);
       return emails || [];
     }
   });
@@ -40,7 +40,7 @@ export default function AdminMarketingEmails() {
   const createEmailMutation = useMutation({
     mutationFn: async (data) => {
       console.log('Creating marketing email with data:', data);
-      const result = await base44.asServiceRole.entities.MarketingEmail.create(data);
+      const result = await base44.entities.MarketingEmail.create(data);
       console.log('Created marketing email:', result);
       return result;
     },
@@ -59,7 +59,7 @@ export default function AdminMarketingEmails() {
 
   const updateEmailMutation = useMutation({
     mutationFn: async ({ id, data }) => {
-      return await base44.asServiceRole.entities.MarketingEmail.update(id, data);
+      return await base44.entities.MarketingEmail.update(id, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['marketing-emails'] });
@@ -72,7 +72,7 @@ export default function AdminMarketingEmails() {
 
   const deleteEmailMutation = useMutation({
     mutationFn: async (id) => {
-      return await base44.asServiceRole.entities.MarketingEmail.delete(id);
+      return await base44.entities.MarketingEmail.delete(id);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['marketing-emails'] });
