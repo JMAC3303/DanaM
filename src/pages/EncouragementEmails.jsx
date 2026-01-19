@@ -13,11 +13,23 @@ export default function EncouragementEmails() {
 
   const { data: sentEmails, isLoading } = useQuery({
     queryKey: ['sent-emails', user?.email],
-    queryFn: () => base44.entities.SentEmail.filter(
-      { user_email: user.email },
-      '-sent_at',
-      100
-    ),
+    queryFn: async () => {
+      const emails = await base44.entities.SentEmail.filter(
+        { user_email: user.email },
+        '-sent_at',
+        100
+      );
+      // Remove duplicates based on campaign_id
+      const uniqueEmails = [];
+      const seenCampaignIds = new Set();
+      for (const email of emails) {
+        if (!seenCampaignIds.has(email.campaign_id)) {
+          seenCampaignIds.add(email.campaign_id);
+          uniqueEmails.push(email);
+        }
+      }
+      return uniqueEmails;
+    },
     enabled: !!user
   });
 
@@ -66,7 +78,11 @@ export default function EncouragementEmails() {
                 <CardContent>
                   <div 
                     className="prose prose-sm max-w-none [&>p]:mb-4 [&>p:last-child]:mb-0"
-                    dangerouslySetInnerHTML={{ __html: email.body }}
+                    dangerouslySetInnerHTML={{ 
+                      __html: email.body
+                        .replace(/{{user_name}}/g, user?.full_name?.split(' ')[0] || 'Friend')
+                        .replace(/{{app_url}}/g, window.location.origin)
+                    }}
                   />
                 </CardContent>
               </Card>
