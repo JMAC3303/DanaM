@@ -171,19 +171,22 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
       return;
     }
 
-    const now = new Date();
-    const scheduledTime = sendImmediately 
-      ? now.toISOString() 
-      : formData.scheduled_for;
+    let scheduledTime = null;
+    if (sendImmediately) {
+      scheduledTime = new Date().toISOString();
+    } else if (formData.scheduled_for) {
+      scheduledTime = new Date(formData.scheduled_for).toISOString();
+    }
 
     const emailData = {
       subject: formData.subject,
       body: formData.body,
       target_tags: formData.target_tags,
-      scheduled_for: scheduledTime || undefined,
+      scheduled_for: scheduledTime,
       status: scheduledTime ? 'scheduled' : 'draft'
     };
 
+    console.log('Creating email:', emailData);
     createEmailMutation.mutate(emailData);
   };
 
