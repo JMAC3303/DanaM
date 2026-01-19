@@ -39,15 +39,20 @@ export default function AdminMarketingEmails() {
 
   const createEmailMutation = useMutation({
     mutationFn: async (data) => {
-      return await base44.asServiceRole.entities.MarketingEmail.create(data);
+      console.log('Creating marketing email with data:', data);
+      const result = await base44.asServiceRole.entities.MarketingEmail.create(data);
+      console.log('Created marketing email:', result);
+      return result;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      console.log('Success creating email:', data);
       queryClient.invalidateQueries({ queryKey: ['marketing-emails'] });
       setIsDialogOpen(false);
       resetForm();
       toast.success('Marketing email created successfully');
     },
     onError: (error) => {
+      console.error('Error creating email:', error);
       toast.error('Failed to create email: ' + error.message);
     }
   });
