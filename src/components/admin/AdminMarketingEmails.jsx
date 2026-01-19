@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Mail, Calendar, Sparkles, Trash2, Send, X, Eye } from 'lucide-react';
+import { Loader2, Plus, Mail, Calendar, Sparkles, Trash2, Send, X, Eye, TestTube } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -19,6 +19,7 @@ export default function AdminMarketingEmails() {
   const [isAiGenerating, setIsAiGenerating] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
   const [previewEmail, setPreviewEmail] = useState(null);
+  const [isSendingTest, setIsSendingTest] = useState(false);
   
   const [formData, setFormData] = useState({
     subject: '',
@@ -159,6 +160,18 @@ Return the response as JSON with "subject" and "body" fields. The body should us
     });
   };
 
+  const handleSendTest = async (subject, body) => {
+    setIsSendingTest(true);
+    try {
+      await base44.functions.invoke('sendTestMarketingEmail', { subject, body });
+      toast.success('Test email sent to your inbox!');
+    } catch (error) {
+      toast.error('Failed to send test email: ' + error.message);
+    } finally {
+      setIsSendingTest(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -279,6 +292,23 @@ Return the response as JSON with "subject" and "body" fields. The body should us
                       <Eye className="w-4 h-4 mr-2" />
                       Preview
                     </Button>
+                    <Button 
+                      variant="outline"
+                      onClick={() => handleSendTest(formData.subject, formData.body)}
+                      disabled={!formData.subject || !formData.body || isSendingTest}
+                    >
+                      {isSendingTest ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          <TestTube className="w-4 h-4 mr-2" />
+                          Send Test
+                        </>
+                      )}
+                    </Button>
                     <Button onClick={handleSubmit} disabled={createEmailMutation.isPending}>
                       {createEmailMutation.isPending ? (
                         <>
@@ -350,6 +380,15 @@ Return the response as JSON with "subject" and "body" fields. The body should us
                         >
                           <Eye className="w-4 h-4 mr-1" />
                           Preview
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleSendTest(email.subject, email.body)}
+                          disabled={isSendingTest}
+                        >
+                          <TestTube className="w-4 h-4 mr-1" />
+                          Test
                         </Button>
                         {email.status === 'scheduled' && (
                           <Button
