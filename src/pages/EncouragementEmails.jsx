@@ -81,6 +81,7 @@ export default function EncouragementEmails() {
                     dangerouslySetInnerHTML={{ 
                       __html: email.body
                         .replace(/{{user_name}}/g, user?.full_name?.split(' ')[0] || 'Friend')
+                        .replace(/{{name}}/g, user?.full_name?.split(' ')[0] || 'Friend')
                         .replace(/{{app_url}}/g, window.location.origin)
                     }}
                   />
