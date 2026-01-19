@@ -57,10 +57,18 @@ Deno.serve(async (req) => {
         // Send emails to all recipients
         for (const recipient of recipients) {
           try {
+            // Replace placeholders with actual values
+            const appUrl = Deno.env.get('APP_URL') || 'https://app.base44.com';
+            const firstName = recipient.full_name?.split(' ')[0] || 'Friend';
+            
+            const personalizedBody = email.body
+              .replace(/\{\{app_url\}\}/g, appUrl)
+              .replace(/\{\{first_name\}\}/g, firstName);
+            
             await base44.integrations.Core.SendEmail({
               to: recipient.email,
               subject: email.subject,
-              body: email.body
+              body: personalizedBody
             });
             sentCount++;
           } catch (error) {

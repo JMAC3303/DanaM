@@ -15,11 +15,19 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Subject and body are required' }, { status: 400 });
     }
 
+    // Replace placeholders with test values
+    const appUrl = Deno.env.get('APP_URL') || 'https://app.base44.com';
+    const firstName = user.full_name?.split(' ')[0] || 'Admin';
+    
+    const personalizedBody = body
+      .replace(/\{\{app_url\}\}/g, appUrl)
+      .replace(/\{\{first_name\}\}/g, firstName);
+
     // Send test email to the admin user
     await base44.integrations.Core.SendEmail({
       to: user.email,
       subject: `[TEST] ${subject}`,
-      body: body
+      body: personalizedBody
     });
 
     return Response.json({ 

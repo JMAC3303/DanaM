@@ -87,15 +87,50 @@ export default function AdminMarketingEmails() {
     setIsAiGenerating(true);
     try {
       const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a professional email marketing copywriter. Create a compelling marketing email based on this request: ${aiPrompt}
+        prompt: `You are a professional email marketing copywriter for Calling Navigator, a spiritual development platform.
 
-Generate a professional, engaging email with:
-- An attention-grabbing subject line
-- Well-structured HTML email body with proper formatting
-- Clear call-to-action
-- Professional tone appropriate for a spiritual development/calling discovery app
+ABOUT CALLING NAVIGATOR:
+Calling Navigator helps Christians discover their God-given calling through a Divine Design Assessment based on 9 spiritual callings. Users take a 72-question assessment that reveals their top callings, receive personalized reports with scripture, strengths, growth areas, and connection to biblical heroes.
 
-Return the response as JSON with "subject" and "body" fields. The body should use HTML formatting (paragraphs, headings, links, etc.).`,
+FEATURES & USER TYPES:
+Free Users:
+- Take the Divine Design Assessment (1 total)
+- Basic assessment results report
+- Personal notes and journaling
+
+Premium Users ($99/year):
+- Retake assessment every 6 months (or anytime if not relaxed)
+- Weekly encouragement emails (52-week series personalized to their calling)
+- Premium content and resources
+- Priority support
+
+APP STRUCTURE:
+- Assessment: 72-question Divine Design Assessment
+- Dashboard: View results, calling overview, scripture, strengths, growth areas
+- Results Report: Detailed personalized calling report
+- Account Settings: Manage profile and email preferences
+
+VALID LINKS (use these real URLs):
+- Home/Assessment: {{app_url}}/Assessment
+- Dashboard: {{app_url}}/Dashboard
+- Pricing: {{app_url}}/Pricing
+- Account Settings: {{app_url}}/AccountSettings
+
+USER REQUEST: ${aiPrompt}
+
+Generate a compelling marketing email with:
+- Attention-grabbing subject line
+- Professional HTML email body with proper formatting
+- Address the user personally (use first name placeholders like "Hi {{first_name}}")
+- Include ONLY real, working links from the list above (use {{app_url}} placeholder)
+- Clear call-to-action buttons
+- Warm, encouraging tone appropriate for Christian spiritual development
+- MUST end with this exact signature:
+
+Grace & Peace,
+The Calling Navigator Team
+
+Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, headings, styled buttons for CTAs).`,
         response_json_schema: {
           type: "object",
           properties: {
