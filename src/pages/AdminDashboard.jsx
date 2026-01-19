@@ -13,6 +13,7 @@ import AdminAnalytics from '@/components/admin/AdminAnalytics';
 import AdminContent from '@/components/admin/AdminContent';
 import AdminCoupons from '@/components/admin/AdminCoupons';
 import AdminKickoffEmails from '@/components/admin/AdminKickoffEmails';
+import AdminEmailLogs from '@/components/admin/AdminEmailLogs';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -61,7 +62,7 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs defaultValue="analytics" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-6 gap-2 p-2 bg-white rounded-lg border shadow-sm h-auto">
+          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-7 gap-2 p-2 bg-white rounded-lg border shadow-sm h-auto">
             <TabsTrigger value="analytics" className="flex items-center gap-2 py-3 data-[state=active]:bg-emerald-500 data-[state=active]:text-white">
               <TrendingUp className="w-4 h-4" />
               <span className="hidden sm:inline">Analytics</span>
@@ -89,6 +90,10 @@ export default function AdminDashboard() {
             <TabsTrigger value="coupons" className="flex items-center gap-2 py-3 data-[state=active]:bg-indigo-500 data-[state=active]:text-white">
               <Tag className="w-4 h-4" />
               <span className="hidden sm:inline">Coupons</span>
+            </TabsTrigger>
+            <TabsTrigger value="logs" className="flex items-center gap-2 py-3 data-[state=active]:bg-teal-500 data-[state=active]:text-white">
+              <Mail className="w-4 h-4" />
+              <span className="hidden sm:inline">Email Logs</span>
             </TabsTrigger>
           </TabsList>
 
@@ -118,6 +123,10 @@ export default function AdminDashboard() {
 
           <TabsContent value="coupons">
             <AdminCoupons />
+          </TabsContent>
+
+          <TabsContent value="logs">
+            <AdminEmailLogs />
           </TabsContent>
         </Tabs>
       </div>
