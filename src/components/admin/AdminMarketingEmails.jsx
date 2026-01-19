@@ -20,6 +20,7 @@ export default function AdminMarketingEmails() {
   const [aiPrompt, setAiPrompt] = useState('');
   const [previewEmail, setPreviewEmail] = useState(null);
   const [isSendingTest, setIsSendingTest] = useState(false);
+  const [editingEmail, setEditingEmail] = useState(null);
   
   const [formData, setFormData] = useState({
     subject: '',
@@ -63,6 +64,8 @@ export default function AdminMarketingEmails() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['marketing-emails'] });
+      setIsDialogOpen(false);
+      resetForm();
       toast.success('Email updated successfully');
     },
     onError: (error) => {
@@ -168,6 +171,7 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
       status: 'draft'
     });
     setAiPrompt('');
+    setEditingEmail(null);
   };
 
   const handleSubmit = (sendImmediately = false) => {
@@ -191,8 +195,23 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
       status: scheduledTime ? 'scheduled' : 'draft'
     };
 
-    console.log('Creating email:', emailData);
-    createEmailMutation.mutate(emailData);
+    if (editingEmail) {
+      updateEmailMutation.mutate({ id: editingEmail.id, data: emailData });
+    } else {
+      createEmailMutation.mutate(emailData);
+    }
+  };
+
+  const handleEditDraft = (email) => {
+    setEditingEmail(email);
+    setFormData({
+      subject: email.subject,
+      body: email.body,
+      target_tags: email.target_tags || [],
+      scheduled_for: email.scheduled_for ? new Date(email.scheduled_for).toISOString().slice(0, 16) : '',
+      status: email.status
+    });
+    setIsDialogOpen(true);
   };
 
   const handleTagToggle = (tag) => {
@@ -249,7 +268,7 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
               </DialogTrigger>
               <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>Create Marketing Email</DialogTitle>
+                  <DialogTitle>{editingEmail ? 'Edit Marketing Email' : 'Create Marketing Email'}</DialogTitle>
                 </DialogHeader>
 
                 <div className="space-y-4">
@@ -362,10 +381,10 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                     </Button>
                     <Button 
                       onClick={() => handleSubmit(true)} 
-                      disabled={createEmailMutation.isPending}
+                      disabled={createEmailMutation.isPending || updateEmailMutation.isPending}
                       className="bg-green-600 hover:bg-green-700"
                     >
-                      {createEmailMutation.isPending ? (
+                      {(createEmailMutation.isPending || updateEmailMutation.isPending) ? (
                         <>
                           <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                           Sending...
@@ -377,8 +396,8 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                         </>
                       )}
                     </Button>
-                    <Button onClick={() => handleSubmit(false)} disabled={createEmailMutation.isPending}>
-                      {createEmailMutation.isPending ? (
+                    <Button onClick={() => handleSubmit(false)} disabled={createEmailMutation.isPending || updateEmailMutation.isPending}>
+                      {(createEmailMutation.isPending || updateEmailMutation.isPending) ? (
                         <>
                           <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                           Saving...
@@ -386,7 +405,7 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                       ) : (
                         <>
                           <Calendar className="w-4 h-4 mr-2" />
-                          {formData.scheduled_for ? 'Schedule Email' : 'Save as Draft'}
+                          {editingEmail ? 'Update' : (formData.scheduled_for ? 'Schedule Email' : 'Save as Draft')}
                         </>
                       )}
                     </Button>
@@ -475,13 +494,22 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                           </Button>
                         )}
                         {email.status === 'draft' && (
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => deleteEmailMutation.mutate(email.id)}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
+                          <>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleEditDraft(email)}
+                            >
+                              Edit
+                            </Button>
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              onClick={() => deleteEmailMutation.mutate(email.id)}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </>
                         )}
                       </div>
                     </div>
