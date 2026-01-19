@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Mail, Calendar, Sparkles, Trash2, Send, X } from 'lucide-react';
+import { Loader2, Plus, Mail, Calendar, Sparkles, Trash2, Send, X, Eye } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -18,6 +18,7 @@ export default function AdminMarketingEmails() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isAiGenerating, setIsAiGenerating] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
+  const [previewEmail, setPreviewEmail] = useState(null);
   
   const [formData, setFormData] = useState({
     subject: '',
@@ -270,6 +271,14 @@ Return the response as JSON with "subject" and "body" fields. The body should us
                   </div>
 
                   <div className="flex gap-3 pt-4">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setPreviewEmail({ subject: formData.subject, body: formData.body })}
+                      disabled={!formData.subject || !formData.body}
+                    >
+                      <Eye className="w-4 h-4 mr-2" />
+                      Preview
+                    </Button>
                     <Button onClick={handleSubmit} disabled={createEmailMutation.isPending}>
                       {createEmailMutation.isPending ? (
                         <>
@@ -334,6 +343,14 @@ Return the response as JSON with "subject" and "body" fields. The body should us
                         )}
                       </div>
                       <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setPreviewEmail(email)}
+                        >
+                          <Eye className="w-4 h-4 mr-1" />
+                          Preview
+                        </Button>
                         {email.status === 'scheduled' && (
                           <Button
                             variant="outline"
@@ -373,6 +390,29 @@ Return the response as JSON with "subject" and "body" fields. The body should us
           </div>
         </CardContent>
       </Card>
+
+      {/* Preview Dialog */}
+      <Dialog open={!!previewEmail} onOpenChange={() => setPreviewEmail(null)}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Email Preview</DialogTitle>
+          </DialogHeader>
+          {previewEmail && (
+            <div className="space-y-4">
+              <div>
+                <Label className="text-gray-600">Subject:</Label>
+                <p className="font-semibold text-lg">{previewEmail.subject}</p>
+              </div>
+              <div className="border-t pt-4">
+                <div 
+                  className="prose prose-sm max-w-none p-6 bg-white rounded border"
+                  dangerouslySetInnerHTML={{ __html: previewEmail.body }}
+                />
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
