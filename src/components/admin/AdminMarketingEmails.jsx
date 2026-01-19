@@ -165,15 +165,23 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
     setAiPrompt('');
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (sendImmediately = false) => {
     if (!formData.subject || !formData.body || formData.target_tags.length === 0) {
       toast.error('Please fill in subject, body, and select at least one target tag');
       return;
     }
 
+    const now = new Date();
+    const scheduledTime = sendImmediately 
+      ? now.toISOString() 
+      : formData.scheduled_for;
+
     const emailData = {
-      ...formData,
-      status: formData.scheduled_for ? 'scheduled' : 'draft'
+      subject: formData.subject,
+      body: formData.body,
+      target_tags: formData.target_tags,
+      scheduled_for: scheduledTime || undefined,
+      status: scheduledTime ? 'scheduled' : 'draft'
     };
 
     createEmailMutation.mutate(emailData);
@@ -318,7 +326,7 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                     <p className="text-xs text-gray-500 mt-1">Leave empty to save as draft</p>
                   </div>
 
-                  <div className="flex gap-3 pt-4">
+                  <div className="flex gap-3 pt-4 flex-wrap">
                     <Button 
                       variant="outline" 
                       onClick={() => setPreviewEmail({ subject: formData.subject, body: formData.body })}
@@ -344,15 +352,32 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                         </>
                       )}
                     </Button>
-                    <Button onClick={handleSubmit} disabled={createEmailMutation.isPending}>
+                    <Button 
+                      onClick={() => handleSubmit(true)} 
+                      disabled={createEmailMutation.isPending}
+                      className="bg-green-600 hover:bg-green-700"
+                    >
                       {createEmailMutation.isPending ? (
                         <>
                           <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          Creating...
+                          Sending...
                         </>
                       ) : (
                         <>
                           <Send className="w-4 h-4 mr-2" />
+                          Send Immediately
+                        </>
+                      )}
+                    </Button>
+                    <Button onClick={() => handleSubmit(false)} disabled={createEmailMutation.isPending}>
+                      {createEmailMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Saving...
+                        </>
+                      ) : (
+                        <>
+                          <Calendar className="w-4 h-4 mr-2" />
                           {formData.scheduled_for ? 'Schedule Email' : 'Save as Draft'}
                         </>
                       )}
@@ -403,7 +428,13 @@ Return JSON with "subject" and "body" fields. Use HTML in body (paragraphs, head
                         {email.scheduled_for && (
                           <div className="flex items-center gap-2 text-sm text-gray-500">
                             <Calendar className="w-4 h-4" />
-                            {email.status === 'sent' ? 'Sent' : 'Scheduled for'}: {format(new Date(email.scheduled_for), 'PPp')}
+                            {email.status === 'sent' ? 'Sent at' : 'Scheduled for'}: {format(new Date(email.scheduled_for), 'PPp')}
+                          </div>
+                        )}
+                        {email.sent_at && (
+                          <div className="flex items-center gap-2 text-sm text-green-600 mt-1">
+                            <Calendar className="w-4 h-4" />
+                            Sent at: {format(new Date(email.sent_at), 'PPp')}
                           </div>
                         )}
                       </div>
