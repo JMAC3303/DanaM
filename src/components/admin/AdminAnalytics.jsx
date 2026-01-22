@@ -89,16 +89,11 @@ export default function AdminAnalytics() {
   const activeSubscriptions = paidSubscriptions.length;
   const completedAssessments = assessments?.filter(a => a.status === 'completed').length || 0;
   
-  // Calculate revenue: $99/year for premium, price varies for organizational
+  // Calculate revenue: Use actual amount paid (with discounts), fallback to $99
   const calculateRevenue = () => {
     return filteredPaidSubs.reduce((total, sub) => {
-      if (sub.plan_type === 'premium') {
-        return total + 99; // $99/year
-      } else if (sub.plan_type === 'organizational') {
-        // Could calculate based on seats, but for now use $99 baseline
-        return total + 99;
-      }
-      return total;
+      // Use actual amount paid if available, otherwise default to $99
+      return total + (sub.amount_paid || 99);
     }, 0);
   };
 
@@ -332,7 +327,9 @@ export default function AdminAnalytics() {
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        {sub.plan_type === 'premium' || sub.plan_type === 'organizational' ? '$99' : '$0'}
+                        {sub.plan_type === 'premium' || sub.plan_type === 'organizational' 
+                          ? `$${sub.amount_paid || 99}` 
+                          : '$0'}
                       </td>
                       <td className="py-3 px-4">
                         {sub.current_period_start ? format(new Date(sub.current_period_start), 'MMM d, yyyy') : '-'}
