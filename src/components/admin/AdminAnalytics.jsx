@@ -53,9 +53,10 @@ export default function AdminAnalytics() {
     return true; // 'all'
   };
 
-  // Only count premium/organizational subscriptions, not free
+  // Only count premium/organizational subscriptions that are truly active (not cancelled or pending cancellation)
   const paidSubscriptions = (subscriptions || []).filter(s => 
     s.status === 'active' && 
+    !s.cancel_at_period_end &&
     s.plan_type !== 'free' && 
     (s.plan_type === 'premium' || s.plan_type === 'organizational')
   );
