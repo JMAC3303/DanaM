@@ -1,11 +1,15 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, Users, DollarSign, TrendingUp, UserPlus } from 'lucide-react';
+import { Loader2, Users, DollarSign, TrendingUp, UserPlus, Calendar } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { startOfMonth, endOfMonth, startOfYear, endOfYear, isWithinInterval, parseISO } from 'date-fns';
 
 export default function AdminAnalytics() {
+  const [dateFilter, setDateFilter] = useState('all');
+
   const { data: users, isLoading: loadingUsers } = useQuery({
     queryKey: ['admin-users'],
     queryFn: () => base44.entities.User.list()
@@ -29,10 +33,53 @@ export default function AdminAnalytics() {
     );
   }
 
+  const now = new Date();
+  const monthStart = startOfMonth(now);
+  const monthEnd = endOfMonth(now);
+  const yearStart = startOfYear(now);
+  const yearEnd = endOfYear(now);
+
+  // Filter subscriptions based on date range
+  const filterSubscriptionsByDate = (sub) => {
+    if (!sub.current_period_start) return false;
+    
+    const subDate = parseISO(sub.current_period_start);
+    
+    if (dateFilter === 'month') {
+      return isWithinInterval(subDate, { start: monthStart, end: monthEnd });
+    } else if (dateFilter === 'year') {
+      return isWithinInterval(subDate, { start: yearStart, end: yearEnd });
+    }
+    return true; // 'all'
+  };
+
+  // Only count premium/organizational subscriptions, not free
+  const paidSubscriptions = (subscriptions || []).filter(s => 
+    s.status === 'active' && 
+    s.plan_type !== 'free' && 
+    (s.plan_type === 'premium' || s.plan_type === 'organizational')
+  );
+
+  const filteredPaidSubs = paidSubscriptions.filter(filterSubscriptionsByDate);
+
   const totalUsers = users?.length || 0;
-  const activeSubscriptions = subscriptions?.filter(s => s.status === 'active').length || 0;
+  const activeSubscriptions = paidSubscriptions.length;
   const completedAssessments = assessments?.filter(a => a.status === 'completed').length || 0;
-  const monthlyRevenue = activeSubscriptions * 9.99; // Simplified calculation
+  
+  // Calculate revenue: $99/year for premium, price varies for organizational
+  const calculateRevenue = () => {
+    return filteredPaidSubs.reduce((total, sub) => {
+      if (sub.plan_type === 'premium') {
+        return total + 99; // $99/year
+      } else if (sub.plan_type === 'organizational') {
+        // Could calculate based on seats, but for now use $99 baseline
+        return total + 99;
+      }
+      return total;
+    }, 0);
+  };
+
+  const totalRevenue = calculateRevenue();
 
   // Calculate calling distribution
   const callingDistribution = {};
@@ -50,6 +97,28 @@ export default function AdminAnalytics() {
 
   return (
     <div className="space-y-6">
+      {/* Date Filter */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Calendar className="w-5 h-5" />
+              Revenue Period
+            </CardTitle>
+            <Select value={dateFilter} onValueChange={setDateFilter}>
+              <SelectTrigger className="w-48">
+                <SelectValue placeholder="Select period" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Time</SelectItem>
+                <SelectItem value="month">This Month</SelectItem>
+                <SelectItem value="year">This Year</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardHeader>
+      </Card>
+
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
@@ -84,11 +153,14 @@ export default function AdminAnalytics() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Monthly Revenue</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">
+              {dateFilter === 'month' ? 'This Month Revenue' : dateFilter === 'year' ? 'This Year Revenue' : 'Total Revenue'}
+            </CardTitle>
             <DollarSign className="w-4 h-4 text-amber-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">${monthlyRevenue.toFixed(2)}</div>
+            <div className="text-3xl font-bold">${totalRevenue.toFixed(2)}</div>
+            <p className="text-xs text-gray-500 mt-1">{filteredPaidSubs.length} paid subscriptions</p>
           </CardContent>
         </Card>
       </div>
