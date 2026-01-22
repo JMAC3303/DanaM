@@ -93,7 +93,7 @@ export default function AdminAnalytics() {
   const calculateRevenue = () => {
     return filteredPaidSubs.reduce((total, sub) => {
       // Use actual amount paid if available, otherwise default to $99
-      return total + (sub.amount_paid || 99);
+      return total + (sub.amount_paid ?? 99);
     }, 0);
   };
 
@@ -328,7 +328,7 @@ export default function AdminAnalytics() {
                       </td>
                       <td className="py-3 px-4">
                         {sub.plan_type === 'premium' || sub.plan_type === 'organizational' 
-                          ? `$${sub.amount_paid || 99}` 
+                          ? `$${sub.amount_paid ?? 99}` 
                           : '$0'}
                       </td>
                       <td className="py-3 px-4">
