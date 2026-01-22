@@ -32,6 +32,21 @@ export default function AdminAnalytics() {
     queryFn: () => base44.entities.Assessment.list()
   });
 
+  const deleteSubscriptionsMutation = useMutation({
+    mutationFn: async (ids) => {
+      await Promise.all(ids.map(id => base44.entities.Subscription.delete(id)));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-subscriptions'] });
+      setSelectedSubscriptions([]);
+      setDeleteNote('');
+      toast.success('Subscriptions deleted successfully');
+    },
+    onError: (error) => {
+      toast.error('Failed to delete subscriptions: ' + error.message);
+    }
+  });
+
   if (loadingUsers || loadingSubs || loadingAssessments) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -102,21 +117,6 @@ export default function AdminAnalytics() {
     calling: `Calling ${calling}`,
     count
   }));
-
-  const deleteSubscriptionsMutation = useMutation({
-    mutationFn: async (ids) => {
-      await Promise.all(ids.map(id => base44.entities.Subscription.delete(id)));
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['admin-subscriptions'] });
-      setSelectedSubscriptions([]);
-      setDeleteNote('');
-      toast.success('Subscriptions deleted successfully');
-    },
-    onError: (error) => {
-      toast.error('Failed to delete subscriptions: ' + error.message);
-    }
-  });
 
   const handleSelectAll = (checked) => {
     if (checked) {
