@@ -46,28 +46,27 @@ Deno.serve(async (req) => {
 
         const user = users[0];
 
-        // Get user's latest completed assessment  
-        const assessments = await base44.asServiceRole.entities.Assessment.filter(
-          { created_by: user.email, status: 'completed' },
-          '-created_date',
-          1
+        // Get user's latest completed assessment (fetch all and filter in JS due to RLS)
+        const allAssessments = await base44.asServiceRole.entities.Assessment.list('-created_date', 1000);
+        const userAssessments = allAssessments.filter(a => 
+          a.created_by === user.email && a.status === 'completed'
         );
         
-        console.log(`Found ${assessments?.length || 0} completed assessments for ${user.email}`);
+        console.log(`Found ${userAssessments?.length || 0} completed assessments for ${user.email}`);
 
-        if (!assessments || assessments.length === 0) {
+        if (!userAssessments || userAssessments.length === 0) {
           console.log(`No assessment found for user ${user.email}`);
           failureCount++;
           continue;
         }
 
-        if (!assessments[0].results || !assessments[0].results.top_three || !assessments[0].results.top_three[0]) {
+        const assessment = userAssessments[0];
+        
+        if (!assessment.results || !assessment.results.top_three || !assessment.results.top_three[0]) {
           console.log(`Assessment found but no valid results for user ${user.email}`);
           failureCount++;
           continue;
         }
-
-        const assessment = assessments[0];
         const primaryCallingNumber = assessment.results.top_three[0];
 
         // Check if primary calling has changed - if so, reset to week 1
