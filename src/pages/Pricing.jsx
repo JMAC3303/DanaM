@@ -8,14 +8,39 @@ import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { createPageUrl } from '@/utils';
 import { toast } from 'sonner';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 export default function Pricing() {
   const navigate = useNavigate();
-
+  const [showAlreadyPremiumModal, setShowAlreadyPremiumModal] = useState(false);
 
   const { data: currentUser } = useQuery({
     queryKey: ['current-user-pricing'],
     queryFn: () => base44.auth.me().catch(() => null)
+  });
+
+  const { data: activeSubscription } = useQuery({
+    queryKey: ['active-subscription', currentUser?.id],
+    queryFn: async () => {
+      if (!currentUser) return null;
+      try {
+        const subs = await base44.entities.Subscription.filter(
+          { user_id: currentUser.id, status: 'active' },
+          '',
+          1
+        );
+        return subs?.[0] || null;
+      } catch (error) {
+        return null;
+      }
+    },
+    enabled: !!currentUser
   });
 
   const { data: activePromotion } = useQuery({
@@ -55,6 +80,8 @@ export default function Pricing() {
   const handleSelectPremium = () => {
     if (!currentUser) {
       base44.auth.redirectToLogin();
+    } else if (activeSubscription?.plan_type === 'premium' || currentUser?.role === 'admin') {
+      setShowAlreadyPremiumModal(true);
     } else {
       navigate(createPageUrl('Checkout'));
     }
@@ -217,6 +244,26 @@ export default function Pricing() {
             </div>
           </div>
         </div>
+
+        <Dialog open={showAlreadyPremiumModal} onOpenChange={setShowAlreadyPremiumModal}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>You're Already Premium!</DialogTitle>
+              <DialogDescription className="pt-4 space-y-3">
+                <p>Great news! You already have an active Premium subscription and have access to all Premium features.</p>
+                <p className="text-sm text-gray-600">Head to your Dashboard to explore your personalized results and weekly encouragement emails.</p>
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex justify-end gap-3 mt-4">
+              <Button variant="outline" onClick={() => setShowAlreadyPremiumModal(false)}>
+                Close
+              </Button>
+              <Button onClick={() => navigate(createPageUrl('Dashboard'))} className="bg-[#1e3a5f] hover:bg-[#2a4c6f]">
+                Go to Dashboard
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
