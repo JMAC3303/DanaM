@@ -43,14 +43,18 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Cancel the subscription at Stripe
+    // Cancel the subscription at period end (not immediately)
     const cancelResponse = await fetch(
       `https://api.stripe.com/v1/subscriptions/${subscriptionId}`,
       {
-        method: 'DELETE',
+        method: 'POST',
         headers: {
           Authorization: `Bearer ${stripeKey}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
+        body: new URLSearchParams({
+          cancel_at_period_end: 'true'
+        }).toString(),
       }
     );
 
@@ -75,7 +79,7 @@ Deno.serve(async (req) => {
     if (dbSubscriptions && dbSubscriptions.length > 0) {
       await base44.asServiceRole.entities.Subscription.update(
         dbSubscriptions[0].id,
-        { status: 'cancelled' }
+        { cancel_at_period_end: true }
       );
     }
 
