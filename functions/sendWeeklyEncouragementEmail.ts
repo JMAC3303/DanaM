@@ -51,8 +51,9 @@ Deno.serve(async (req) => {
         const primaryCallingNumber = assessment.results.top_three[0];
 
         // Get user's current email progress (default to week 1)
-        const currentWeek = user.current_email_week || 1;
-        const nextWeek = currentWeek > 52 ? 1 : currentWeek;
+        // If current_email_week is 0 or null, start at week 1
+        const currentWeek = user.current_email_week || 0;
+        const nextWeek = currentWeek === 0 ? 1 : (currentWeek > 52 ? 1 : currentWeek);
 
         console.log(`Processing user ${user.email} - Week ${nextWeek}, Calling: ${primaryCallingNumber}`);
 
