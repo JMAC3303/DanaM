@@ -70,10 +70,19 @@ Deno.serve(async (req) => {
         const assessment = assessments[0];
         const primaryCallingNumber = assessment.results.top_three[0];
 
-        // Get user's current email progress (default to week 1)
-        // If current_email_week is 0 or null, start at week 1
-        const currentWeek = user.current_email_week || 0;
-        const nextWeek = currentWeek === 0 ? 1 : (currentWeek > 52 ? 1 : currentWeek);
+        // Check if primary calling has changed - if so, reset to week 1
+        const lastPrimaryCalling = user.last_primary_calling;
+        let nextWeek;
+        
+        if (lastPrimaryCalling !== primaryCallingNumber) {
+          // Primary calling changed - reset to week 1
+          console.log(`Primary calling changed for ${user.email} from ${lastPrimaryCalling} to ${primaryCallingNumber}, resetting to week 1`);
+          nextWeek = 1;
+        } else {
+          // Same calling - continue from current week
+          const currentWeek = user.current_email_week || 0;
+          nextWeek = currentWeek === 0 ? 1 : (currentWeek > 52 ? 1 : currentWeek);
+        }
 
         console.log(`Processing user ${user.email} - Week ${nextWeek}, Calling: ${primaryCallingNumber}`);
 
@@ -114,11 +123,12 @@ Deno.serve(async (req) => {
           sent_at: new Date().toISOString()
         });
 
-        // Update user's email progress
+        // Update user's email progress and last primary calling
         const newWeek = nextWeek + 1;
         await base44.asServiceRole.entities.User.update(user.id, {
           current_email_week: newWeek > 52 ? 1 : newWeek,
-          last_email_sent_at: new Date().toISOString()
+          last_email_sent_at: new Date().toISOString(),
+          last_primary_calling: primaryCallingNumber
         });
 
         successCount++;
