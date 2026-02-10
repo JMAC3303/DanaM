@@ -53,8 +53,14 @@ Deno.serve(async (req) => {
           1
         );
 
-        if (!assessments || assessments.length === 0 || !assessments[0].results) {
+        if (!assessments || assessments.length === 0) {
           console.log(`No assessment found for user ${user.email}`);
+          failureCount++;
+          continue;
+        }
+
+        if (!assessments[0].results || !assessments[0].results.top_three || !assessments[0].results.top_three[0]) {
+          console.log(`Assessment found but no valid results for user ${user.email}`);
           failureCount++;
           continue;
         }
