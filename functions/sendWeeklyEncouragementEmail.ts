@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
 Deno.serve(async (req) => {
   try {
-    const base44 = createClientFromRequest(req, { requireAuth: false });
+    const base44 = createClientFromRequest(req);
 
     // Fetch all active premium subscriptions
     const subscriptions = await base44.asServiceRole.entities.Subscription.filter(
@@ -46,16 +46,24 @@ Deno.serve(async (req) => {
 
         const user = users[0];
 
-        // Get user's latest completed assessment (fetch all and filter in JS due to RLS)
-        const allAssessments = await base44.asServiceRole.entities.Assessment.list('-created_date', 1000);
-        console.log(`Total assessments fetched: ${allAssessments?.length || 0}`);
-        console.log(`Looking for assessments for user email: ${user.email}`);
+        // Get user's latest completed assessment using direct API call to bypass RLS
+        const assessmentResponse = await fetch(
+          `https://api.base44.com/apps/${Deno.env.get('BASE44_APP_ID')}/entities/Assessment/records?filters=${encodeURIComponent(JSON.stringify({ created_by: user.email, status: 'completed' }))}&sort=-created_date&limit=1`,
+          {
+            headers: {
+              'Authorization': `Bearer ${Deno.env.get('BASE44_SERVICE_ROLE_KEY')}`,
+              'Content-Type': 'application/json'
+            }
+          }
+        );
         
-        const userAssessments = allAssessments.filter(a => {
-          console.log(`Assessment created_by: ${a.created_by}, status: ${a.status}, match: ${a.created_by === user.email && a.status === 'completed'}`);
-          return a.created_by === user.email && a.status === 'completed';
-        });
+        if (!assessmentResponse.ok) {
+          console.log(`Failed to fetch assessments for ${user.email}: ${assessmentResponse.status}`);
+          failureCount++;
+          continue;
+        }
         
+        const userAssessments = await assessmentResponse.json();
         console.log(`Found ${userAssessments?.length || 0} completed assessments for ${user.email}`);
 
         if (!userAssessments || userAssessments.length === 0) {
