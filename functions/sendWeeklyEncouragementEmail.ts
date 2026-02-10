@@ -47,11 +47,13 @@ Deno.serve(async (req) => {
         const user = users[0];
 
         // Get user's latest completed assessment  
-        const assessments = await base44.asServiceRole.entities.Assessment.filter(
-          { created_by: user.email, status: 'completed' },
+        const allAssessments = await base44.asServiceRole.entities.Assessment.filter(
+          { status: 'completed' },
           '-created_date',
-          1
+          1000
         );
+        
+        const assessments = allAssessments.filter(a => a.created_by === user.email);
         
         console.log(`Found ${assessments?.length || 0} completed assessments for ${user.email}`);
 
