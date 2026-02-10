@@ -42,6 +42,7 @@ Deno.serve(async (req) => {
         );
 
         if (!assessments || assessments.length === 0 || !assessments[0].results) {
+          console.log(`No assessment found for user ${user.email}`);
           failureCount++;
           continue;
         }
@@ -52,6 +53,8 @@ Deno.serve(async (req) => {
         // Get user's current email progress (default to week 1)
         const currentWeek = user.current_email_week || 1;
         const nextWeek = currentWeek > 52 ? 1 : currentWeek;
+
+        console.log(`Processing user ${user.email} - Week ${nextWeek}, Calling: ${primaryCallingNumber}`);
 
         // Get the email campaign for this calling and week
         const campaigns = await base44.asServiceRole.entities.EmailCampaign.filter(
@@ -65,6 +68,7 @@ Deno.serve(async (req) => {
         );
 
         if (!campaigns || campaigns.length === 0) {
+          console.log(`No campaign found for calling ${primaryCallingNumber}, week ${nextWeek}`);
           failureCount++;
           continue;
         }
