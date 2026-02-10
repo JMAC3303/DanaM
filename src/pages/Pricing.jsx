@@ -87,6 +87,15 @@ export default function Pricing() {
     }
   };
 
+  // Determine user's current plan
+  const currentPlan = useMemo(() => {
+    if (!currentUser) return null;
+    if (activeSubscription?.plan_type === 'premium' || currentUser?.role === 'admin') {
+      return 'Premium';
+    }
+    return 'Free';
+  }, [currentUser, activeSubscription]);
+
   const plans = [
     {
       name: 'Free',
@@ -162,17 +171,30 @@ export default function Pricing() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {plans.map((plan, idx) => (
-            <div
-              key={idx}
-              className={`relative ${plan.highlight ? 'md:scale-105' : ''}`}
-            >
-              {plan.highlight && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#1e3a5f] text-white px-4 py-1 rounded-full text-sm font-semibold">
-                  Most Popular
-                </div>
-              )}
-              <Card className={`h-full flex flex-col ${plan.highlight ? 'border-[#1e3a5f] border-2 shadow-xl' : 'border-gray-200'}`}>
+          {plans.map((plan, idx) => {
+            const isCurrentPlan = currentPlan === plan.name;
+            return (
+              <div
+                key={idx}
+                className={`relative ${plan.highlight ? 'md:scale-105' : ''}`}
+              >
+                {plan.highlight && !isCurrentPlan && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#1e3a5f] text-white px-4 py-1 rounded-full text-sm font-semibold">
+                    Most Popular
+                  </div>
+                )}
+                {isCurrentPlan && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                    Current Plan
+                  </div>
+                )}
+                <Card className={`h-full flex flex-col ${
+                  isCurrentPlan 
+                    ? 'border-green-600 border-2 shadow-xl bg-green-50/30' 
+                    : plan.highlight 
+                    ? 'border-[#1e3a5f] border-2 shadow-xl' 
+                    : 'border-gray-200'
+                }`}>
                 <CardHeader>
                   <CardTitle className="text-2xl">{plan.name}</CardTitle>
                   <p className="text-gray-600 text-sm mt-2">{plan.description}</p>
@@ -197,14 +219,16 @@ export default function Pricing() {
                 <CardContent className="flex-grow flex flex-col">
                   <Button
                     onClick={plan.ctaAction}
-                    disabled={plan.comingSoon}
+                    disabled={plan.comingSoon || isCurrentPlan}
                     className={`w-full mb-8 ${
-                      plan.highlight
+                      isCurrentPlan
+                        ? 'bg-green-600 hover:bg-green-600 text-white cursor-default'
+                        : plan.highlight
                         ? 'bg-[#1e3a5f] hover:bg-[#2a4c6f] text-white'
                         : 'bg-gray-200 hover:bg-gray-300 text-gray-900'
                     }`}
                   >
-                    {plan.cta}
+                    {isCurrentPlan ? 'Your Current Plan' : plan.cta}
                   </Button>
 
                   <div className="space-y-3 flex-grow">
@@ -224,7 +248,8 @@ export default function Pricing() {
                 </CardContent>
               </Card>
             </div>
-          ))}
+          );
+        })}
         </div>
 
         <div className="mt-16 bg-white rounded-lg border border-gray-200 p-8 max-w-2xl mx-auto">
