@@ -4,25 +4,37 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req, { requireAuth: false });
 
-    // Fetch all active subscriptions
+    // Fetch all active premium subscriptions
     const subscriptions = await base44.asServiceRole.entities.Subscription.filter(
       { status: 'active', plan_type: 'premium' },
       '',
       1000
     );
 
-    if (!subscriptions || subscriptions.length === 0) {
-      return Response.json({ success: true, message: 'No active subscriptions' });
+    // Also fetch all admin users (they get premium benefits)
+    const adminUsers = await base44.asServiceRole.entities.User.filter(
+      { role: 'admin' },
+      '',
+      100
+    );
+
+    // Combine premium subscribers and admins
+    const userIdsFromSubs = (subscriptions || []).map(s => s.user_id);
+    const adminUserIds = (adminUsers || []).map(u => u.id);
+    const allEligibleUserIds = [...new Set([...userIdsFromSubs, ...adminUserIds])];
+
+    if (allEligibleUserIds.length === 0) {
+      return Response.json({ success: true, message: 'No eligible users' });
     }
 
     let successCount = 0;
     let failureCount = 0;
 
-    for (const subscription of subscriptions) {
+    for (const userId of allEligibleUserIds) {
       try {
         // Get user
         const users = await base44.asServiceRole.entities.User.filter(
-          { id: subscription.user_id },
+          { id: userId },
           '',
           1
         );
