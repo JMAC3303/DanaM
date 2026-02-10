@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
 Deno.serve(async (req) => {
   try {
-    const base44 = createClientFromRequest(req);
+    const base44 = createClientFromRequest(req, { requireAuth: false });
 
     // Fetch all active premium subscriptions
     const subscriptions = await base44.asServiceRole.entities.Subscription.filter(
@@ -46,24 +46,13 @@ Deno.serve(async (req) => {
 
         const user = users[0];
 
-        // Get user's latest completed assessment using direct API call to bypass RLS
-        const assessmentResponse = await fetch(
-          `https://api.base44.com/apps/${Deno.env.get('BASE44_APP_ID')}/entities/Assessment/records?filters=${encodeURIComponent(JSON.stringify({ created_by: user.email, status: 'completed' }))}&sort=-created_date&limit=1`,
-          {
-            headers: {
-              'Authorization': `Bearer ${Deno.env.get('BASE44_SERVICE_ROLE_KEY')}`,
-              'Content-Type': 'application/json'
-            }
-          }
+        // Get user's latest completed assessment
+        const userAssessments = await base44.asServiceRole.entities.Assessment.filter(
+          { created_by: user.email, status: 'completed' },
+          '-created_date',
+          1
         );
         
-        if (!assessmentResponse.ok) {
-          console.log(`Failed to fetch assessments for ${user.email}: ${assessmentResponse.status}`);
-          failureCount++;
-          continue;
-        }
-        
-        const userAssessments = await assessmentResponse.json();
         console.log(`Found ${userAssessments?.length || 0} completed assessments for ${user.email}`);
 
         if (!userAssessments || userAssessments.length === 0) {
