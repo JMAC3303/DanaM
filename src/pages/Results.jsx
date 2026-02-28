@@ -500,7 +500,7 @@ export default function Results() {
                 </Button>
               ) : (
                 <Button
-                  onClick={() => window.location.href = createPageUrl('Pricing')}
+                  onClick={() => window.location.href = createPageUrl('Support')}
                   className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
                 >
                   <Lock className="w-4 h-4 mr-2" />
@@ -618,8 +618,8 @@ export default function Results() {
                   </Button>
                 ) : (
                   <Button
-                    onClick={() => window.location.href = createPageUrl('Pricing')}
-                    className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
+                    onClick={() => window.location.href = createPageUrl('Support')}
+                      className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 text-lg shadow-lg shrink-0"
                   >
                     <Lock className="w-4 h-4 mr-2" />
                     UNLOCK WITH PREMIUM
@@ -700,8 +700,8 @@ export default function Results() {
            <CardContent>
              <p className="text-gray-700 mb-4">Save personal notes about your assessment journey and context.</p>
              <Button
-               onClick={() => window.location.href = createPageUrl('Pricing')}
-               className="bg-blue-600 hover:bg-blue-700"
+               onClick={() => window.location.href = createPageUrl('Support')}
+                 className="bg-blue-600 hover:bg-blue-700"
              >
                <Lock className="w-4 h-4 mr-2" />
                UNLOCK WITH PREMIUM
