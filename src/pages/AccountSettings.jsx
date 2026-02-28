@@ -14,6 +14,7 @@ import { createPageUrl } from '@/utils';
 
 export default function AccountSettings() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
