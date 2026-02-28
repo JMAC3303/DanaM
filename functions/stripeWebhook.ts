@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
     // Initialize Base44 SDK with service role (no user auth needed for webhook)
     const base44 = createClientFromRequest(req, { requireAuth: false });
 
-    // Handle checkout.session.completed event
+    // Handle checkout.session.completed event (both subscription and one-time payment)
     if (event.type === 'checkout.session.completed') {
       await handleCheckoutSessionCompleted(event, base44, stripeKey);
     }
@@ -147,10 +147,50 @@ function constantTimeEqual(a, b) {
 // Handle checkout.session.completed event
 async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
   const session = event.data.object;
-  
-  // Only process subscription mode
+  const userId = session.metadata?.base44_user_id;
+
+  if (!userId) {
+    console.error('No base44_user_id in checkout session metadata');
+    return;
+  }
+
+  // Handle ONE-TIME donation payment
+  if (session.mode === 'payment' && session.metadata?.donation_type === 'one_time') {
+    // Check idempotency
+    const existing = await base44.asServiceRole.entities.Subscription.filter(
+      { stripe_subscription_id: session.payment_intent },
+      '',
+      1
+    );
+    if (existing && existing.length > 0) {
+      console.log('Donation access already granted for session:', session.id);
+      return;
+    }
+
+    // Grant permanent premium access
+    const amountPaid = (session.amount_total || 0) / 100;
+    await base44.asServiceRole.entities.Subscription.create({
+      user_id: userId,
+      stripe_subscription_id: session.payment_intent || session.id,
+      stripe_customer_id: session.customer,
+      plan_type: 'premium',
+      status: 'active',
+      cancel_at_period_end: false,
+      amount_paid: amountPaid,
+    });
+    console.log('One-time donation access granted for user:', userId, 'Amount: $' + amountPaid);
+
+    try {
+      await base44.functions.invoke('sendPremiumWelcomeEmail', { user_id: userId });
+    } catch (emailError) {
+      console.error('Failed to send welcome email:', emailError.message);
+    }
+    return;
+  }
+
+  // Handle SUBSCRIPTION mode (legacy / org plans)
   if (session.mode !== 'subscription') {
-    console.log('Ignoring non-subscription checkout session');
+    console.log('Ignoring unrecognized checkout mode:', session.mode);
     return;
   }
 
@@ -159,14 +199,7 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
     return;
   }
 
-  if (!session.metadata?.base44_user_id) {
-    console.error('No base44_user_id in checkout session metadata');
-    return;
-  }
-
-  const userId = session.metadata.base44_user_id;
-
-  // Check if subscription already exists (idempotency: prevent duplicates on retries)
+  // Check if subscription already exists (idempotency)
   const existingSubs = await base44.asServiceRole.entities.Subscription.filter(
     { stripe_subscription_id: session.subscription },
     '',
@@ -181,9 +214,7 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
   // Fetch full subscription details from Stripe
   const subscriptionResponse = await fetch(
     `https://api.stripe.com/v1/subscriptions/${session.subscription}`,
-    {
-      headers: { Authorization: `Bearer ${stripeKey}` },
-    }
+    { headers: { Authorization: `Bearer ${stripeKey}` } }
   );
 
   if (!subscriptionResponse.ok) {
@@ -193,7 +224,6 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
 
   const stripeSubscription = await subscriptionResponse.json();
 
-  // Create subscription record in database
   const subscriptionData = {
     user_id: userId,
     stripe_subscription_id: stripeSubscription.id,
@@ -207,14 +237,12 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
 
   await base44.asServiceRole.entities.Subscription.create(subscriptionData);
   console.log('Subscription created for user:', userId, 'Stripe sub ID:', stripeSubscription.id);
-  
-  // Send premium welcome email
+
   try {
     await base44.functions.invoke('sendPremiumWelcomeEmail', { user_id: userId });
     console.log('Premium welcome email queued for user:', userId);
   } catch (emailError) {
     console.error('Failed to send welcome email:', emailError.message);
-    // Don't fail the webhook if email fails - subscription was created successfully
   }
 }
 

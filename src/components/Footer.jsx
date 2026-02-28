@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
+import { Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -58,11 +59,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#2a4c6f] mt-8 pt-6 text-center">
+        {/* Donate CTA */}
+        <div className="border-t border-[#2a4c6f] mt-8 pt-6 text-center space-y-3">
+          <Link
+            to={createPageUrl('Support')}
+            className="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full text-sm font-semibold transition-colors"
+          >
+            <Heart className="w-4 h-4" />
+            Support This Ministry
+          </Link>
           <p className="text-[#5fb3d6] text-sm">
             © {new Date().getFullYear()} Calling Navigator. All rights reserved.
           </p>
-          <p className="text-[#5fb3d6] text-xs mt-2">
+          <p className="text-[#5fb3d6] text-xs">
             Owned and operated by Stay the Course, LLC
           </p>
         </div>
