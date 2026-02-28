@@ -21,7 +21,7 @@ export default function AccountSettings() {
   const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(true);
   const [marketingEmailsEnabled, setMarketingEmailsEnabled] = useState(true);
 
-  const { data: currentUser, isLoading } = useQuery({
+  const { data: currentUser, isLoading, error } = useQuery({
     queryKey: ['current-user'],
     queryFn: async () => {
       const user = await base44.auth.me();
@@ -35,6 +35,12 @@ export default function AccountSettings() {
       return user;
     }
   });
+
+  useEffect(() => {
+    if (!isLoading && (!currentUser || error)) {
+      navigate('/');
+    }
+  }, [currentUser, isLoading, error, navigate]);
 
   const { data: subscription } = useQuery({
     queryKey: ['user-subscription', currentUser?.id],
