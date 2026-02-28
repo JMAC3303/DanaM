@@ -156,30 +156,20 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
 
   // Handle ONE-TIME donation payment
   if (session.mode === 'payment' && session.metadata?.donation_type === 'one_time') {
-    // Check idempotency
-    const existing = await base44.asServiceRole.entities.Subscription.filter(
-      { stripe_subscription_id: session.payment_intent },
+    const amountPaid = (session.amount_total || 0) / 100;
+
+    // Check idempotency for this specific session
+    const existingDonation = await base44.asServiceRole.entities.Donation.filter(
+      { stripe_session_id: session.id },
       '',
       1
     );
-    if (existing && existing.length > 0) {
-      console.log('Donation access already granted for session:', session.id);
+    if (existingDonation && existingDonation.length > 0) {
+      console.log('Donation already recorded for session:', session.id);
       return;
     }
 
-    // Grant permanent premium access
-    const amountPaid = (session.amount_total || 0) / 100;
-    await base44.asServiceRole.entities.Subscription.create({
-      user_id: userId,
-      stripe_subscription_id: session.payment_intent || session.id,
-      stripe_customer_id: session.customer,
-      plan_type: 'premium',
-      status: 'active',
-      cancel_at_period_end: false,
-      amount_paid: amountPaid,
-    });
-
-    // Record the donation separately for history tracking
+    // Record the donation
     await base44.asServiceRole.entities.Donation.create({
       user_id: userId,
       user_email: session.customer_details?.email || '',
@@ -188,6 +178,28 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
       stripe_payment_intent_id: session.payment_intent || '',
       donated_at: new Date().toISOString(),
       status: 'completed',
+    });
+
+    // Check if user already has active subscription (donating again)
+    const existingSub = await base44.asServiceRole.entities.Subscription.filter(
+      { user_id: userId, status: 'active' },
+      '',
+      1
+    );
+    if (existingSub && existingSub.length > 0) {
+      console.log('User already has access, donation recorded without new subscription. User:', userId);
+      return;
+    }
+
+    // Grant permanent premium access (first-time donor)
+    await base44.asServiceRole.entities.Subscription.create({
+      user_id: userId,
+      stripe_subscription_id: session.payment_intent || session.id,
+      stripe_customer_id: session.customer,
+      plan_type: 'premium',
+      status: 'active',
+      cancel_at_period_end: false,
+      amount_paid: amountPaid,
     });
 
     console.log('One-time donation access granted for user:', userId, 'Amount: $' + amountPaid);
