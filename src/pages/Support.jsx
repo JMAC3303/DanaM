@@ -41,6 +41,19 @@ export default function Support() {
     enabled: !!currentUser,
   });
 
+  const { data: donations = [] } = useQuery({
+    queryKey: ['donations-history', currentUser?.id],
+    queryFn: async () => {
+      if (!currentUser) return [];
+      return await base44.entities.Donation.filter(
+        { user_id: currentUser.id, status: 'completed' },
+        '-donated_at',
+        20
+      );
+    },
+    enabled: !!currentUser,
+  });
+
   const presets = [10, 20, 50];
   const finalAmount = customAmount ? parseFloat(customAmount) : donationAmount;
 
