@@ -83,7 +83,7 @@ export default function Pricing() {
     } else if (activeSubscription?.plan_type === 'premium' || currentUser?.role === 'admin') {
       setShowAlreadyPremiumModal(true);
     } else {
-      navigate(createPageUrl('Checkout'));
+      navigate(createPageUrl('Support'));
     }
   };
 
