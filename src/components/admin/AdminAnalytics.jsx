@@ -75,29 +75,28 @@ export default function AdminAnalytics() {
     return true; // 'all'
   };
 
-  // Only count premium/organizational subscriptions that are truly active (not cancelled or pending cancellation)
-  const paidSubscriptions = (subscriptions || []).filter(s => 
-    s.status === 'active' && 
-    !s.cancel_at_period_end &&
-    s.plan_type !== 'free' && 
-    (s.plan_type === 'premium' || s.plan_type === 'organizational')
+  // All active users with full access
+  const activeAccessUsers = (subscriptions || []).filter(s => s.status === 'active');
+
+  // Only donations (amount_paid > 0) for revenue
+  const donationSubs = (subscriptions || []).filter(s =>
+    s.status === 'active' && s.amount_paid > 0
   );
 
-  const filteredPaidSubs = paidSubscriptions.filter(filterSubscriptionsByDate);
+  // Filter donations by date using created_date
+  const filteredDonations = donationSubs.filter(sub => {
+    if (!sub.created_date) return dateFilter === 'all';
+    const subDate = parseISO(sub.created_date);
+    if (dateFilter === 'month') return isWithinInterval(subDate, { start: monthStart, end: monthEnd });
+    if (dateFilter === 'year') return isWithinInterval(subDate, { start: yearStart, end: yearEnd });
+    return true;
+  });
 
   const totalUsers = users?.length || 0;
-  const activeSubscriptions = paidSubscriptions.length;
+  const activeSubscriptions = activeAccessUsers.length;
   const completedAssessments = assessments?.filter(a => a.status === 'completed').length || 0;
-  
-  // Calculate revenue: Use actual amount paid (with discounts), fallback to $99
-  const calculateRevenue = () => {
-    return filteredPaidSubs.reduce((total, sub) => {
-      // Use actual amount paid if available, otherwise default to $99
-      return total + (sub.amount_paid ?? 99);
-    }, 0);
-  };
 
-  const totalRevenue = calculateRevenue();
+  const totalRevenue = filteredDonations.reduce((sum, sub) => sum + (sub.amount_paid || 0), 0);
 
   // Calculate calling distribution
   const callingDistribution = {};
@@ -177,11 +176,12 @@ export default function AdminAnalytics() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Active Subscriptions</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">Full Access Users</CardTitle>
             <TrendingUp className="w-4 h-4 text-green-600" />
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">{activeSubscriptions}</div>
+            <p className="text-xs text-gray-500 mt-1">{donationSubs.length} donors, {activeSubscriptions - donationSubs.length} complimentary</p>
           </CardContent>
         </Card>
 
@@ -198,13 +198,13 @@ export default function AdminAnalytics() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-gray-600">
-              {dateFilter === 'month' ? 'This Month Revenue' : dateFilter === 'year' ? 'This Year Revenue' : 'Total Revenue'}
+              {dateFilter === 'month' ? 'This Month Donations' : dateFilter === 'year' ? 'This Year Donations' : 'Total Donations'}
             </CardTitle>
             <DollarSign className="w-4 h-4 text-amber-600" />
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">${totalRevenue.toFixed(2)}</div>
-            <p className="text-xs text-gray-500 mt-1">{filteredPaidSubs.length} paid subscriptions</p>
+            <p className="text-xs text-gray-500 mt-1">{filteredDonations.length} donations</p>
           </CardContent>
         </Card>
       </div>
@@ -241,9 +241,9 @@ export default function AdminAnalytics() {
               </p>
             </div>
             <div>
-              <p className="text-sm text-gray-600 mb-1">Free to Premium Conversion</p>
+              <p className="text-sm text-gray-600 mb-1">Donation Rate</p>
               <p className="text-2xl font-bold text-green-600">
-                {totalUsers > 0 ? ((activeSubscriptions / totalUsers) * 100).toFixed(1) : 0}%
+                {totalUsers > 0 ? ((donationSubs.length / totalUsers) * 100).toFixed(1) : 0}%
               </p>
             </div>
             <div>
@@ -254,11 +254,11 @@ export default function AdminAnalytics() {
         </CardContent>
       </Card>
 
-      {/* Payments List */}
+      {/* Access List */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>All Subscriptions</CardTitle>
+            <CardTitle>All Access Records</CardTitle>
             <div className="flex items-center gap-3">
               <Input
                 placeholder="Note (e.g., testing)"
@@ -301,8 +301,8 @@ export default function AdminAnalytics() {
                   <th className="text-left py-3 px-4">Plan</th>
                   <th className="text-left py-3 px-4">Status</th>
                   <th className="text-left py-3 px-4">Amount</th>
-                  <th className="text-left py-3 px-4">Period Start</th>
-                  <th className="text-left py-3 px-4">Period End</th>
+                  <th className="text-left py-3 px-4">Access Granted</th>
+                  <th className="text-left py-3 px-4">Expires</th>
                 </tr>
               </thead>
               <tbody>
@@ -327,15 +327,17 @@ export default function AdminAnalytics() {
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        {sub.plan_type === 'premium' || sub.plan_type === 'organizational' 
-                          ? `$${sub.amount_paid ?? 99}` 
-                          : '$0'}
+                        {sub.amount_paid > 0 ? (
+                          <span className="text-green-700 font-medium">${sub.amount_paid} donated</span>
+                        ) : (
+                          <span className="text-gray-500 text-xs">Complimentary</span>
+                        )}
                       </td>
                       <td className="py-3 px-4">
-                        {sub.current_period_start ? format(new Date(sub.current_period_start), 'MMM d, yyyy') : '-'}
+                        {sub.created_date ? format(new Date(sub.created_date), 'MMM d, yyyy') : '-'}
                       </td>
                       <td className="py-3 px-4">
-                        {sub.current_period_end ? format(new Date(sub.current_period_end), 'MMM d, yyyy') : '-'}
+                        <span className="text-xs text-green-600 font-medium">Permanent</span>
                       </td>
                     </tr>
                   );

@@ -276,104 +276,60 @@ export default function AccountSettings() {
             </CardContent>
             </Card>
 
-        {/* Subscription Management */}
-         <Card className="shadow-xl">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <CreditCard className="w-5 h-5" />
-              Subscription & Billing
-            </CardTitle>
-            <CardDescription>Manage your subscription and payment methods</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {subscription && subscription.status === 'active' ? (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Premium</h4>
-                <p className="text-sm text-gray-600 mb-4">
-                  Your premium subscription is active. You have access to all premium features.
-                </p>
-                <div className="space-y-2 mb-4">
-                  <p className="text-sm text-gray-600">
-                    <span className="font-semibold">Subscription Status:</span> Active
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    <span className="font-semibold">Plan Type:</span> {subscription.plan_type === 'premium' ? 'Premium Annual' : 'Organizational'}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    <span className="font-semibold">Next Billing Date:</span> {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : 'Loading...'}
-                  </p>
-                </div>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="destructive">
-                      Cancel Subscription
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle className="flex items-center gap-2">
-                        <AlertTriangle className="w-5 h-5 text-yellow-600" />
-                        Cancel Subscription?
-                      </AlertDialogTitle>
-                      <AlertDialogDescription className="space-y-3">
-                        <p>
-                          Once your current billing period ends on <span className="font-semibold text-gray-900">{subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : 'your renewal date'}</span>, the following will happen:
-                        </p>
-                        <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
-                          <li>Access to premium features will be locked</li>
-                          <li>You'll only be able to view your most recent assessment</li>
-                          <li>Communication Compass insights will no longer be available</li>
-                          <li>Bible Heroes section will be restricted</li>
-                          <li>Weekly encouragement emails will stop</li>
-                        </ul>
-                        <p className="text-sm text-gray-600 italic">
-                          You can reactivate your subscription anytime before your renewal date, or upgrade again in the future.
-                        </p>
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Keep Subscription</AlertDialogCancel>
-                      <AlertDialogAction
-                        onClick={() => cancelSubscriptionMutation.mutate()}
-                        className="bg-red-600 hover:bg-red-700"
-                        disabled={cancelSubscriptionMutation.isPending}
-                      >
-                        {cancelSubscriptionMutation.isPending ? (
-                          <>
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            Cancelling...
-                          </>
-                        ) : (
-                          'Yes, Cancel Subscription'
-                        )}
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-            ) : (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Free</h4>
-                <p className="text-sm text-gray-600 mb-4">
-                  You're currently on the free tier with access to the basic assessment and results.
-                </p>
-                <div className="bg-white rounded-lg p-4 border border-gray-200">
-                  <h5 className="font-semibold text-gray-900 mb-2">Upgrade to Premium</h5>
-                  <ul className="text-sm text-gray-600 space-y-1 mb-4">
-                    <li>✓ Communication Compass insights</li>
-                    <li>✓ Bible Heroes section</li>
-                    <li>✓ Weekly encouragement emails</li>
-                    <li>✓ Advanced spiritual growth resources</li>
-                  </ul>
-                  <Link to={createPageUrl('Pricing')}>
-                    <Button className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]">
-                      View Pricing Plans
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            )}
-          </CardContent>
+        {/* Access & Support */}
+        <Card className="shadow-xl">
+         <CardHeader>
+           <CardTitle className="flex items-center gap-2">
+             <CreditCard className="w-5 h-5" />
+             Access & Support
+           </CardTitle>
+           <CardDescription>Your access level and support history</CardDescription>
+         </CardHeader>
+         <CardContent className="space-y-4">
+           {subscription && subscription.status === 'active' ? (
+             <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+               <h4 className="font-semibold text-gray-900 mb-2">✓ Full Access Unlocked</h4>
+               <p className="text-sm text-gray-600 mb-4">
+                 You have permanent access to all features of Calling Navigator. Thank you for being part of this community!
+               </p>
+               <div className="space-y-2">
+                 <p className="text-sm text-gray-600">
+                   <span className="font-semibold">Access Type:</span>{' '}
+                   {subscription.amount_paid > 0
+                     ? `One-Time Supporter ($${subscription.amount_paid} donated)`
+                     : 'Complimentary Access'}
+                 </p>
+                 <p className="text-sm text-gray-600">
+                   <span className="font-semibold">Status:</span> Permanent — no renewals or charges
+                 </p>
+                 <p className="text-sm text-green-700 mt-2 italic text-xs">
+                   Your access never expires and you will never be charged again.
+                 </p>
+               </div>
+             </div>
+           ) : (
+             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+               <h4 className="font-semibold text-gray-900 mb-2">Current Plan: Free</h4>
+               <p className="text-sm text-gray-600 mb-4">
+                 You're currently on the free tier with access to the basic assessment and results.
+               </p>
+               <div className="bg-white rounded-lg p-4 border border-gray-200">
+                 <h5 className="font-semibold text-gray-900 mb-2">Unlock Full Access</h5>
+                 <ul className="text-sm text-gray-600 space-y-1 mb-4">
+                   <li>✓ Communication Compass insights</li>
+                   <li>✓ Bible Heroes section</li>
+                   <li>✓ Weekly encouragement emails</li>
+                   <li>✓ Advanced spiritual growth resources</li>
+                 </ul>
+                 <Link to={createPageUrl('Support')}>
+                   <Button className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]">
+                     Support This Ministry
+                   </Button>
+                 </Link>
+               </div>
+             </div>
+           )}
+         </CardContent>
         </Card>
 
         {/* Danger Zone - Account Deletion */}
