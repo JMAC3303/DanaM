@@ -118,17 +118,52 @@ export default function Support() {
     );
   }
 
-  if (activeSubscription) {
+  const totalDonated = donations.reduce((sum, d) => sum + (d.amount || 0), 0);
+
+  if (activeSubscription && !showDonateAgain) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center p-8">
-          <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">You already have full access!</h2>
-          <p className="text-gray-600 mb-6">Thank you for your support. All premium features are unlocked for you.</p>
-          <Button onClick={() => navigate(createPageUrl('Dashboard'))} className="bg-[#1e3a5f] hover:bg-[#2a4c6f] w-full">
-            Go to Dashboard
-          </Button>
-        </Card>
+      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 py-16 px-4">
+        <div className="max-w-2xl mx-auto space-y-6">
+          <Card className="text-center p-8">
+            <CheckCircle className="w-14 h-14 text-green-500 mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">You have full access!</h2>
+            <p className="text-gray-600 mb-6">Thank you for your support. All premium features are permanently unlocked.</p>
+            <div className="flex gap-3 justify-center flex-wrap">
+              <Button onClick={() => navigate(createPageUrl('Dashboard'))} className="bg-[#1e3a5f] hover:bg-[#2a4c6f]">
+                Go to Dashboard
+              </Button>
+              <Button variant="outline" onClick={() => setShowDonateAgain(true)} className="border-red-400 text-red-500 hover:bg-red-50">
+                <Heart className="w-4 h-4 mr-2" />
+                Donate Again
+              </Button>
+            </div>
+          </Card>
+
+          {donations.length > 0 && (
+            <Card className="p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <Gift className="w-5 h-5 text-[#1e3a5f]" />
+                <h3 className="font-bold text-gray-900 text-lg">Your Donation History</h3>
+              </div>
+              <div className="space-y-3">
+                {donations.map((d) => (
+                  <div key={d.id} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                    <span className="text-gray-600 text-sm">
+                      {d.donated_at ? format(new Date(d.donated_at), 'MMMM d, yyyy') : 'Unknown date'}
+                    </span>
+                    <span className="font-semibold text-green-700">${d.amount?.toFixed(2)}</span>
+                  </div>
+                ))}
+              </div>
+              {donations.length > 1 && (
+                <div className="flex justify-between items-center mt-4 pt-3 border-t border-gray-200">
+                  <span className="font-semibold text-gray-700">Total Donated</span>
+                  <span className="font-bold text-[#1e3a5f] text-lg">${totalDonated.toFixed(2)}</span>
+                </div>
+              )}
+            </Card>
+          )}
+        </div>
       </div>
     );
   }
