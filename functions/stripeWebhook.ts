@@ -178,6 +178,18 @@ async function handleCheckoutSessionCompleted(event, base44, stripeKey) {
       cancel_at_period_end: false,
       amount_paid: amountPaid,
     });
+
+    // Record the donation separately for history tracking
+    await base44.asServiceRole.entities.Donation.create({
+      user_id: userId,
+      user_email: session.customer_details?.email || '',
+      amount: amountPaid,
+      stripe_session_id: session.id,
+      stripe_payment_intent_id: session.payment_intent || '',
+      donated_at: new Date().toISOString(),
+      status: 'completed',
+    });
+
     console.log('One-time donation access granted for user:', userId, 'Amount: $' + amountPaid);
 
     try {
