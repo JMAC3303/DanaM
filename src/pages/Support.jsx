@@ -13,6 +13,7 @@ import { format } from 'date-fns';
 
 export default function Support() {
   const navigate = useNavigate();
+  const [showDonateAgain, setShowDonateAgain] = useState(false);
   const [donationAmount, setDonationAmount] = useState(20);
   const [customAmount, setCustomAmount] = useState('');
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
