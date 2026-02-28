@@ -323,7 +323,7 @@ export default function AccountSettings() {
                  </ul>
                  <Link to={createPageUrl('Support')}>
                    <Button className="w-full bg-[#1e3a5f] hover:bg-[#2a4c6f]">
-                     Support This Ministry
+                     Unlock Full Access
                    </Button>
                  </Link>
                </div>
