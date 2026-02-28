@@ -244,8 +244,8 @@ export default function AccountSettings() {
             </div>
             <div className={`flex items-center justify-between p-4 rounded-lg ${!subscription || subscription.status !== 'active' ? 'bg-gray-100 cursor-pointer' : 'bg-gray-50'}`} onClick={() => {
               if (!subscription || subscription.status !== 'active') {
-                window.location.href = createPageUrl('Pricing');
-              }
+                 window.location.href = createPageUrl('Support');
+               }
             }}>
               <div className="flex items-start gap-3">
                 {!subscription || subscription.status !== 'active' ? (
@@ -255,7 +255,7 @@ export default function AccountSettings() {
                   <h4 className="font-semibold text-gray-900">Marketing & Promotional Emails</h4>
                   <p className="text-sm text-gray-600 mt-1">Receive updates on new features, products, and special offers</p>
                   {!subscription || subscription.status !== 'active' ? (
-                    <p className="text-xs text-blue-600 mt-2 font-medium">Upgrade to Premium to unlock</p>
+                    <p className="text-xs text-blue-600 mt-2 font-medium">Support this ministry to unlock</p>
                   ) : null}
                 </div>
               </div>
