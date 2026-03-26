@@ -63,7 +63,7 @@ const AuthenticatedApp = () => {
       ))}
       <Route path="/Resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/ResourceDetail" element={<LayoutWrapper currentPageName="ResourceDetail"><ResourceDetail /></LayoutWrapper>} />
-      <Route path="/AdminResourceManager" element={<LayoutWrapper currentPageName="AdminResourceManager"><AdminResourceManager /></LayoutWrapper>} /> element={<LayoutWrapper currentPageName="ResourceDetail"><ResourceDetail /></LayoutWrapper>} />
+      <Route path="/AdminResourceManager" element={<LayoutWrapper currentPageName="AdminResourceManager"><AdminResourceManager /></LayoutWrapper>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
