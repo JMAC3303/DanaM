@@ -7,6 +7,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import Resources from './pages/Resources';
 import ResourceDetail from './pages/ResourceDetail';
+import AdminResourceManager from './pages/AdminResourceManager';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -62,6 +63,7 @@ const AuthenticatedApp = () => {
       ))}
       <Route path="/Resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/ResourceDetail" element={<LayoutWrapper currentPageName="ResourceDetail"><ResourceDetail /></LayoutWrapper>} />
+      <Route path="/AdminResourceManager" element={<LayoutWrapper currentPageName="AdminResourceManager"><AdminResourceManager /></LayoutWrapper>} /> element={<LayoutWrapper currentPageName="ResourceDetail"><ResourceDetail /></LayoutWrapper>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

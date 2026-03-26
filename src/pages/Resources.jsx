@@ -9,6 +9,16 @@ import { Lock, Clock, BookOpen, Heart, ChevronRight } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { Loader2 } from 'lucide-react';
 
+function getYouTubeThumbnail(resource) {
+  if (resource.thumbnail_url) return resource.thumbnail_url;
+  const videoSection = resource.sections?.find(s => s.type === 'video' && s.youtube_url);
+  if (videoSection) {
+    const match = videoSection.youtube_url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (match) return `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`;
+  }
+  return null;
+}
+
 const CATEGORY_LABELS = {
   discipleship: 'Discipleship',
   prayer: 'Prayer',
@@ -88,6 +98,18 @@ export default function Resources() {
           </p>
         </div>
 
+        {/* Admin link */}
+        {currentUser?.role === 'admin' && (
+          <div className="mb-4 flex justify-end">
+            <button
+              onClick={() => navigate('/AdminResourceManager')}
+              className="flex items-center gap-2 text-sm text-[#1e3a5f] border border-[#1e3a5f]/30 hover:border-[#1e3a5f] px-3 py-1.5 rounded-lg transition-colors"
+            >
+              <span>⚙️</span> Manage Resources
+            </button>
+          </div>
+        )}
+
         {/* Access Banner */}
         {!isPremium && (
           <div className="mb-8 bg-[#1e3a5f] text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -122,9 +144,9 @@ export default function Resources() {
                 onClick={() => handleOpen(resource)}
               >
                 {/* Thumbnail or gradient placeholder */}
-                {resource.thumbnail_url ? (
+                {getYouTubeThumbnail(resource) ? (
                   <img
-                    src={resource.thumbnail_url}
+                    src={getYouTubeThumbnail(resource)}
                     alt={resource.title}
                     className="w-full h-40 object-cover"
                   />
