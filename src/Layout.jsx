@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Home, FileText, LogOut, LogIn, Settings, Shield, Heart } from 'lucide-react';
+import { Compass, Home, FileText, LogOut, LogIn, Settings, Shield, Heart, BookOpen } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
@@ -70,6 +70,14 @@ export default function Layout({ children, currentPageName }) {
               >
                 <Home className="w-4 h-4" />
                 <span className="hidden sm:inline">Home</span>
+              </Link>
+
+              <Link
+                to={createPageUrl('Resources')}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-white hover:bg-[#2a4c6f] transition-colors"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span className="hidden sm:inline">Resources</span>
               </Link>
 
               <Link
