@@ -15,6 +15,7 @@ import AdminCoupons from '@/components/admin/AdminCoupons';
 import AdminKickoffEmails from '@/components/admin/AdminKickoffEmails';
 import AdminEmailLogs from '@/components/admin/AdminEmailLogs';
 import AdminMarketingEmails from '@/components/admin/AdminMarketingEmails';
+import AdminSiteSettings from '@/components/admin/AdminSiteSettings';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -100,6 +101,10 @@ export default function AdminDashboard() {
               <Mail className="w-4 h-4" />
               <span className="hidden sm:inline">Marketing</span>
             </TabsTrigger>
+            <TabsTrigger value="settings" className="flex items-center gap-2 py-3 data-[state=active]:bg-gray-700 data-[state=active]:text-white">
+              <Settings className="w-4 h-4" />
+              <span className="hidden sm:inline">Settings</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="analytics">
@@ -136,6 +141,10 @@ export default function AdminDashboard() {
 
           <TabsContent value="marketing">
             <AdminMarketingEmails />
+          </TabsContent>
+
+          <TabsContent value="settings">
+            <AdminSiteSettings />
           </TabsContent>
         </Tabs>
       </div>
