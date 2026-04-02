@@ -6,6 +6,8 @@ import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import Resources from './pages/Resources';
+import Samples from './pages/Samples';
+import SampleReport from './pages/SampleReport';
 import ResourceDetail from './pages/ResourceDetail';
 import AdminResourceManager from './pages/AdminResourceManager';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -64,6 +66,8 @@ const AuthenticatedApp = () => {
       <Route path="/Resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/ResourceDetail" element={<LayoutWrapper currentPageName="ResourceDetail"><ResourceDetail /></LayoutWrapper>} />
       <Route path="/AdminResourceManager" element={<LayoutWrapper currentPageName="AdminResourceManager"><AdminResourceManager /></LayoutWrapper>} />
+      <Route path="/Samples" element={<LayoutWrapper currentPageName="Samples"><Samples /></LayoutWrapper>} />
+      <Route path="/SampleReport" element={<LayoutWrapper currentPageName="SampleReport"><SampleReport /></LayoutWrapper>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
