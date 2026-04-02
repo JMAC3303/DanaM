@@ -1,4 +1,5 @@
 import React from 'react';
+import SampleSlider from '@/components/SampleSlider';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -241,6 +242,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SampleSlider />
 
       {/* What You'll Learn */}
       <section className="py-16 px-4 bg-gradient-to-br from-[#1e3a5f] to-[#2a4c6f] text-white">
